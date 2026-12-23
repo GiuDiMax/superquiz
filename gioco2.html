@@ -38,21 +38,23 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
   display:flex;align-items:stretch;box-shadow:0 5px 0 rgba(4,28,35,.55)}
 .retro{transform:rotateY(180deg);background:var(--verde);border-bottom:8px solid var(--sq,var(--sabbia))}
 .bomba .retro{background:var(--no);color:#fff}
-.cover{position:relative;flex:none;height:100%;aspect-ratio:1;overflow:hidden;display:block;background:var(--sabbia)}
+.cover{position:relative;flex:none;height:100%;aspect-ratio:1;max-width:42%;overflow:hidden;display:block;background:var(--sabbia)}
 .cover svg,.cover img{position:absolute;inset:0;width:100%;height:100%;display:block;stroke:none}
 .cover img{object-fit:cover}
 .testi{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 10px;font-family:var(--testo)}
+.testi>*{flex:none}
 .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;font-weight:800;font-size:clamp(15px,min(2.5vh,1.3vw),28px);line-height:1.12}
 .a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;overflow-wrap:anywhere;font-weight:500;font-size:clamp(14px,min(2vh,1.05vw),21px);line-height:1.25}
 .retro .t{-webkit-line-clamp:1;font-size:clamp(14px,min(2vh,1.05vw),21px)}
 .v{font:400 clamp(22px,min(4.3vh,2.4vw),50px)/1 var(--titoli);white-space:nowrap}
-.pp{font-weight:700;font-size:clamp(12px,min(1.8vh,.95vw),18px);line-height:1.2;white-space:nowrap}
-.chi{position:absolute;right:6px;bottom:4px;width:clamp(24px,2.6vw,46px);aspect-ratio:1;object-fit:contain}
+.pp{font-weight:700;font-size:clamp(12px,min(1.8vh,.95vw),18px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chi{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:clamp(24px,2.6vw,46px);aspect-ratio:1;object-fit:contain}
 .errore{align-self:center;margin:auto;max-width:680px;background:var(--panna);color:var(--inchiostro);padding:28px;border-radius:20px;font-size:21px;line-height:1.5}
 
 /* Popup della carta girata */
 #popup{--cat:var(--verde);width:min(1240px,calc(100vw - 24px))}
 #popup.bomba{--cat:var(--no)}
+#popup.scossa{overflow:hidden}
 #popup.scossa .scheda{animation:scossa .5s}
 @keyframes scossa{15%,45%,75%{transform:translate(-15px,5px)}30%,60%,90%{transform:translate(15px,-5px)}}
 .scheda{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);min-height:min(560px,calc(100vh - 20px))}
@@ -63,7 +65,7 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
 .bomba .arte::before{opacity:.35}
 .arte>*{position:relative}
 .arte .figura{position:relative;width:100%;height:clamp(130px,34vh,340px);display:grid;place-items:center}
-.arte .cover{border-radius:18px;box-shadow:0 12px 24px rgba(16,39,46,.4)}
+.arte .cover{max-width:100%;border-radius:18px;box-shadow:0 12px 24px rgba(16,39,46,.4)}
 .bomba .arte .cover{transform:rotate(-6deg);filter:grayscale(.6) brightness(.75)}
 .arte .scoppio{position:absolute;left:50%;top:50%;height:92%;width:auto;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 12px rgba(16,39,46,.5))}
 /* Effetti a schermo intero: fuori dalla scheda, così lo scossone non li sposta */
@@ -79,10 +81,8 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
 .corpo{display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.9vh,20px);padding:clamp(16px,2vw,34px);min-width:0}
 #p-titolo{font:400 clamp(28px,3vw,54px)/1.08 var(--titoli);overflow-wrap:anywhere;outline:0;box-shadow:none}
 #p-artista{font-weight:700;font-size:clamp(18px,1.7vw,30px);line-height:1.2;overflow-wrap:anywhere;margin-top:6px}
-.pop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;font-weight:800;font-size:clamp(17px,1.35vw,24px)}
-.pop .barra{height:18px;border-radius:9px;background:var(--sabbia);overflow:hidden}
-.pop .barra i{display:block;height:100%;border-radius:9px;background:var(--inchiostro)}
-.pop b{font:400 clamp(26px,2.2vw,40px)/1 var(--titoli)}
+.pop{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-weight:700;font-size:clamp(17px,1.35vw,24px)}
+.pop b{font:400 clamp(28px,2.8vw,50px)/1 var(--titoli)}
 #ascolto{flex:none}
 #ascolto iframe{display:block;width:100%;height:152px;border:0;border-radius:14px}
 #ascolto p{padding:16px;text-align:center;border:3px dashed #bfae86;border-radius:14px;font-size:18px;font-weight:700}
@@ -92,7 +92,7 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
 .lettore .barra i{display:block;height:100%;width:0;background:var(--giallo);border-radius:6px}
 #p-squadre{border:0;padding:0;min-width:0}
 #p-squadre h3{font-weight:800;font-size:clamp(17px,1.2vw,21px);margin-bottom:8px}
-#p-elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+#p-elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 #p-elenco .scelta-sq{background:#f6e7c2;color:var(--inchiostro);text-align:left;padding:7px 12px}
 #p-elenco .scelta-sq span{font-size:16px;font-weight:700}
 #p-elenco .scelta-sq[aria-pressed=true]{background:var(--sq);box-shadow:inset 0 0 0 4px var(--inchiostro)}
@@ -101,27 +101,36 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
 #chiudi{min-width:150px}
 
 @media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
-@media (min-width:761px) and (max-width:1100px){
-  .testi{padding:4px 6px}
-  .fronte .cover{height:auto;width:40%;align-self:center;border-radius:0 8px 8px 0}
-  .retro .cover{display:none}
+/* Schermi bassi: sul retro restano titolo e punti, gli ascolti si leggono aprendo la carta */
+@media (min-width:761px) and (max-height:720px){
+  .testi{padding-block:2px}
+  .t{-webkit-line-clamp:2;font-size:14px}
+  .a{font-size:13px}
+  .v{font-size:22px}
+  .pp{display:none}
 }
+@media (min-width:761px) and (max-height:640px){
+  .retro{border-bottom-width:5px}
+  .retro .testi{flex-direction:row;align-items:center;gap:6px;padding-right:38px}
+  .retro .t{flex:1;min-width:0}
+  .chi{right:5px;width:28px}
+}
+@media (min-width:761px) and (max-width:1100px){.testi{padding-left:6px}}
 @media (max-width:760px){
   #turno{overflow-x:auto;padding:4px}
   .scelta-sq{flex:none;max-width:60vw}
-  #carte{grid-template-rows:none;grid-auto-rows:1fr;flex:none}
+  /* La copertina fa da sfondo e il testo ci sta sopra: cinque file basse */
+  #carte{grid-template-rows:repeat(5,92px);flex:none}
   .carta,.faccia{border-radius:10px}
-  .faccia{flex-direction:column}
-  .cover{height:auto;width:100%}
-  .testi{padding:4px 3px 6px;justify-content:flex-start;text-align:center;gap:3px}
-  .t,.retro .t{font-size:12px;line-height:1.1;-webkit-hyphens:auto;hyphens:auto}
-  .retro .t{-webkit-line-clamp:2}
-  .a{font-size:11px;line-height:1.15;-webkit-line-clamp:2}
-  .retro .testi{justify-content:center}
-  .v{font-size:clamp(17px,5.2vw,30px)}
-  .pp{font-size:11px}
-  .chi{right:auto;left:3px;top:3px;bottom:auto;width:26px}
-  .arte .cover{width:auto;height:100%}
+  .cover{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto}
+  .testi{position:relative;padding:3px;gap:1px;text-align:center}
+  .fronte .testi{justify-content:flex-end;color:#fff;background:linear-gradient(transparent 8%,rgba(7,28,35,.9) 52%)}
+  .t{font-size:12px;line-height:1.08;-webkit-hyphens:auto;hyphens:auto}
+  .a{font-size:11px;line-height:1.2}
+  .retro .cover,.retro .chi,.retro .pp{display:none}
+  .retro .t{-webkit-line-clamp:2;font-size:12px}
+  .v{font-size:clamp(20px,6vw,30px)}
+  .arte .cover{position:relative;inset:auto;width:auto;height:100%;aspect-ratio:1}
   .lettore .btn{min-width:0}
   .scheda{grid-template-columns:minmax(0,1fr);min-height:0}
   .arte{padding:12px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 14px;text-align:left;align-items:center}
@@ -154,7 +163,7 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
 </main>
 <section id="squadre" aria-label="Squadre e punteggi"></section>
 
-<dialog id="popup" aria-labelledby="p-titolo" aria-describedby="p-artista p-carta p-valore p-a">
+<dialog id="popup" aria-labelledby="p-titolo" aria-describedby="p-artista p-carta p-valore p-a p-ascolti">
   <div class="scheda">
     <div class="arte" id="p-arte">
       <div class="figura" id="p-figura" aria-hidden="true"></div>
@@ -167,7 +176,7 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
         <h2 id="p-titolo" tabindex="-1"></h2>
         <p id="p-artista"></p>
       </div>
-      <div class="pop"><span id="p-pop-nome">Popolarità</span><div class="barra" aria-hidden="true"><i id="p-barra"></i></div><b id="p-pop"></b></div>
+      <p class="pop"><b id="p-ascolti"></b><span id="p-posto"></span></p>
       <div id="ascolto"></div>
       <div id="p-squadre" role="group" aria-labelledby="p-chi">
         <h3 id="p-chi">Punti assegnati a (tocca per correggere)</h3>
@@ -203,20 +212,21 @@ function preparaBrani() {
   if (lista.length !== QUANTE) return "In risorse/brani.js servono " + QUANTE + " brani: ora sono " + lista.length + ".";
   for (var i = 0; i < lista.length; i++) {
     var b = lista[i];
-    if (!b || !b.titolo || typeof b.popolarita !== "number" || !isFinite(b.popolarita)) return "In risorse/brani.js il brano numero " + (i + 1) + " non ha il titolo, oppure la popolarità non è un numero.";
+    if (!b || !b.titolo || typeof b.ascolti !== "number" || !(b.ascolti >= 0)) return "In risorse/brani.js il brano numero " + (i + 1) + " non ha il titolo, oppure gli ascolti non sono un numero.";
     brani["b" + (i + 1)] = Object.assign({}, b);
     ids.push("b" + (i + 1));
   }
-  /* Dal più al meno popolare; a parità resta l'ordine del file. */
-  var classifica = ids.slice().sort(function (x, y) { return brani[y].popolarita - brani[x].popolarita || ids.indexOf(x) - ids.indexOf(y); });
+  /* Dal più al meno ascoltato; a parità resta l'ordine del file. */
+  var classifica = ids.slice().sort(function (x, y) { return brani[y].ascolti - brani[x].ascolti || ids.indexOf(x) - ids.indexOf(y); });
   var salvi = QUANTE - regole.bombe;
   classifica.forEach(function (id, r) {
     var b = brani[id];
-    b.bomba = r >= salvi;
-    b.punti = b.bomba ? regole.puntiBomba : regole.punteggio === "popolarita" ? regole.base - b.popolarita : (r + 1) * regole.passo;
+    b.posto = r + 1; b.bomba = r >= salvi;
+    b.punti = b.bomba ? regole.puntiBomba : (r + 1) * regole.passo;
   });
   return "";
 }
+function ascolti(b) { return b.ascolti.toLocaleString("it-IT") + " ascolti"; }
 function mescola() {
   var a = ids.slice();
   for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -233,20 +243,28 @@ function dopo(id) {
 function proprietaria(u) { return Object.keys(u.esiti)[0] || null; }
 
 /* Rimette in regola lo stato dopo ogni modifica. Una carta girata ha sempre una squadra:
-   se «Annulla ultima» le toglie i punti, la carta torna in gioco. */
+   se «Annulla ultima» le toglie i punti, la carta torna in gioco (o alla squadra
+   di prima, se l'ultima azione era una correzione). Restituisce il testo da mostrare. */
 function sistema() {
-  var g = gioco(), ricoperta = false;
+  var g = gioco(), testo = "", r = g.ripasso;
+  if (r) {
+    g.ripasso = null;
+    if (g.usate[r.id] && !proprietaria(g.usate[r.id]) && esiste(r.squadra)) {
+      dai(r.id, r.squadra, r.campi);
+      testo = "Correzione annullata, punti restituiti";
+    }
+  }
   var o = Array.isArray(g.ordine) ? g.ordine : [];
   if (o.length !== ids.length || ids.some(function (id) { return o.indexOf(id) < 0; })) g.ordine = mescola();
   Object.keys(g.usate).forEach(function (id) {
     if (!brani[id]) delete g.usate[id];
-    else if (!proprietaria(g.usate[id]) && !g.usate[id].scoperta) { delete g.usate[id]; ricoperta = true; }
+    else if (!proprietaria(g.usate[id]) && !g.usate[id].scoperta) { delete g.usate[id]; testo = "Brano di nuovo in gioco, punti annullati"; }
   });
   /* Annullato un «Rimetti in gioco»: torna anche il turno di allora. */
   if (g.rimessa && g.usate[g.rimessa.id]) { g.turno = g.rimessa.turno; g.ultima = g.rimessa.id; g.rimessa = null; }
   if (g.aperta && !g.usate[g.aperta.id]) g.aperta = null;
   SQ.salva();
-  return ricoperta;
+  return testo;
 }
 
 /* ---------- Copertine ----------
@@ -263,7 +281,7 @@ var FORME = [
 function copertina(id) {
   var i = ids.indexOf(id), f = i % 5, giro = Math.floor(i / 5), t = TINTE[(f * 2 + giro) % 5], c = el("span", "cover");
   c.dataset.brano = id;
-  c.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="' + t[0] + '"/><g transform="rotate(' + (f % 2 ? 0 : giro * 90) + ' 50 50)">' + FORME[f](t[1], t[2]) + "</g></svg>";
+  c.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="' + t[0] + '"/><g transform="rotate(' + (f % 2 ? 0 : giro * 90) + ' 50 50)">' + FORME[f](t[1], t[2]) + "</g></svg>";
   vesti(c);
   return c;
 }
@@ -342,27 +360,31 @@ function aggiorna() {
       retro.dataset.firma = firma; retro.textContent = "";
       if (u) {
         var esito = el("span", "testi");
-        esito.append(el("span", "t", d.titolo), el("span", "v", SQ.conSegno(u.punti)), el("span", "pp", (u.bomba ? "Bomba, pop. " : "Pop. ") + d.popolarita));
+        esito.append(el("span", "t", d.titolo), el("span", "v", SQ.conSegno(u.punti)), el("span", "pp", ascolti(d)));
         retro.append(copertina(id), esito);
         if (t) {
           var faccia = el("img", "chi"); faccia.alt = ""; faccia.onerror = function () { this.remove(); };
-          faccia.src = "risorse/img/avatar-" + (t.colore % 5 + 1) + ".png"; retro.appendChild(faccia);
+          faccia.src = "risorse/img/avatar-" + (t.colore % 5 + 1) + ".webp"; retro.appendChild(faccia);
         }
       }
     }
-    b.setAttribute("aria-label", chi + (u ? ", " + (u.bomba ? "bomba, " : "") + "popolarità " + d.popolarita + ", " + SQ.conSegno(u.punti) + " punti" + (t ? " a " + SQ.nomeDi(t) : "") : ", da scegliere"));
+    b.setAttribute("aria-label", chi + (u ? ", " + (u.bomba ? "bomba, " : "") + ascolti(d) + ", " + SQ.conSegno(u.punti) + " punti" + (t ? " a " + SQ.nomeDi(t) : "") : ", da scegliere"));
   });
 
   riempi($("turno"), squadre.map(function (t) {
     return tastoSquadra(t, t.id === turno, function (id) { gioco().turno = id; SQ.salva(); aggiorna(); });
   }));
+  /* Telefono: la striscia scorre di lato, la squadra di turno resta in vista. */
+  var striscia = $("turno"), attiva = striscia.querySelector("[aria-pressed=true]");
+  if (squadre[0].id === turno) striscia.scrollLeft = 0;
+  else striscia.scrollLeft += attiva.getBoundingClientRect().left - striscia.getBoundingClientRect().left - 12;
   document.querySelectorAll("#squadre .squadra").forEach(function (c) {
     c.classList.toggle("di-turno", c.querySelector(".punti").dataset.id === turno);
   });
 
   var resto = daGiocare(), bombe = resto.filter(function (id) { return brani[id].bomba; }).length;
   var testo = (resto.length === 1 ? "Resta 1 brano" : "Restano " + resto.length + " brani") + ", " + (bombe === 1 ? "1 bomba" : bombe ? bombe + " bombe" : "nessuna bomba");
-  if (resto.length === QUANTE) testo = "Meno è popolare, più vale. Attenti: i " + bombe + " meno popolari sono bombe";
+  if (resto.length === QUANTE) testo = "Meno ascolti, più punti. Attenti: i " + bombe + " meno ascoltati sono bombe";
   if (resto.length === bombe) {
     var max = Math.max.apply(null, squadre.map(function (t) { return t.punti; }));
     var primi = squadre.filter(function (t) { return t.punti === max; }).map(SQ.nomeDi);
@@ -392,6 +414,7 @@ function gira(id) {
     g.usate[id] = { esiti: {}, punti: b.punti, bomba: b.bomba, prima: prima };
     g.ultima = id; g.rimessa = null; g.turno = dopo(t);
     g.aperta = { id: id, mostra: true };
+    g.usate[id].campi = prima;
     SQ.assegna(G, id, t, b.punti > 0, b.punti, prima);
     /* Prima la carta si gira sul tabellone, poi si apre. */
     girando = true;
@@ -406,16 +429,26 @@ function gira(id) {
   }
   mostra(id);
 }
-/* Passa i punti della carta a un'altra squadra. Se è l'ultima girata, il turno riparte da lì. */
-function sposta(id, squadra) {
-  var u = gioco().usate[id], vecchia = proprietaria(u);
-  if (vecchia === squadra) return;
-  spostando = true;
-  if (vecchia) SQ.correggi(G, id, vecchia);
+/* Dà i punti della carta senza ridisegnare. "campi" è ciò che torna se si annulla. */
+function dai(id, squadra, campi) {
+  var u = gioco().usate[id];
+  spostando = true; u.campi = campi;
+  SQ.assegna(G, id, squadra, u.punti > 0, u.punti, campi);
   spostando = false;
-  var g = gioco(), ultima = g.ultima === id;
-  if (ultima) g.turno = dopo(squadra);
-  SQ.assegna(G, id, squadra, u.punti > 0, u.punti, ultima ? u.prima : null);
+}
+/* Passa i punti della carta a un'altra squadra. Se è l'ultima girata, il turno riparte da lì.
+   Vale come una sola azione: annullandola i punti tornano alla squadra di prima. */
+function sposta(id, squadra) {
+  var g = gioco(), u = g.usate[id], vecchia = proprietaria(u), campi = null;
+  if (vecchia === squadra) return;
+  if (vecchia) {
+    campi = { ripasso: { id: id, squadra: vecchia, campi: u.campi || null } };
+    if (g.ultima === id) campi.turno = g.turno;
+    spostando = true; SQ.correggi(G, id, vecchia); spostando = false;
+  }
+  if (g.ultima === id) g.turno = dopo(squadra);
+  dai(id, squadra, campi);
+  aggiorna();
 }
 function copri(id) {
   var g = gioco(), u = g.usate[id];
@@ -502,12 +535,12 @@ function mostra(id, nuova) {
   $("p-valore").textContent = SQ.conSegno(u.punti); $("p-valore").appendChild(el("small", "", " punti"));
   $("p-titolo").textContent = b.titolo;
   $("p-artista").textContent = b.artista || "";
-  $("p-pop").textContent = b.popolarita; $("p-pop-nome").textContent = b.stimata ? "Popolarità stimata" : "Popolarità";
-  $("p-barra").style.width = Math.max(0, Math.min(100, b.popolarita)) + "%";
+  $("p-ascolti").textContent = ascolti(b);
+  $("p-posto").textContent = "su Spotify, " + (b.posto === QUANTE ? "il meno ascoltato" : b.posto === 1 ? "il più ascoltato" : b.posto + "° più ascoltato") + " dei " + QUANTE;
   $("p-figura").textContent = ""; $("p-figura").appendChild(copertina(id));
   if (u.bomba) {
     var ordigno = el("img", "scoppio"); ordigno.alt = ""; ordigno.onerror = function () { ordigno.remove(); };
-    ordigno.src = "risorse/img/bomba.png"; $("p-figura").appendChild(ordigno);
+    ordigno.src = "risorse/img/bomba.webp"; $("p-figura").appendChild(ordigno);
   }
   disegnaAscolto(b);
   disegnaScelta(id);
@@ -557,7 +590,7 @@ function esplodi() {
 }
 function festeggia(punti) {
   var o = centro(), img = el("img", "festa"), t = "translate(" + o.x + "px," + o.y + "px) translate(-50%,-50%) ";
-  img.alt = ""; img.onerror = function () { img.remove(); }; img.src = "risorse/img/coriandoli.png";
+  img.alt = ""; img.onerror = function () { img.remove(); }; img.src = "risorse/img/coriandoli.webp";
   effetto(img, [{ transform: t + "scale(.1) rotate(-40deg)", opacity: 1 }, { transform: t + "scale(1) rotate(8deg)", opacity: 1, offset: .5 }, { transform: t + "scale(1.2) rotate(16deg)", opacity: 0 }], 1100);
   schegge(Math.round(20 + Math.min(40, Math.max(0, punti) / 5)), COLORI, 480);   // più punti, più coriandoli
 }
@@ -584,9 +617,9 @@ popup.addEventListener("close", function () {
 /* Chiamata dopo ogni modifica; esterna = arriva da un'altra scheda: allinea anche il popup. */
 function cambio(esterna) {
   if (spostando) return;
-  var ricoperta = sistema();
+  var testo = sistema();
   aggiorna();
-  if (ricoperta && !esterna) SQ.avvisa("Brano di nuovo in gioco, punti annullati");
+  if (testo && !esterna) SQ.avvisa(testo);
   if (!esterna) return;
   var a = gioco().aperta;
   if (popup.open) {

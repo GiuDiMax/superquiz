@@ -16,7 +16,7 @@ window.SUPERQUIZ_DATI.tabellone = {
     {
       id: "film",
       nome: "Film",
-      immagine: "risorse/img/film.png",
+      immagine: "risorse/img/film.webp",
       colore: "#ff7a59",
       domande: [
         { punti: 100, domanda: "Domanda di prova – Film da 100", risposta: "Risposta di prova – Film da 100" },
@@ -29,7 +29,7 @@ window.SUPERQUIZ_DATI.tabellone = {
     {
       id: "musica",
       nome: "Musica",
-      immagine: "risorse/img/musica.png",
+      immagine: "risorse/img/musica.webp",
       colore: "#ffcb3d",
       domande: [
         { punti: 100, domanda: "Domanda di prova – Musica da 100", risposta: "Risposta di prova – Musica da 100" },
@@ -42,7 +42,7 @@ window.SUPERQUIZ_DATI.tabellone = {
     {
       id: "cultura",
       nome: "Cultura generale",
-      immagine: "risorse/img/cultura.png",
+      immagine: "risorse/img/cultura.webp",
       colore: "#5ccbf2",
       domande: [
         { punti: 100, domanda: "Domanda di prova – Cultura generale da 100", risposta: "Risposta di prova – Cultura generale da 100" },
@@ -55,7 +55,7 @@ window.SUPERQUIZ_DATI.tabellone = {
     {
       id: "letteratura",
       nome: "Letteratura",
-      immagine: "risorse/img/letteratura.png",
+      immagine: "risorse/img/letteratura.webp",
       colore: "#ffa9b8",
       domande: [
         { punti: 100, domanda: "Domanda di prova – Letteratura da 100", risposta: "Risposta di prova – Letteratura da 100" },
@@ -68,7 +68,7 @@ window.SUPERQUIZ_DATI.tabellone = {
     {
       id: "italia",
       nome: "Italia",
-      immagine: "risorse/img/italia.png",
+      immagine: "risorse/img/italia.webp",
       colore: "#6fd98f",
       domande: [
         { punti: 100, domanda: "Domanda di prova – Italia da 100", risposta: "Risposta di prova – Italia da 100" },

@@ -331,7 +331,7 @@ function cartaSquadra(t) {
   carta.setAttribute("role", "group"); carta.setAttribute("aria-label", nomeDi(t));
   carta.style.setProperty("--sq", COLORI[t.colore]);
 
-  var faccia = el("img", "avatar"); faccia.src = "risorse/img/avatar-" + (t.colore % 5 + 1) + ".png"; faccia.alt = "";
+  var faccia = el("img", "avatar"); faccia.src = "risorse/img/avatar-" + (t.colore % 5 + 1) + ".webp"; faccia.alt = "";
   faccia.onerror = function () { faccia.remove(); };
   var nome = el("input", "nome"); nome.type = "text"; nome.maxLength = 24; nome.value = nomeDi(t); nome.autocomplete = "off"; nome.spellcheck = false;
   nome.setAttribute("aria-label", "Nome della squadra"); nome.title = "Clicca per cambiare il nome"; nome.dataset.id = id;
@@ -478,7 +478,7 @@ function addobba() {
   var figure = el("div", "addobbi"); figure.setAttribute("aria-hidden", "true");
   ["albero", "pupazzo", "regali", "agrifoglio"].forEach(function (nome) {
     var f = el("img"); f.alt = ""; f.onerror = function () { f.remove(); };
-    f.src = "risorse/img/natale-" + nome + ".png"; figure.appendChild(f);
+    f.src = "risorse/img/natale-" + nome + ".webp"; figure.appendChild(f);
   });
   testata.insertBefore(figure, azioni);
 }
@@ -491,7 +491,7 @@ function avvia(opz) {
   corrente = opz.gioco || null; iniziale = opz.iniziale || null;
   if (corrente) completa(corrente, gioco(corrente));
   if (opz.cambio) ascoltatori.push(opz.cambio);
-  immagine($("trofeo"), document.querySelector("header"), "risorse/img/trofeo.png");
+  immagine($("trofeo"), document.querySelector("header"), "risorse/img/trofeo.webp");
   addobba();
   $("annulla").addEventListener("click", annulla);
   preparaReset(opz);

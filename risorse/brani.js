@@ -4,13 +4,18 @@
 
    I BRANI devono essere 25. Per ognuno:
      titolo, artista   testo tra virgolette
-     popolarita        numero da 0 a 100, scritto a mano (Spotify non lo
-                       fornisce più alle nuove app): più è alto, più il brano è ascoltato
-     spotifyId         facoltativo: il codice del brano, oppure il suo link
-                       (su Spotify: Condividi > Copia link del brano).
-                       Se c'è, girando la carta compare il lettore di Spotify.
+     ascolti           numero di ascolti su Spotify, senza punti: 1234567
+                       (è il numero accanto alla durata nella pagina del brano)
+     audio             facoltativo: file dell'anteprima da ascoltare dopo la scelta
+     copertina         facoltativa: immagine quadrata, da file ("risorse/img/nome.webp")
+                       o da internet ("https://..."). Se manca ma c'è spotifyId si usa
+                       quella di Spotify; altrimenti compare un disegno.
+     spotifyId         facoltativo: codice o link del brano su Spotify.
+                       Senza "audio", dopo la scelta compare il lettore di Spotify.
 
-   - A parità di popolarità conta come più popolare il brano scritto prima nell'elenco.
+   Copertina, titolo e artista si vedono da subito; ascolti e punti solo dopo la scelta.
+
+   - A parità di ascolti conta come più ascoltato il brano scritto prima nell'elenco.
    - L'ordine dell'elenco non conta per il tabellone: le carte vengono mescolate.
    - Se cambi brani o regole a partita iniziata, premi poi Reset nel gioco.
    ============================================================ */
@@ -18,42 +23,92 @@
 window.SUPERQUIZ_DATI = window.SUPERQUIZ_DATI || {};
 
 window.SUPERQUIZ_DATI.brani = {
-  /* Le regole del punteggio, tutte qui. */
+  /* Le regole del punteggio, tutte qui: il brano più ascoltato vale 1 x passo,
+     il secondo 2 x passo, e così via. I meno ascoltati sono bombe. */
   regole: {
-    bombe: 4,                /* quanti brani, tra i meno popolari, sono bombe */
+    bombe: 4,
     puntiBomba: -200,
-    punteggio: "posizione",  /* "posizione":  il più popolare vale 1 x passo, il secondo 2 x passo, e così via
-                                "popolarita": ogni brano vale base - popolarità */
-    passo: 10,
-    base: 250
+    passo: 10
   },
 
-  /* BRANI DI PROVA: titoli, artisti e popolarità sono inventati, da sostituire. */
+  /* ASCOLTI: letti il 2026-12-23 sulla pagina pubblica di ogni brano,
+     https://open.spotify.com/track/<spotifyId>. Crescono nel tempo.
+     Anteprime di 30 secondi e copertine: Deezer (api.deezer.com). */
   brani: [
-    { titolo: "Brano di prova 1", artista: "Artista di prova 1", popolarita: 97, spotifyId: "" },
-    { titolo: "Brano di prova 2", artista: "Artista di prova 2", popolarita: 94, spotifyId: "" },
-    { titolo: "Brano di prova 3", artista: "Artista di prova 3", popolarita: 91, spotifyId: "" },
-    { titolo: "Brano di prova 4", artista: "Artista di prova 4", popolarita: 88, spotifyId: "" },
-    { titolo: "Brano di prova 5", artista: "Artista di prova 5", popolarita: 85, spotifyId: "" },
-    { titolo: "Brano di prova 6", artista: "Artista di prova 6", popolarita: 82, spotifyId: "" },
-    { titolo: "Brano di prova 7", artista: "Artista di prova 7", popolarita: 78, spotifyId: "" },
-    { titolo: "Brano di prova 8", artista: "Artista di prova 8", popolarita: 75, spotifyId: "" },
-    { titolo: "Brano di prova 9", artista: "Artista di prova 9", popolarita: 71, spotifyId: "" },
-    { titolo: "Brano di prova 10", artista: "Artista di prova 10", popolarita: 68, spotifyId: "" },
-    { titolo: "Brano di prova 11", artista: "Artista di prova 11", popolarita: 64, spotifyId: "" },
-    { titolo: "Brano di prova 12", artista: "Artista di prova 12", popolarita: 61, spotifyId: "" },
-    { titolo: "Brano di prova 13", artista: "Artista di prova 13", popolarita: 57, spotifyId: "" },
-    { titolo: "Brano di prova 14", artista: "Artista di prova 14", popolarita: 54, spotifyId: "" },
-    { titolo: "Brano di prova 15", artista: "Artista di prova 15", popolarita: 50, spotifyId: "" },
-    { titolo: "Brano di prova 16", artista: "Artista di prova 16", popolarita: 46, spotifyId: "" },
-    { titolo: "Brano di prova 17", artista: "Artista di prova 17", popolarita: 43, spotifyId: "" },
-    { titolo: "Brano di prova 18", artista: "Artista di prova 18", popolarita: 39, spotifyId: "" },
-    { titolo: "Brano di prova 19", artista: "Artista di prova 19", popolarita: 35, spotifyId: "" },
-    { titolo: "Brano di prova 20", artista: "Artista di prova 20", popolarita: 32, spotifyId: "" },
-    { titolo: "Brano di prova 21", artista: "Artista di prova 21", popolarita: 28, spotifyId: "" },
-    { titolo: "Brano di prova 22", artista: "Artista di prova 22", popolarita: 21, spotifyId: "" },
-    { titolo: "Brano di prova 23", artista: "Artista di prova 23", popolarita: 15, spotifyId: "" },
-    { titolo: "Brano di prova 24", artista: "Artista di prova 24", popolarita: 9, spotifyId: "" },
-    { titolo: "Brano di prova 25", artista: "Artista di prova 25", popolarita: 4, spotifyId: "" }
+    { titolo: "Sarà perché ti amo", artista: "Ricchi e Poveri", ascolti: 546744282,
+      audio: "risorse/audio/brani/ricchi-e-poveri-sara-perche-ti-amo.mp3", spotifyId: "7037bX3jdaUWUAXL12CHGy",
+      copertina: "risorse/img/cover/ricchi-e-poveri-sara-perche-ti-amo.webp" },
+    { titolo: "Brividi", artista: "Mahmood e Blanco", ascolti: 174974532,
+      audio: "risorse/audio/brani/mahmood-e-blanco-brividi.mp3", spotifyId: "1ZMGp9MTXbtAPvcKa0U3zS",
+      copertina: "risorse/img/cover/mahmood-e-blanco-brividi.webp" },
+    { titolo: "Cenere", artista: "Lazza", ascolti: 203279558,
+      audio: "risorse/audio/brani/lazza-cenere.mp3", spotifyId: "1YSlNly5I4GAGg2Toc3snK",
+      copertina: "risorse/img/cover/lazza-cenere.webp" },
+    { titolo: "Gloria", artista: "Umberto Tozzi", ascolti: 139946906,
+      audio: "risorse/audio/brani/umberto-tozzi-gloria.mp3", spotifyId: "35tzxthMBglBMjmZ7Fn1hj",
+      copertina: "risorse/img/cover/umberto-tozzi-gloria.webp" },
+    { titolo: "L'estate sta finendo", artista: "Righeira", ascolti: 11903466,
+      audio: "risorse/audio/brani/righeira-l-estate-sta-finendo.mp3", spotifyId: "0ZoPKjTekkyxmvmYjK3nuF",
+      copertina: "risorse/img/cover/righeira-l-estate-sta-finendo.webp" },
+    { titolo: "Contessa", artista: "Decibel", ascolti: 4027676,
+      audio: "risorse/audio/brani/decibel-contessa.mp3", spotifyId: "31tMfnSq3Ze0kEtRRo9FkR",
+      copertina: "risorse/img/cover/decibel-contessa.webp" },
+    { titolo: "Zapping", artista: "Lùnapop", ascolti: 891502,
+      audio: "risorse/audio/brani/lunapop-zapping.mp3", spotifyId: "3mauXorEJcQzvpVJLHmHfu",
+      copertina: "risorse/img/cover/lunapop-zapping.webp" },
+    { titolo: "Supercafone", artista: "Piotta", ascolti: 16410098,
+      audio: "risorse/audio/brani/piotta-supercafone.mp3", spotifyId: "09BBJESoOIN2anmY8FZemV",
+      copertina: "risorse/img/cover/piotta-supercafone.webp" },
+    { titolo: "Faccio il militare", artista: "Vasco Rossi", ascolti: 1490590,
+      audio: "risorse/audio/brani/vasco-rossi-faccio-il-militare.mp3", spotifyId: "0f6kYdKYxT8zBVS5gVvUaa",
+      copertina: "risorse/img/cover/vasco-rossi-faccio-il-militare.webp" },
+    { titolo: "Ma che freddo fa", artista: "Nada", ascolti: 40271668,
+      audio: "risorse/audio/brani/nada-ma-che-freddo-fa.mp3", spotifyId: "0vk46qEN6DEzancOurslfM",
+      copertina: "risorse/img/cover/nada-ma-che-freddo-fa.webp" },
+    { titolo: "Zitti e buoni", artista: "Måneskin", ascolti: 639452928,
+      audio: "risorse/audio/brani/maneskin-zitti-e-buoni.mp3", spotifyId: "776AftMmFFAWUIEAb3lHhw",
+      copertina: "risorse/img/cover/maneskin-zitti-e-buoni.webp" },
+    { titolo: "L'italiano", artista: "Toto Cutugno", ascolti: 230977423,
+      audio: "risorse/audio/brani/toto-cutugno-l-italiano.mp3", spotifyId: "2S7RApTsKT0CtYojYq2cKz",
+      copertina: "risorse/img/cover/toto-cutugno-l-italiano.webp" },
+    { titolo: "Nel blu dipinto di blu", artista: "Domenico Modugno", ascolti: 94066951,
+      audio: "risorse/audio/brani/domenico-modugno-nel-blu-dipinto-di-blu.mp3", spotifyId: "5zyrEv4F3FaLECI8TOKpFM",
+      copertina: "risorse/img/cover/domenico-modugno-nel-blu-dipinto-di-blu.webp" },
+    { titolo: "50 Special", artista: "Lùnapop", ascolti: 104338533,
+      audio: "risorse/audio/brani/lunapop-50-special.mp3", spotifyId: "21Ay8mJRYQuOMZp7qyQXl6",
+      copertina: "risorse/img/cover/lunapop-50-special.webp" },
+    { titolo: "La canzone del sole", artista: "Lucio Battisti", ascolti: 54308274,
+      audio: "risorse/audio/brani/lucio-battisti-la-canzone-del-sole.mp3", spotifyId: "5XAGVMePJNaXHcdRN578Xi",
+      copertina: "risorse/img/cover/lucio-battisti-la-canzone-del-sole.webp" },
+    { titolo: "Azzurro", artista: "Adriano Celentano", ascolti: 85248062,
+      audio: "risorse/audio/brani/adriano-celentano-azzurro.mp3", spotifyId: "1MrGHAvAddzd812rBqXPWb",
+      copertina: "risorse/img/cover/adriano-celentano-azzurro.webp" },
+    { titolo: "Felicità", artista: "Al Bano e Romina Power", ascolti: 227512671,
+      audio: "risorse/audio/brani/al-bano-e-romina-power-felicita.mp3", spotifyId: "7sXTcibuNYugjjYNfgf2kY",
+      copertina: "risorse/img/cover/al-bano-e-romina-power-felicita.webp" },
+    { titolo: "Centro di gravità permanente", artista: "Franco Battiato", ascolti: 58955150,
+      audio: "risorse/audio/brani/franco-battiato-centro-di-gravita-permanente.mp3", spotifyId: "6OzeWNA1SQgZBw5caqAIKN",
+      copertina: "risorse/img/cover/franco-battiato-centro-di-gravita-permanente.webp" },
+    { titolo: "Via con me", artista: "Paolo Conte", ascolti: 147923215,
+      audio: "risorse/audio/brani/paolo-conte-via-con-me.mp3", spotifyId: "2P2rhs7AtvqUzerhAZDbNu",
+      copertina: "risorse/img/cover/paolo-conte-via-con-me.webp" },
+    { titolo: "Il cielo in una stanza", artista: "Mina", ascolti: 15186764,
+      audio: "risorse/audio/brani/mina-il-cielo-in-una-stanza.mp3", spotifyId: "2vSSSxUwKb58bjGGBybt1h",
+      copertina: "risorse/img/cover/mina-il-cielo-in-una-stanza.webp" },
+    { titolo: "Kobra", artista: "Donatella Rettore", ascolti: 20486278,
+      audio: "risorse/audio/brani/donatella-rettore-kobra.mp3", spotifyId: "7oXXG58JVn9YhETgMlyVBv",
+      copertina: "risorse/img/cover/donatella-rettore-kobra.webp" },
+    { titolo: "Maledetta primavera", artista: "Loretta Goggi", ascolti: 104512896,
+      audio: "risorse/audio/brani/loretta-goggi-maledetta-primavera.mp3", spotifyId: "3U4yZniE7s9tDA037nUG2r",
+      copertina: "risorse/img/cover/loretta-goggi-maledetta-primavera.webp" },
+    { titolo: "Gioca jouer", artista: "Claudio Cecchetto", ascolti: 4864310,
+      audio: "risorse/audio/brani/claudio-cecchetto-gioca-jouer.mp3", spotifyId: "2xS5JB4c22hSkKcVxQtOeA",
+      copertina: "risorse/img/cover/claudio-cecchetto-gioca-jouer.webp" },
+    { titolo: "Tropicana", artista: "Gruppo Italiano", ascolti: 10418099,
+      audio: "risorse/audio/brani/gruppo-italiano-tropicana.mp3", spotifyId: "4Ak0UaodK4JW3B8rHIEv3R",
+      copertina: "risorse/img/cover/gruppo-italiano-tropicana.webp" },
+    { titolo: "Luna", artista: "Gianni Togni", ascolti: 53892201,
+      audio: "risorse/audio/brani/gianni-togni-luna.mp3", spotifyId: "5NUXe5Zr1bUWJXYVv1de7Z",
+      copertina: "risorse/img/cover/gianni-togni-luna.webp" }
   ]
 };
