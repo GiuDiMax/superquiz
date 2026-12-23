@@ -24,6 +24,11 @@ a.gioco:active{transform:scale(.985)}
 .gioco.senza h2,.gioco.senza>p{grid-column:1/-1}
 .fondo{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .fondo .btn{background:var(--inchiostro);color:var(--panna);font-size:clamp(17px,1.25vw,24px);padding:8px 22px;border-radius:18px}
+.numero{position:absolute;right:clamp(8px,1vw,18px);top:clamp(6px,.8vw,14px);z-index:2;width:1.45em;height:1.45em;display:grid;place-items:center;border-radius:50%;
+  background:var(--panna);color:var(--inchiostro);border:4px solid var(--inchiostro);font:400 clamp(36px,4.6vw,88px)/1 var(--titoli);
+  box-shadow:inset 0 -8px 0 rgba(16,39,46,.18),0 8px 0 rgba(16,39,46,.3);animation:numero 3.6s ease-in-out infinite;animation-delay:var(--r)}
+@keyframes numero{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-7px) rotate(7deg) scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.numero{animation:none}}
 @media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
 @media (max-width:760px){
   #giochi{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
@@ -48,24 +53,28 @@ a.gioco:active{transform:scale(.985)}
 <main id="giochi" aria-label="Giochi">
   <a class="gioco" href="gioco1.html" style="--sfondo:#ffc43d" aria-labelledby="g1-titolo g1-vai" aria-describedby="g1-stato">
     <div class="figura" data-img="risorse/img/gioco1.png" aria-hidden="true"></div>
+    <span class="numero" aria-hidden="true" style="--r:-1s">1</span>
     <h2 id="g1-titolo">Il tabellone</h2>
     <p>Cinque categorie, domande da 100 a 500 punti.</p>
     <div class="fondo"><p id="g1-stato"></p><span class="btn" id="g1-vai">Gioca</span></div>
   </a>
   <a class="gioco" href="gioco2.html" style="--sfondo:#6fd98f" aria-labelledby="g2-titolo g2-vai" aria-describedby="g2-stato">
     <div class="figura" data-img="risorse/img/gioco2.png" aria-hidden="true"></div>
+    <span class="numero" aria-hidden="true" style="--r:-2s">2</span>
     <h2 id="g2-titolo">Brani Spotify</h2>
     <p>Scova i brani meno ascoltati, ma evita le bombe.</p>
     <div class="fondo"><p id="g2-stato"></p><span class="btn" id="g2-vai">Gioca</span></div>
   </a>
   <a class="gioco" href="gioco3.html" style="--sfondo:#ff7a59" aria-labelledby="g3-titolo g3-vai" aria-describedby="g3-stato">
     <div class="figura" data-img="risorse/img/gioco3.png" aria-hidden="true"></div>
+    <span class="numero" aria-hidden="true" style="--r:-3s">3</span>
     <h2 id="g3-titolo">Quale dei due?</h2>
     <p>Due film a confronto: scegli quello giusto.</p>
     <div class="fondo"><p id="g3-stato"></p><span class="btn" id="g3-vai">Gioca</span></div>
   </a>
   <a class="gioco" href="gioco4.html" style="--sfondo:#5cc8e8" aria-labelledby="g4-titolo g4-vai" aria-describedby="g4-stato">
     <div class="figura" data-img="risorse/img/gioco4.png" aria-hidden="true"></div>
+    <span class="numero" aria-hidden="true" style="--r:-4s">4</span>
     <h2 id="g4-titolo">Indovina il brano</h2>
     <p>Dalla MIDI e dalla multitraccia, a chi si prenota.</p>
     <div class="fondo"><p id="g4-stato"></p><span class="btn" id="g4-vai">Gioca</span></div>
@@ -87,17 +96,17 @@ document.querySelectorAll("[data-img]").forEach(function (f) { SQ.immagine(f, f.
 
 /* Avanzamento di ogni gioco: celle usate sul totale. */
 var elenco = [
-  { n: 1, nome: "tabellone", totale: celle.length, cosa: "domande" },
-  { n: 2, nome: "brani", totale: 25, cosa: "carte" },
-  { n: 3, nome: "film", totale: 20, cosa: "sfide" },
-  { n: 4, nome: "sarabanda", totale: 10, cosa: "brani" }
+  { n: 1, nome: "tabellone", totale: celle.length, cosa: ["domanda", "domande"] },
+  { n: 2, nome: "brani", totale: 25, cosa: ["brano", "brani"] },
+  { n: 3, nome: "film", totale: 20, cosa: ["sfida", "sfide"] },
+  { n: 4, nome: "sarabanda", totale: 10, cosa: ["canzone", "canzoni"] }
 ];
 function aggiorna() {
   elenco.forEach(function (g) {
     var fatte = Object.keys(SQ.gioco(g.nome).usate);
     if (g.n === 1) fatte = fatte.filter(function (id) { return celle.indexOf(id) >= 0; });
     var finito = g.totale > 0 && fatte.length >= g.totale;
-    document.getElementById("g" + g.n + "-stato").textContent = !fatte.length ? "Da giocare" : finito ? "Completato" : fatte.length + " " + g.cosa + " su " + g.totale;
+    document.getElementById("g" + g.n + "-stato").textContent = !fatte.length ? "Da giocare" : finito ? "Completato" : fatte.length + " " + g.cosa[fatte.length === 1 ? 0 : 1] + " su " + g.totale;
     document.getElementById("g" + g.n + "-vai").textContent = !fatte.length ? "Gioca" : finito ? "Rivedi" : "Continua";
   });
 }

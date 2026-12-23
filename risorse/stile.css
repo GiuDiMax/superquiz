@@ -45,12 +45,11 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
 
 /* Squadre */
 #squadre{display:flex;gap:var(--gap);min-width:0}
-.squadra{flex:1 1 0;min-width:0;background:var(--panna);color:var(--inchiostro);border-radius:18px;padding:7px 10px 9px;
+.squadra{flex:1 1 0;min-width:0;container-type:inline-size;background:var(--panna);color:var(--inchiostro);border-radius:18px;padding:7px 10px 9px;
   border-top:8px solid var(--sq);display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:center}
 .riga{display:flex;align-items:center;gap:6px;min-width:0}
 .avatar{flex:none;width:clamp(44px,4vw,68px);height:clamp(44px,4vw,68px);object-fit:contain;filter:drop-shadow(0 3px 3px rgba(16,39,46,.3));animation:ondeggia 4.8s ease-in-out infinite}
 @keyframes ondeggia{50%{transform:translateY(-3px) rotate(-3deg)}}
-@media (max-width:760px){.avatar{width:32px;height:32px}}
 @media (prefers-reduced-motion:reduce){.avatar{animation:none}}
 .nome{flex:1;min-width:0;width:100%;height:44px;border:2px solid transparent;border-radius:10px;background:transparent;padding:0 8px;
   font-weight:800;font-size:clamp(17px,1.35vw,25px);text-overflow:ellipsis}
@@ -59,7 +58,7 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
 .tondo{flex:none;width:44px;height:44px;padding:0;border-radius:12px;background:var(--sabbia);color:var(--inchiostro);display:grid;place-items:center;transition:transform .14s,background .14s}
 .tondo:hover{background:#dfca95;transform:scale(1.05)}
 .tondo:active{transform:scale(.92)}
-.tondo.via{background:transparent}
+.tondo.via{background:transparent;width:32px}
 .tondo.via:hover{background:var(--sabbia)}
 .punti{flex:1;min-width:0;width:100%;height:48px;padding:0;text-align:center;border:2px solid transparent;border-radius:12px;background:transparent;
   font:400 clamp(28px,2.7vw,46px)/1 var(--titoli);-moz-appearance:textfield;appearance:textfield}
@@ -67,6 +66,12 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
 .punti.neg{color:var(--no)}
 .punti.salto{animation:salto .5s var(--molla)}
 @keyframes salto{35%{transform:scale(1.3)}}
+/* Carte strette: meno spazio ad avatar e margini, più al nome */
+@container (max-width:280px){
+  .avatar{width:36px;height:36px}
+  .riga:first-child{gap:3px}
+  .nome{font-size:16px;padding:0 3px}
+}
 .aggiungi{flex:none;flex-direction:column;width:clamp(96px,8vw,150px);border-radius:18px;font-size:16px;line-height:1.15;padding:8px}
 
 /* Finestre */
@@ -111,8 +116,11 @@ dialog.esce::backdrop{opacity:0;transition:opacity .18s}
   header .btn{padding:8px 13px}
   header .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #squadre{position:sticky;bottom:0;z-index:3;overflow-x:auto;background:var(--buio);margin:0 -8px -8px;padding:8px}
-  .squadra{flex:1 0 calc(50% - 4px);padding:2px 5px 5px;gap:0}
-  .riga{gap:2px}
+  .squadra{flex:1 0 max(calc(50% - 4px),178px);padding:2px 5px 5px;gap:0}
+  .riga,.riga:first-child{gap:2px}
+  .squadra .avatar{width:24px;height:24px}
+  .squadra .nome{font-size:16px;padding:0 2px}
+  .tondo.via{width:28px}
   .punti{font-size:26px}
   .aggiungi{background:var(--fondo-2)!important}
   #avviso{bottom:140px}

@@ -224,10 +224,20 @@ function assegna(nome, cella, idSquadra, giusta, delta, ripristina) {
   fatto();
   return true;
 }
+/* Punti dati o tolti da un esito. Se la squadra è stata tolta, si aggiorna la copia
+   tenuta da «rimuovi», così annullando torna con il punteggio giusto. */
+function accredita(id, delta) {
+  var t = squadra(id);
+  for (var i = stato.storia.length - 1; !t && i >= 0; i--) {
+    var v = stato.storia[i];
+    if (v.tipo === "rimuovi" && v.dati.id === id) t = v.dati;
+  }
+  cambia(t, delta);
+}
 function togliEsito(nome, cella, idSquadra) {
   var u = gioco(nome).usate[cella], e = u && u.esiti[idSquadra];
   if (!e) return;
-  cambia(squadra(idSquadra), -e.delta);
+  accredita(idSquadra, -e.delta);
   delete u.esiti[idSquadra];
 }
 function correggi(nome, cella, idSquadra) {
@@ -279,15 +289,18 @@ function annulla() {
   }
   else if (v.tipo === "punti") { cambia(squadra(v.squadra), -v.delta); avvisa("Modifica al punteggio annullata"); }
   else if (v.tipo === "rimuovi") {
-    if (stato.squadre.length >= MAX_SQUADRE) { stato.storia.push(v); avvisa("Togli prima una squadra: il massimo è " + MAX_SQUADRE); return; }
-    stato.squadre.splice(v.posto, 0, pulisciSquadra(v.dati)); avvisa("Squadra ripristinata");
+    /* Al completo non può tornare: la voce si scarta, per non bloccare le azioni precedenti. */
+    if (stato.squadre.length >= MAX_SQUADRE) {
+      avvisa(nomeDi(v.dati) + " non può tornare: ci sono già " + MAX_SQUADRE + " squadre." + (stato.storia.length ? " Premi ancora per annullare l'azione precedente." : ""));
+    }
+    else { stato.squadre.splice(v.posto, 0, pulisciSquadra(v.dati)); avvisa("Squadra ripristinata"); }
   }
   else if (v.tipo === "rimetti") {
     var g = gioco(v.gioco), celle = pulisciUsate(v.celle);
     Object.keys(celle).forEach(function (c) {
       if (g.usate[c]) Object.keys(g.usate[c].esiti).forEach(function (sq) { togliEsito(v.gioco, c, sq); });
       g.usate[c] = celle[c];
-      Object.keys(celle[c].esiti).forEach(function (sq) { cambia(squadra(sq), celle[c].esiti[sq].delta); });
+      Object.keys(celle[c].esiti).forEach(function (sq) { accredita(sq, celle[c].esiti[sq].delta); });
     });
     if (oggetto(v.campi)) Object.assign(g, v.campi);
     avvisa("Partita e punti ripristinati");
