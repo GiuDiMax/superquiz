@@ -1,4 +1,4 @@
-# Superquiz
+# Christmas Superquiz
 
 Quiz a squadre per feste: quattro giochi, punteggi in comune.
 
@@ -6,6 +6,11 @@ Quiz a squadre per feste: quattro giochi, punteggi in comune.
 
 Doppio clic su `gioco.html`. Non serve installare nulla. In locale non viene chiesta la password.
 Senza connessione si usano i font del computer e non funziona ciò che arriva da internet (Spotify, audio online).
+
+## Addobbi di Natale
+
+Neve, luci e figure (`risorse/img/natale-*.png`) sono aggiunte a tutte le pagine da `risorse/squadre.js`; lo stile è in `risorse/stile.css`.
+Per toglierli basta cancellare la riga `addobba();` in `squadre.js`.
 
 ## Modificare le domande
 

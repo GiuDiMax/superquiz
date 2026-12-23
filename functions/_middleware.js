@@ -48,7 +48,7 @@ function destinazione(percorso, origine) {
 }
 
 const protetto = {
-  "Cache-Control": "private, no-store",
+  "Cache-Control": "private, no-store, no-transform",
   "X-Robots-Tag": "noindex, nofollow",
   "X-Content-Type-Options": "nosniff",
 };
@@ -70,7 +70,7 @@ function paginaAccesso(vai, errore) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b4351">
-<title>Superquiz · Accesso</title>
+<title>Christmas Superquiz · Accesso</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -81,7 +81,13 @@ body{font-family:"Figtree","Segoe UI",system-ui,sans-serif;color:#10272e;min-hei
   background:repeating-conic-gradient(#0f5262 0 9deg,transparent 9deg 18deg);animation:gira 160s linear infinite}
 @keyframes gira{to{transform:rotate(1turn)}}
 main{width:min(440px,100%);background:#fff5de;border-radius:28px;padding:32px 28px 36px;text-align:center;box-shadow:0 30px 90px rgba(3,24,30,.6)}
-h1{font:400 52px/1 "Lilita One","Arial Rounded MT Bold","Bahnschrift","Trebuchet MS",sans-serif;color:#ffcb3d;background:#0b4351;border-radius:18px;padding:16px 8px 20px;text-shadow:0 4px 0 #072c36}
+h1{font:400 clamp(36px,11vw,48px)/1 "Lilita One","Arial Rounded MT Bold","Bahnschrift","Trebuchet MS",sans-serif;color:#ffcb3d;background:#0b4351;border-radius:18px;padding:16px 8px 20px;text-shadow:0 4px 0 #072c36}
+main{position:relative}
+.neve{position:fixed;inset:-420px 0 0 -60px;z-index:-1;pointer-events:none;opacity:.7;animation:nevica 26s linear infinite;
+  background-size:420px 420px;background-image:radial-gradient(circle at 40px 60px,#fff 3px,transparent 4px),radial-gradient(circle at 190px 140px,#fff 4px,transparent 5px),
+  radial-gradient(circle at 330px 40px,#fff 3px,transparent 4px),radial-gradient(circle at 110px 280px,#fff 4px,transparent 5px),radial-gradient(circle at 270px 330px,#fff 3px,transparent 4px),radial-gradient(circle at 385px 230px,#fff 4px,transparent 5px)}
+@keyframes nevica{50%{transform:translate3d(45px,210px,0)}to{transform:translate3d(0,420px,0)}}
+.agrifoglio{display:block;width:110px;height:64px;margin:0 auto 10px}
 p{font-size:18px;font-weight:700;margin:20px 0 4px}
 .errore{color:#b8301f}
 label{display:block;text-align:left;font-weight:800;margin:16px 0 6px}
@@ -90,13 +96,18 @@ input{border:2px solid #bfae86;background:#fff;color:#10272e;padding:0 14px;font
 button{margin-top:18px;border:0;background:#ffcb3d;color:#10272e;font-weight:800;font-size:20px;cursor:pointer;box-shadow:0 5px 0 rgba(4,28,35,.55)}
 button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(4,28,35,.55)}
 :focus-visible{outline:4px solid #10272e;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.raggi::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.raggi::before,.neve{animation:none}}
 </style>
 </head>
 <body>
 <div class="raggi" aria-hidden="true"></div>
+<div class="neve" aria-hidden="true"></div>
 <main>
-  <h1>Superquiz</h1>
+  <svg class="agrifoglio" viewBox="0 0 110 64" aria-hidden="true">
+    <g fill="#1d7a45" stroke="#10272e" stroke-width="3" stroke-linejoin="round"><path id="foglia" d="M54 40Q46 42 44 52 36 45 27 52 24 42 14 43 15 34 4 28 15 25 16 15 25 20 32 11 37 20 47 18 46 29 54 40Z"/><use href="#foglia" transform="matrix(-1 0 0 1 110 0)"/></g>
+    <g fill="#d8372a" stroke="#10272e" stroke-width="3"><circle cx="46" cy="44" r="8"/><circle cx="64" cy="44" r="8"/><circle cx="55" cy="32" r="8"/></g>
+  </svg>
+  <h1>Christmas Superquiz</h1>
   ${errore ? '<p class="errore" id="messaggio" role="alert">Password sbagliata, riprova.</p>' : '<p id="messaggio">Inserisci la password per giocare.</p>'}
   <form method="post" action="${ACCESSO}">
     <input type="hidden" name="vai" value="${scappa(vai)}">
@@ -161,7 +172,8 @@ export async function onRequest(context) {
 
   risposta = new Response(risposta.body, risposta);
   // Solo il browser di chi è entrato può tenere una copia, e la ricontrolla ogni volta.
-  risposta.headers.set("Cache-Control", "private, no-cache");
+  // no-transform: Cloudflare non deve riscrivere le pagine (Rocket Loader).
+  risposta.headers.set("Cache-Control", "private, no-cache, no-transform");
   risposta.headers.set("X-Robots-Tag", "noindex, nofollow");
   return risposta;
 }

@@ -13,7 +13,7 @@
    HTML NECESSARIO nella pagina: <header> con #trofeo, #annulla, #reset;
      <section id="squadre">; poi <script src="risorse/squadre.js">.
      Copia testata e squadre da gioco1.html, stile in risorse/stile.css.
-     La finestra di reset e l'avviso vengono creati da qui.
+     La finestra di reset, l'avviso e gli addobbi di Natale vengono creati da qui.
 
    API (window.Superquiz)
      avvia({ gioco, titolo, iniziale, cambio })   da chiamare una volta, per prima
@@ -433,10 +433,10 @@ function avvisa(testo) {
 /* ---------- Reset ---------- */
 function preparaReset(opz) {
   var dlg = el("dialog"); dlg.id = "conferma"; dlg.setAttribute("aria-labelledby", "c-titolo");
-  dlg.innerHTML = '<h2 id="c-titolo" tabindex="-1">' + (opz.gioco ? "Che cosa vuoi azzerare?" : "Azzerare tutto il Superquiz?") + "</h2>" +
+  dlg.innerHTML = '<h2 id="c-titolo" tabindex="-1">' + (opz.gioco ? "Che cosa vuoi azzerare?" : "Azzerare tutto il Christmas Superquiz?") + "</h2>" +
     (opz.gioco
       ? '<label class="opzione"><input type="radio" name="c-cosa" value="gioco" id="c-gioco"><span><b>Solo ' + opz.titolo + "</b>Questo gioco ricomincia da capo e si tolgono i punti fatti qui. I punti degli altri giochi e quelli messi a mano restano.</span></label>" +
-        '<label class="opzione"><input type="radio" name="c-cosa" value="tutto" id="c-tutto"><span><b>Tutto il Superquiz</b>Ricominciano tutti i giochi e i punteggi tornano a zero.</span></label>'
+        '<label class="opzione"><input type="radio" name="c-cosa" value="tutto" id="c-tutto"><span><b>Tutto il Christmas Superquiz</b>Ricominciano tutti i giochi e i punteggi tornano a zero.</span></label>'
       : "<p>Ricominciano tutti i giochi e i punteggi tornano a zero.</p>") +
     '<label class="nomi" id="c-riga-nomi"><input type="checkbox" id="c-nomi"><span>Mantieni le squadre e i loro nomi</span></label>' +
     '<div class="scelte"><button class="btn" type="button" id="c-no">Non azzerare</button><button class="btn no" type="button" id="c-si">Azzera</button></div>';
@@ -464,6 +464,25 @@ function preparaReset(opz) {
   dlg.addEventListener("close", function () { dlg.classList.remove("esce"); $("reset").focus(); });
 }
 
+/* ---------- Addobbi di Natale ----------
+   Solo decorazione: neve e luci stanno dietro al contenuto, le figure nello spazio
+   libero della testata. Le figure mancanti si tolgono da sole. Stile in stile.css. */
+function addobba() {
+  if (document.querySelector(".natale")) return;
+  document.title = document.title.replace(/(Christmas )?Superquiz$/, "Christmas Superquiz");
+  var fondo = el("div", "natale"), testata = document.querySelector("header"), azioni = testata && testata.querySelector(".azioni");
+  fondo.setAttribute("aria-hidden", "true");
+  fondo.append(el("i", "neve"), el("i", "neve lenta"), el("i", "luci"));
+  document.body.appendChild(fondo);
+  if (!azioni) return;
+  var figure = el("div", "addobbi"); figure.setAttribute("aria-hidden", "true");
+  ["albero", "pupazzo", "regali", "agrifoglio"].forEach(function (nome) {
+    var f = el("img"); f.alt = ""; f.onerror = function () { f.remove(); };
+    f.src = "risorse/img/natale-" + nome + ".png"; figure.appendChild(f);
+  });
+  testata.insertBefore(figure, azioni);
+}
+
 /* ---------- Avvio ----------
    opz.gioco / opz.titolo: solo nelle pagine di gioco
    opz.cambio(esterna): chiamata a ogni modifica; esterna = arriva da un'altra pagina */
@@ -473,6 +492,7 @@ function avvia(opz) {
   if (corrente) completa(corrente, gioco(corrente));
   if (opz.cambio) ascoltatori.push(opz.cambio);
   immagine($("trofeo"), document.querySelector("header"), "risorse/img/trofeo.png");
+  addobba();
   $("annulla").addEventListener("click", annulla);
   preparaReset(opz);
   disegnaSquadre();
