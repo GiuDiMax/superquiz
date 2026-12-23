@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pandoro o Panettone? – Superquiz</title>
+<link rel="icon" type="image/png" href="risorse/img/favicon.png">
+<link rel="apple-touch-icon" href="risorse/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b4351">
 <!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -43,7 +45,7 @@
 .poster svg.specchio{transform:scaleX(-1)}
 .dati{display:flex;flex-direction:column;gap:clamp(4px,1vh,12px);min-width:0;min-height:0;padding-block:clamp(2px,.6vw,10px)}
 .genere{font-weight:700;font-size:clamp(16px,1.2vw,23px)}
-.titolo{font:400 clamp(21px,min(2.9vw,5.4vh),58px)/1.04 var(--titoli);overflow-wrap:anywhere;text-wrap:balance}
+.titolo{font:400 clamp(21px,min(2.9vw,5.4vh),58px)/1.04 var(--titoli);overflow-wrap:break-word;text-wrap:balance}
 .scelta{align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 8px;border-radius:12px;background:var(--no);color:#fff;font-weight:800;font-size:clamp(15px,1.1vw,21px);animation:arriva .4s var(--molla)}
 .scelta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .scelta.giusta{background:var(--ok)}
@@ -62,7 +64,7 @@
 
 /* Esito e comandi */
 .piede{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;min-height:56px}
-#esito{min-width:0;font-weight:700;font-size:clamp(18px,1.6vw,30px);line-height:1.2;overflow-wrap:anywhere}
+#esito{min-width:0;font-weight:700;font-size:clamp(18px,1.6vw,30px);line-height:1.2;overflow-wrap:break-word}
 #esito b{font:400 1.25em/1 var(--titoli);color:var(--giallo)}
 .comandi{display:flex;gap:10px;flex:none}
 #prossima{font-size:clamp(18px,1.45vw,26px);padding-inline:26px}
@@ -288,6 +290,9 @@ function disegna() {
   if (!si && trova(g.turno)) g.posto = SQ.squadre().indexOf(t);
   $("turno").style.setProperty("--sq", t ? COLORI[t.colore] : "#ecdcb4");
   scriviSeDiverso($("di-turno"), (si ? "Ha risposto " : "Tocca a ") + "<b>" + sicuro(nome) + "</b>");
+  document.querySelectorAll("#squadre .squadra").forEach(function (c) {          // evidenzia nel pannello
+    c.classList.toggle("di-turno", !!t && c.querySelector(".punti").dataset.id === t.id);
+  });
   $("cambia").hidden = si;
   $("comandi").hidden = !si;
   $("prossima").textContent = fatte < ids.length ? "Prossima sfida" : "Vedi la classifica";

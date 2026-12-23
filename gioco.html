@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Superquiz</title>
+<link rel="icon" type="image/png" href="risorse/img/favicon.png">
+<link rel="apple-touch-icon" href="risorse/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b4351">
 <!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -42,6 +44,12 @@ a.gioco.finale>.figura{grid-column:4}
 a.gioco.finale.senza{grid-template-columns:auto minmax(0,1fr) auto}
 @media (prefers-reduced-motion:reduce){a.gioco.finale::after{display:none}}
 @media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
+/* Schermi bassi: figura più stretta, così titolo, testo ed etichetta stanno nella scheda */
+@media (min-width:761px) and (max-height:800px){
+  a.gioco:not(.finale){grid-template-columns:auto minmax(0,1fr) 22%;padding-top:8px;padding-bottom:20px}
+  .gioco:not(.finale) h2{font-size:clamp(20px,min(2.3vw,4.2vh),40px)}
+  .gioco:not(.finale) .testi{gap:2px}
+}
 @media (max-width:760px){
   #giochi{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
   a.gioco{grid-template-columns:auto minmax(0,1fr) 30%;grid-template-rows:auto;padding-top:22px}

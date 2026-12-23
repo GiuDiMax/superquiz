@@ -41,7 +41,7 @@ Squadre e punteggi restano salvati nel browser; per ricominciare usa **Reset**.
 
 Elenco delle iscrizioni (con CSV e cancellazione) e PDF delle soluzioni (`admin/soluzioni.pdf`).
 Ha una password propria, il segreto `ADMIN_PASSWORD`, diversa da quella del quiz: se manca (o è uguale) il pannello resta chiuso.
-La tabella già creata va aggiornata una volta, prima di pubblicare: `npx wrangler d1 execute superquiz --remote --file strumenti/migrazione-iscrizioni-2.sql`.
+La tabella già creata va aggiornata una volta, prima di pubblicare: `npx wrangler d1 execute superquiz --remote --file strumenti/migrazione-iscrizioni-2.sql`. Poi, allo stesso modo, `strumenti/migrazione-iscrizioni-3.sql` (domande sul +1).
 Dopo la serata usa **Cancella tutte**, come promesso nella nota privacy.
 
 Dati e locandine dei film: TMDB (questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB). Voti: IMDb. Oscar: Wikidata e Wikipedia.

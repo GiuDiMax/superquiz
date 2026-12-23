@@ -9,8 +9,14 @@ var colonne = [
   ["italia", "Italia", "voto", "Italia"], ["cultura_generale", "Cultura gen.", "voto", "Cult."],
   ["mangia", "Mangia", "sino", "Mangia"], ["porta", "Porta", "sino", "Porta"],
   ["cosa_porta", "Cosa porta", "testo", "Cosa porta"], ["necessita", "Intolleranze e necessità", "testo", "Necessità"],
+  ["piu_uno", "Porta un +1", "sino", "Porta un +1"], ["piu_uno_nome", "Nome del +1", "testo", "Nome +1"],
+  ["piu_uno_squadra", "Il +1 lo vuole", "testo", "Il +1"],
   ["creata_il", "Data", "data"]
 ];
+var squadre = {
+  obbligo_con: "Obbligatoriamente con sé", meglio_con: "Preferibilmente con sé",
+  indifferente: "Indifferente", meglio_contro: "Preferibilmente contro"
+};
 var $ = function (id) { return document.getElementById(id); };
 var elenco = [], ordine = "creata_il", verso = 1;
 
@@ -33,6 +39,7 @@ function leggibile(i, c) {
   var v = i[c[0]];
   if (c[2] === "sino") return v === 1 ? "Sì" : v === 0 ? "No" : "—";
   if (c[2] === "data") return data(v);
+  if (c[0] === "piu_uno_squadra") return squadre[v] || "";
   return v === null || v === undefined ? "" : String(v);
 }
 function ordinate() {
@@ -46,7 +53,10 @@ function ordinate() {
 
 function riepiloga() {
   function conta(prova) { return elenco.filter(prova).length; }
+  var piuUno = conta(function (i) { return i.piu_uno === 1; });
   var voci = [
+    ["Portano un +1", piuUno],
+    ["Persone in tutto", elenco.length + piuUno],
     ["Mangiano", conta(function (i) { return i.mangia === 1; })],
     ["Non mangiano", conta(function (i) { return i.mangia === 0; })],
     ["Portano qualcosa", conta(function (i) { return i.porta === 1; })],

@@ -487,6 +487,31 @@ function preparaReset(opz) {
   dlg.addEventListener("close", function () { dlg.classList.remove("esce"); $("reset").focus(); });
 }
 
+/* ---------- Nomi lunghi ----------
+   Le parole non si spezzano mai: se un nome non ci sta (al massimo su due righe)
+   si rimpicciolisce il carattere. Vale ovunque compaia il nome di una squadra. */
+var NOMI_A_VISTA = "#squadre .nome,.turno p,#turno .scelta-sq b,#p-elenco .scelta-sq b,.chi b,.palco strong,.finalista b,.scelta b,.sfidante b,.posto b,#classifica li span:nth-child(2),.a-chi";
+function adatta() {
+  document.querySelectorAll(NOMI_A_VISTA).forEach(function (n) {
+    n.style.fontSize = "";
+    if (!n.clientWidth) return;                                    // non in vista
+    var stile = getComputedStyle(n), misura = parseFloat(stile.fontSize);
+    var righe = n.tagName === "INPUT" ? 0 : (parseFloat(stile.lineHeight) || misura * 1.2) * 2 + 3;
+    var spazio = parseFloat(stile.paddingTop) + parseFloat(stile.paddingBottom);
+    while (misura > 9 && (n.scrollWidth > n.clientWidth + 1 || (righe && n.clientHeight - spazio > righe))) {
+      misura -= 1; n.style.fontSize = misura + "px"; stile = getComputedStyle(n);
+      righe = righe && (parseFloat(stile.lineHeight) || misura * 1.2) * 2 + 3;
+    }
+  });
+}
+function seguiNomi() {
+  new MutationObserver(adatta).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["open", "hidden"] });
+  window.addEventListener("resize", adatta);
+  document.addEventListener("input", adatta);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", adatta);
+  adatta();
+}
+
 /* ---------- Addobbi di Natale ----------
    Solo decorazione: neve e luci stanno dietro al contenuto, le figure nello spazio
    libero della testata. Le figure mancanti si tolgono da sole. Stile in stile.css. */
@@ -520,6 +545,7 @@ function avvia(opz) {
   preparaReset(opz);
   disegnaSquadre();
   fatto();
+  seguiNomi();
   window.addEventListener("storage", sincronizza);
   document.body.appendChild(el("script")).src = "risorse/nuvola.js";
   window.addEventListener("pageshow", sincronizza);

@@ -14,7 +14,9 @@
    Usa solo audio che hai il diritto di usare.
 
    midi:          audio     un solo file
+                  remoto    anteprima pubblica di M-Live, usata se il file manca (online)
    multitraccia:  cartella  dove stanno i file (indirizzo o "risorse/audio/titolo/")
+                  remoto    cartella M-Live con gli stessi nomi di file, usata se il file manca
                   tracce    uno strumento per riga, NELL'ORDINE IN CUI ENTRANO.
                             facoltativa: true = non entra da sola e non toglie punti
                   I file devono durare uguale e partire dallo stesso istante.
@@ -46,17 +48,26 @@ window.SUPERQUIZ_DATI.sarabanda = {
 
   midi: [
     { titolo: "Domenica bestiale", artista: "Fabio Concato", anno: 1982, daVerificare: true,
-      audio: "risorse/audio/domenica-bestiale.mp3" },
-    /* SEGNAPOSTO: da sostituire */
-    { titolo: "Canzone di prova 2", artista: "Cantante di prova 2", anno: 2002, audio: "" },
-    { titolo: "Canzone di prova 3", artista: "Cantante di prova 3", anno: 2003, audio: "" },
-    { titolo: "Canzone di prova 4", artista: "Cantante di prova 4", anno: 2004, audio: "" },
-    { titolo: "Canzone di prova 5", artista: "Cantante di prova 5", anno: 2005, audio: "" }
+      audio: "risorse/audio/domenica-bestiale.mp3",
+      remoto: "https://download.m-live.com/samples/MID/1944.MP3" },
+    { titolo: "Sarà perché ti amo", artista: "Ricchi e Poveri", anno: 1981,
+      audio: "risorse/audio/sara-perche-ti-amo.mp3",
+      remoto: "https://download.m-live.com/samples/MID/2331.MP3" },
+    { titolo: "50 Special", artista: "Lùnapop", anno: 1999,
+      audio: "risorse/audio/50-special.mp3",
+      remoto: "https://download.m-live.com/samples/MID/2929.MP3" },
+    { titolo: "Dancing Queen", artista: "ABBA", anno: 1976,
+      audio: "risorse/audio/dancing-queen.mp3",
+      remoto: "https://download.m-live.com/samples/MID/1489.MP3" },
+    { titolo: "Billie Jean", artista: "Michael Jackson", anno: 1982, daVerificare: true,
+      audio: "risorse/audio/billie-jean.mp3",
+      remoto: "https://download.m-live.com/samples/MID/7971.MP3" }
   ],
 
   multitraccia: [
     { titolo: "Yes I Know My Way", artista: "Pino Daniele", anno: 1981, daVerificare: true,
       cartella: "risorse/audio/yes-i-know-my-way/",
+      remoto: "https://download.m-live.com/samples/multitraccia/preview_samples/400/",
       tracce: [
         { nome: "Batteria", file: "Batteria.mp3" },
         { nome: "Percussioni latine", file: "Percussioni.mp3" },
@@ -70,10 +81,71 @@ window.SUPERQUIZ_DATI.sarabanda = {
         { nome: "Synth pad", file: "Synth pad.mp3" },
         { nome: "Melodia", file: "Melodia.mp3" }
       ] },
-    /* SEGNAPOSTO: da sostituire */
-    { titolo: "Canzone di prova 7", artista: "Cantante di prova 7", anno: 2007, cartella: "", tracce: [] },
-    { titolo: "Canzone di prova 8", artista: "Cantante di prova 8", anno: 2008, cartella: "", tracce: [] },
-    { titolo: "Canzone di prova 9", artista: "Cantante di prova 9", anno: 2009, cartella: "", tracce: [] },
-    { titolo: "Canzone di prova 10", artista: "Cantante di prova 10", anno: 2010, cartella: "", tracce: [] }
+    { titolo: "Albachiara", artista: "Vasco Rossi", anno: 1979,
+      cartella: "risorse/audio/albachiara/",
+      remoto: "https://download.m-live.com/samples/multitraccia/preview_samples/311/",
+      tracce: [
+        { nome: "Batteria", file: "Batteria.mp3" },
+        { nome: "Basso elettrico", file: "Basso.mp3" },
+        { nome: "Chitarra acustica", file: "GT Ac.mp3" },
+        { nome: "Chitarra overdrive 1", file: "GT Ov 1.mp3" },
+        { nome: "Chitarra overdrive 2", file: "GT Ov 2.mp3" },
+        { nome: "Chitarra distorta solo", file: "GT Ov Solo.mp3" },
+        { nome: "Clavicembalo", file: "Hapsicord.mp3" },
+        { nome: "Pianoforte", file: "Piano.mp3" },
+        { nome: "Organo", file: "Organo.mp3" },
+        { nome: "Synth moog", file: "Synt 1 Trln b.mp3" },
+        { nome: "Synth onda quadra", file: "Synt Blow.mp3" },
+        { nome: "Synth dente di sega", file: "Synt saw.mp3" },
+        { nome: "Synth archi", file: "Synt strings.mp3" },
+        { nome: "Cori maschili", file: "Cori.mp3" },
+        { nome: "Melodia", file: "Melodia.mp3" }
+      ] },
+    { titolo: "Gianna", artista: "Rino Gaetano", anno: 1978,
+      cartella: "risorse/audio/gianna/",
+      remoto: "https://download.m-live.com/samples/multitraccia/preview_samples/53/",
+      tracce: [
+        { nome: "Batteria", file: "DRUM.mp3" },
+        { nome: "Percussioni latine", file: "PERC.mp3" },
+        { nome: "Timbales", file: "TIMBALES.mp3" },
+        { nome: "Basso elettrico", file: "BASS.mp3" },
+        { nome: "Chitarra acustica", file: "ACOUSGTR.mp3" },
+        { nome: "Pianoforte", file: "PIANO.mp3" },
+        { nome: "Fisarmonica", file: "ACCORDION.mp3" },
+        { nome: "Synth arpeggiatore", file: "PROPHECT SEQ.mp3" },
+        { nome: "Sezione fiati", file: "BRASS.mp3" },
+        { nome: "Mandolino", file: "PLECTROS.mp3" },
+        { nome: "Melodia", file: "MELODIA.mp3" }
+      ] },
+    { titolo: "Every Breath You Take", artista: "The Police", anno: 1983,
+      cartella: "risorse/audio/every-breath-you-take/",
+      remoto: "https://download.m-live.com/samples/multitraccia/preview_samples/7205/",
+      tracce: [
+        { nome: "Batteria", file: "0 DRUMS OK.mp3" },
+        { nome: "Basso elettrico", file: "0 BASS OK.mp3" },
+        { nome: "Chitarra distorta", file: "0 EGTR DIST OK.mp3" },
+        { nome: "Chitarra clean", file: "0 EGTRS A.mp3" },
+        { nome: "Pianoforte", file: "0 PIANO OK.mp3" },
+        { nome: "Organo", file: "0 ORGAN OK.mp3" },
+        { nome: "Synth fantasia", file: "0 GLOCKEN OK.mp3" },
+        { nome: "Synth pad", file: "0 SYNTH STRINGS OK.mp3" },
+        { nome: "Cori maschili", file: "0 BVOCALS MALE OK.mp3" },
+        { nome: "Voce guida maschile", file: "0 LEAD MALE OK.mp3" },
+        { nome: "Melodia", file: "0 LEAD MELODY OK.mp3" }
+      ] },
+    { titolo: "Hotel California", artista: "Eagles", anno: 1976,
+      cartella: "risorse/audio/hotel-california/",
+      remoto: "https://download.m-live.com/samples/multitraccia/preview_samples/6852/",
+      tracce: [
+        { nome: "Batteria", file: "DRUM.mp3" },
+        { nome: "Basso elettrico", file: "BASS.mp3" },
+        { nome: "Chitarra acustica 1", file: "ACOUSGTRS 1.mp3" },
+        { nome: "Chitarra acustica 2", file: "ACOUSGTRS 2.mp3" },
+        { nome: "Chitarra clean", file: "ELECT GTRS.mp3" },
+        { nome: "Chitarra elettrica solo", file: "SOLO GTR.mp3" },
+        { nome: "Organo", file: "ORGAN.mp3" },
+        { nome: "Cori maschili", file: "BVOCALS MASC.mp3" },
+        { nome: "Voce guida maschile", file: "LEAD VOX MASC.mp3" }
+      ] }
   ]
 };

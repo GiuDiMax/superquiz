@@ -8,7 +8,7 @@ $radice = Split-Path -Parent $PSScriptRoot
 $cartella = Join-Path $radice 'privato'
 $file = Join-Path $cartella 'iscritti.csv'
 
-$colonne = 'nome', 'telefono', 'film', 'musica', 'letteratura', 'italia', 'cultura_generale', 'mangia', 'porta', 'cosa_porta', 'necessita', 'creata_il', 'aggiornata_il'
+$colonne = 'nome', 'telefono', 'film', 'musica', 'letteratura', 'italia', 'cultura_generale', 'mangia', 'porta', 'cosa_porta', 'necessita', 'piu_uno', 'piu_uno_nome', 'piu_uno_squadra', 'creata_il', 'aggiornata_il'
 $query = 'SELECT ' + ($colonne -join ', ') + ' FROM iscrizioni ORDER BY nome COLLATE NOCASE'
 
 $codificaPrima = [Console]::OutputEncoding
@@ -31,9 +31,13 @@ $righe = @($json[0].results)
 
 function ConvertTo-Cella($valore, $colonna) {
     $t = [string]$valore
-    if ($colonna -eq 'mangia' -or $colonna -eq 'porta') {
+    if ($colonna -eq 'mangia' -or $colonna -eq 'porta' -or $colonna -eq 'piu_uno') {
         # 1 = si, 0 = no, vuoto = iscritto prima che ci fosse la domanda.
         if ($t -eq '1') { $t = 'Si' } elseif ($t -eq '0') { $t = 'No' }
+    }
+    if ($colonna -eq 'piu_uno_squadra') {
+        $squadre = @{ obbligo_con = 'Obbligatoriamente con se'; meglio_con = 'Preferibilmente con se'; indifferente = 'Indifferente'; meglio_contro = 'Preferibilmente contro' }
+        if ($squadre.ContainsKey($t)) { $t = $squadre[$t] }
     }
     if ($colonna -eq 'telefono' -and $t -match '^\+\d{8,15}$') {
         # Formula che vale il testo stesso: Excel mostra +39... senza trasformarlo in numero.

@@ -4,7 +4,7 @@
    cambiando la password decadono tutti gli accessi.
 
    /admin è una zona a parte, con il suo segreto ADMIN_PASSWORD e il suo cookie:
-   la password del quiz non la apre. Senza ADMIN_PASSWORD resta chiusa. */
+   la password può anche essere quella del quiz, per scelta dell'organizzatore. Senza ADMIN_PASSWORD resta chiusa. */
 
 const COOKIE = "__Host-superquiz";
 const DURATA = 30 * 24 * 60 * 60; // secondi
@@ -27,6 +27,9 @@ const FILE_PUBBLICI = new Set([
   "/risorse/stile.css",
   "/risorse/img/trofeo.webp",
   "/risorse/img/natale-agrifoglio.webp",
+  "/favicon.ico",
+  "/risorse/img/favicon.png",
+  "/risorse/img/apple-touch-icon.png",
   "/risorse/img/film.webp",
   "/risorse/img/musica.webp",
   "/risorse/img/letteratura.webp",
@@ -41,6 +44,7 @@ const FILE_PUBBLICI = new Set([
   "/risorse/img/natale-pupazzo.webp",
   "/risorse/img/natale-regali.webp",
   "/risorse/img/coriandoli.webp",
+  "/risorse/img/anteprima-iscrizioni.jpg", // anteprima del link su WhatsApp
 ]);
 
 function pubblico(metodo, percorso) {
@@ -138,6 +142,7 @@ function paginaAccesso(vai, errore, { titolo = "Accesso", invito = "Inserisci la
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b4351">
 <title>Christmas Superquiz · ${titolo}</title>
+<link rel="icon" type="image/png" href="/risorse/img/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -153,7 +158,7 @@ main{position:relative}
 .neve{position:fixed;inset:-420px 0 0 -60px;z-index:-1;pointer-events:none;opacity:.7;animation:nevica 26s linear infinite;
   background-size:420px 420px;background-image:radial-gradient(circle at 40px 60px,#fff 3px,transparent 4px),radial-gradient(circle at 190px 140px,#fff 4px,transparent 5px),
   radial-gradient(circle at 330px 40px,#fff 3px,transparent 4px),radial-gradient(circle at 110px 280px,#fff 4px,transparent 5px),radial-gradient(circle at 270px 330px,#fff 3px,transparent 4px),radial-gradient(circle at 385px 230px,#fff 4px,transparent 5px)}
-@keyframes nevica{50%{transform:translate3d(45px,210px,0)}to{transform:translate3d(0,420px,0)}}
+@keyframes nevica{to{transform:translate3d(0,420px,0)}}
 .agrifoglio{display:block;width:110px;height:64px;margin:0 auto 10px}
 p{font-size:18px;font-weight:700;margin:20px 0 4px}
 .errore{color:#b8301f}
@@ -162,6 +167,9 @@ input,button{font:inherit;width:100%;min-height:54px;border-radius:14px}
 input{border:2px solid #bfae86;background:#fff;color:#10272e;padding:0 14px;font-size:20px}
 button{margin-top:18px;border:0;background:#ffcb3d;color:#10272e;font-weight:800;font-size:20px;cursor:pointer;box-shadow:0 5px 0 rgba(4,28,35,.55)}
 button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(4,28,35,.55)}
+.invito{margin:28px 0 10px;padding-top:20px;border-top:2px dashed #d9c89c;text-align:center;font-weight:700}
+.iscriviti{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;background:#c23526;color:#fff;font-weight:800;font-size:20px;text-decoration:none;box-shadow:0 5px 0 rgba(4,28,35,.55)}
+.iscriviti:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(4,28,35,.55)}
 :focus-visible{outline:4px solid #10272e;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.raggi::before,.neve{animation:none}}
 </style>
@@ -182,6 +190,7 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(4,28,35,.55)}
     <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="messaggio" required autofocus>
     <button type="submit">Entra</button>
   </form>
+  ${azione === ACCESSO ? '<p class="invito">Vuoi partecipare alla serata?</p><a class="iscriviti" href="/iscrizioni">Iscriviti</a>' : ""}
 </main>
 </body>
 </html>`;
@@ -208,8 +217,7 @@ const cookieAdmin = (valore, durata) =>
 // Tutto ciò che sta sotto /admin passa di qui e solo di qui.
 async function amministrazione({ request, env, next }, url) {
   const segreto = env.ADMIN_PASSWORD;
-  // Uguale a quella del quiz (che conoscono i giocatori) vale come non impostata.
-  if (!segreto || segreto === env.QUIZ_PASSWORD) return testo("Area riservata chiusa: accesso non configurato.", 503);
+  if (!segreto) return testo("Area riservata chiusa: accesso non configurato.", 503);
   if (url.pathname.includes("/.")) return testo("Non trovato.", 404);
 
   const lettura = request.method === "GET" || request.method === "HEAD";

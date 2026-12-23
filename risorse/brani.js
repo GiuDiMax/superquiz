@@ -23,12 +23,15 @@
 window.SUPERQUIZ_DATI = window.SUPERQUIZ_DATI || {};
 
 window.SUPERQUIZ_DATI.brani = {
-  /* Le regole del punteggio, tutte qui: il brano più ascoltato vale 1 x passo,
-     il secondo 2 x passo, e così via. I meno ascoltati sono bombe. */
+  /* Le regole del punteggio, tutte qui. I meno ascoltati sono le bombe (qui 5).
+     Gli altri valgono base + bonus difficoltà: divisi per ascolti in tante fasce
+     uguali quanti sono i bonus (qui 5 fasce da 4 brani), i più ascoltati prendono
+     il primo bonus, i meno ascoltati l'ultimo. */
   regole: {
-    bombe: 4,
+    bombe: 5,
     puntiBomba: -200,
-    passo: 10
+    base: 50,
+    bonus: [10, 20, 30, 40, 50]
   },
 
   /* ASCOLTI: letti il 2026-12-23 sulla pagina pubblica di ogni brano,
@@ -39,15 +42,15 @@ window.SUPERQUIZ_DATI.brani = {
     { titolo: "Il pescatore", artista: "Fabrizio De André", ascolti: 51207697,
       audio: "risorse/audio/brani/fabrizio-de-andre-il-pescatore.mp3", spotifyId: "0i4mLwfyxnSSgF6hwIkU2L",
       copertina: "risorse/img/cover/fabrizio-de-andre-il-pescatore.webp" },
-    { titolo: "La canzone del sole", artista: "Lucio Battisti", ascolti: 54308274,
-      audio: "risorse/audio/brani/lucio-battisti-la-canzone-del-sole.mp3", spotifyId: "5XAGVMePJNaXHcdRN578Xi",
-      copertina: "risorse/img/cover/lucio-battisti-la-canzone-del-sole.webp" },
     { titolo: "Questo piccolo grande amore", artista: "Claudio Baglioni", ascolti: 56470799,
       audio: "risorse/audio/brani/claudio-baglioni-questo-piccolo-grande-amore.mp3", spotifyId: "0P55M408LsT6E8c7fHrPBa",
       copertina: "risorse/img/cover/claudio-baglioni-questo-piccolo-grande-amore.webp" },
     { titolo: "Centro di gravità permanente", artista: "Franco Battiato", ascolti: 58955150,
       audio: "risorse/audio/brani/franco-battiato-centro-di-gravita-permanente.mp3", spotifyId: "6OzeWNA1SQgZBw5caqAIKN",
       copertina: "risorse/img/cover/franco-battiato-centro-di-gravita-permanente.webp" },
+    { titolo: "Ra ta ta", artista: "Mahmood", ascolti: 60753099,
+      audio: "risorse/audio/brani/mahmood-ra-ta-ta.mp3", spotifyId: "4EGLoafrxloaEWTscMYARN",
+      copertina: "risorse/img/cover/mahmood-ra-ta-ta.webp" },
     { titolo: "Vamos a la playa", artista: "Righeira", ascolti: 63459855,
       audio: "risorse/audio/brani/righeira-vamos-a-la-playa.mp3", spotifyId: "3oQhgsBwOGaxr5dWKAim7Y",
       copertina: "risorse/img/cover/righeira-vamos-a-la-playa.webp" },

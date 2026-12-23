@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Tombolona del Sapere – Christmas Superquiz</title>
+<link rel="icon" type="image/png" href="risorse/img/favicon.png">
+<link rel="apple-touch-icon" href="risorse/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b4351">
 <!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -18,7 +20,7 @@
   color:var(--inchiostro);text-align:center;background:var(--panna);border-radius:18px;padding:6px;border-bottom:8px solid var(--cat)}
 .cat .figura{flex:1 1 0;min-height:0;width:100%;display:flex;justify-content:center}
 .cat img{height:100%;width:100%;object-fit:contain;animation:dondola 4.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s)}
-.cat h2{font:400 clamp(18px,1.75vw,34px)/1.05 var(--titoli);min-width:0;overflow-wrap:anywhere}
+.cat h2{font:400 clamp(18px,1.75vw,34px)/1.05 var(--titoli);min-width:0;overflow-wrap:break-word}
 .casella{position:relative;min-height:0;min-width:0;padding:0;border-radius:16px;background:var(--cat);color:var(--inchiostro);
   font:400 clamp(24px,min(5.6vh,4vw),64px)/1 var(--titoli);
   box-shadow:inset 0 -7px 0 rgba(16,39,46,.26),inset 0 3px 0 rgba(255,255,255,.42);
@@ -41,7 +43,6 @@
 .turno p{flex:1;min-width:0;font-weight:700;font-size:clamp(20px,1.7vw,30px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .turno b{font-weight:800}
 .turno .btn{flex:none;min-height:44px;padding:6px 14px;box-shadow:none;font-size:clamp(16px,1vw,18px)}
-.squadra.di-turno{outline:5px solid var(--giallo);outline-offset:-1px}
 
 /* Popup della domanda */
 #popup{width:min(1280px,calc(100vw - 24px))}
@@ -59,17 +60,17 @@
 .arte .valore{font:400 clamp(44px,5.6vw,104px)/.95 var(--titoli)}
 .arte .valore small{font-size:.34em;margin-left:.2em}
 .corpo{display:flex;flex-direction:column;gap:clamp(10px,2vh,22px);padding:clamp(16px,2.2vw,36px);min-width:0}
-.domanda{flex:1;display:flex;align-items:center;font-weight:800;font-size:clamp(24px,2.9vw,50px);line-height:1.18;text-wrap:balance;overflow-wrap:anywhere;white-space:pre-line}
+.domanda{flex:1;display:flex;align-items:center;font-weight:800;font-size:clamp(24px,2.9vw,50px);line-height:1.18;text-wrap:balance;overflow-wrap:break-word;white-space:pre-line}
 .zona-risposta{min-height:clamp(64px,11vh,104px);display:grid;grid-template-columns:minmax(0,1fr)}
 #mostra{font-size:clamp(19px,1.6vw,28px);box-shadow:0 5px 0 #c08f0e}
 #risposta{display:flex;align-items:center;background:var(--buio);color:var(--giallo);border-radius:16px;padding:10px 22px;box-shadow:none;
-  font-weight:800;font-size:clamp(21px,2.2vw,38px);line-height:1.2;outline:0;overflow-wrap:anywhere;white-space:pre-line;animation:gira-carta .5s var(--molla)}
+  font-weight:800;font-size:clamp(21px,2.2vw,38px);line-height:1.2;outline:0;overflow-wrap:break-word;white-space:pre-line;animation:gira-carta .5s var(--molla)}
 @keyframes gira-carta{from{transform:perspective(900px) rotateX(-90deg)}}
 #esiti{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .voto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .voto .btn{min-height:clamp(56px,9vh,84px);font-size:clamp(20px,1.7vw,30px)}
 #esiti .turno{background:#f6e7c2}
-#esiti .turno p{white-space:normal;overflow-wrap:anywhere}
+#esiti .turno p{white-space:normal}
 
 .piede{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #chiudi{min-width:150px}

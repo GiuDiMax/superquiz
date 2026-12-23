@@ -5,9 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Iscriviti · Christmas Superquiz</title>
+<link rel="icon" type="image/png" href="risorse/img/favicon.png">
+<link rel="apple-touch-icon" href="risorse/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b4351">
+<!-- Anteprima del link (WhatsApp e social). Cambiando l'immagine, aumentare ?v= -->
+<meta name="description" content="Iscriviti alla serata del Christmas Superquiz: sabato 26 dicembre, ore 20:30, a Capurso.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://superquiz.giudimax.top/iscrizioni">
+<meta property="og:title" content="Christmas Superquiz · Iscriviti alla serata!">
+<meta property="og:description" content="Sabato 26 dicembre · ore 20:30 · Capurso">
+<meta property="og:image" content="https://superquiz.giudimax.top/risorse/img/anteprima-iscrizioni.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Christmas Superquiz: le mascotte, la coppa e i pacchi di Natale sotto la neve">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Christmas Superquiz · Iscriviti alla serata!">
+<meta name="twitter:description" content="Sabato 26 dicembre · ore 20:30 · Capurso">
+<meta name="twitter:image" content="https://superquiz.giudimax.top/risorse/img/anteprima-iscrizioni.jpg?v=1">
 <!-- Pagina pubblica: i file che usa vanno elencati in functions/_middleware.js. -->
-<link rel="icon" href="risorse/img/trofeo.webp">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <link rel="stylesheet" href="risorse/stile.css">
 <style>
@@ -32,6 +49,10 @@ header p{font-size:19px;font-weight:700;line-height:1.35}
 .cena .tessera{--sfondo:#f6e7c2}
 .cena .nota{clear:both;font-size:15px;font-weight:700;line-height:1.35;margin-bottom:10px}
 .cena .campo{margin:14px 0 0}
+#dettagli-piuuno{margin:0}
+/* Le quattro scelte sul +1: una sotto l'altra, ciascuna su una riga */
+.voti.elenco{grid-template-columns:minmax(0,1fr)}
+.voti.elenco span{min-height:48px;padding:4px 2px;text-align:center;font:800 clamp(13px,4vw,18px)/1.25 var(--testo)}
 textarea{width:100%;min-height:96px;border:2px solid #8a774c;border-radius:14px;background:#fff;color:var(--inchiostro);padding:10px 14px;font:inherit;font-size:19px;resize:vertical}
 /* Le mascotte spuntano dal bordo della scheda */
 .mascotte{display:flex;justify-content:space-around;align-items:flex-end;position:relative;z-index:1;margin:14px 4px -14px;pointer-events:none}
@@ -142,12 +163,25 @@ noscript p{margin-bottom:16px;font-weight:800;text-align:center}
       </div>
     </div>
 
+    <div class="cena">
+      <h2 class="titoletto"><img src="risorse/img/natale-agrifoglio.webp" alt="" width="44" height="38">Il tuo +1</h2>
+      <fieldset><div class="tessera"><legend>Porti un +1?</legend><div class="voti sino"><label><input type="radio" name="piu_uno" value="si" required><span>Sì</span></label><label><input type="radio" name="piu_uno" value="no" required><span>No</span></label></div></div></fieldset>
+      <fieldset id="dettagli-piuuno" hidden disabled>
+        <div class="campo">
+          <label for="piu_uno_nome">Nome del tuo +1</label>
+          <input id="piu_uno_nome" name="piu_uno_nome" type="text" autocomplete="off" autocapitalize="words" minlength="2" maxlength="60" aria-describedby="aiuto-piuuno" required>
+          <p class="aiuto" id="aiuto-piuuno">Può anche iscriversi per conto suo.</p>
+        </div>
+        <fieldset><div class="tessera"><legend>Il tuo +1 lo vuoi…</legend><div class="voti elenco"><label><input type="radio" name="piu_uno_squadra" value="obbligo_con" required><span>Obbligatoriamente in squadra con me</span></label><label><input type="radio" name="piu_uno_squadra" value="meglio_con" required><span>Preferibilmente in squadra con me</span></label><label><input type="radio" name="piu_uno_squadra" value="indifferente" required><span>Indifferente</span></label><label><input type="radio" name="piu_uno_squadra" value="meglio_contro" required><span>Preferibilmente contro di me</span></label></div></div></fieldset>
+      </fieldset>
+    </div>
+
     <div class="trappola" aria-hidden="true">
       <label>Lascia vuoto questo campo <input name="renna_extra" type="text" tabindex="-1" autocomplete="off"></label>
     </div>
 
     <div class="privacy">
-      <p><strong>Privacy.</strong> Nome, numero di telefono e voti sono usati solo dall'organizzatore per formare le squadre della serata. Le indicazioni alimentari (se mangi, cosa porti, intolleranze, allergie o altre necessità) servono solo a organizzare la cena. Dopo la serata viene tutto cancellato.</p>
+      <p><strong>Privacy.</strong> Nome, numero di telefono, voti e, se porti un +1, il suo nome e la tua preferenza di squadra sono usati solo dall'organizzatore per formare le squadre della serata. Le indicazioni alimentari (se mangi, cosa porti, intolleranze, allergie o altre necessità) servono solo a organizzare la cena. Dopo la serata viene tutto cancellato.</p>
       <label><input name="consenso" type="checkbox" required><span>Acconsento all'uso dei miei dati, comprese le eventuali indicazioni su intolleranze o allergie, per formare le squadre e organizzare la cena.</span></label>
     </div>
 
@@ -197,11 +231,17 @@ categorie.forEach(function (c) {
   $("categorie").appendChild(gruppo);
 });
 
+/* Nome e preferenza del +1: visibili (e obbligatori) solo se si risponde Sì. */
+function mostraPiuUno(si) { $("dettagli-piuuno").hidden = $("dettagli-piuuno").disabled = !si; }
 modulo.addEventListener("change", function (e) {
   if (e.target.name === "porta") $("campo-cosa").hidden = e.target.value !== "si";
+  if (e.target.name === "piu_uno") mostraPiuUno(e.target.value === "si");
 });
 /* Dopo "indietro" il browser può ricordare la scelta: il campo deve seguirla. */
-window.addEventListener("pageshow", function () { $("campo-cosa").hidden = modulo.elements.porta.value !== "si"; });
+window.addEventListener("pageshow", function () {
+  $("campo-cosa").hidden = modulo.elements.porta.value !== "si";
+  mostraPiuUno(modulo.elements.piu_uno.value === "si");
+});
 
 function controllaTelefono() {
   var cifre = telefono.value.replace(/\D/g, "").replace(/^(00)?39/, "");
@@ -235,6 +275,9 @@ modulo.addEventListener("submit", function (e) {
   dati.porta = f.porta.value === "si";
   dati.cosa_porta = dati.porta ? f.cosa_porta.value : "";
   dati.necessita = f.necessita.value;
+  dati.piu_uno = f.piu_uno.value === "si";
+  dati.piu_uno_nome = dati.piu_uno ? f.piu_uno_nome.value : "";
+  dati.piu_uno_squadra = dati.piu_uno ? f.piu_uno_squadra.value : "";
   errore.textContent = "";
   invia.disabled = true;
   etichetta.textContent = "Invio in corso…";

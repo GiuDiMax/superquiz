@@ -30,6 +30,7 @@ header{display:flex;align-items:center;gap:clamp(8px,1vw,18px);min-width:0}
 #trofeo{height:clamp(44px,8vh,84px);display:flex}
 #trofeo img{height:100%;width:auto;max-width:110px;object-fit:contain;animation:dondola 5s ease-in-out infinite}
 h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shadow:0 4px 0 var(--buio)}
+@media (min-width:1101px){h1{white-space:nowrap}}
 #stato{font-size:clamp(16px,1.25vw,21px);font-weight:700;flex:1 1 auto;min-width:0}
 .azioni{display:flex;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:14px;text-decoration:none;
@@ -45,12 +46,12 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
 
 /* Addobbi di Natale (creati da squadre.js): sempre dietro al contenuto, si animano solo transform e opacity */
 .natale{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;contain:strict}
-.neve{position:absolute;inset:-420px 0 0 -60px;opacity:.75;will-change:transform;animation:nevica 26s linear infinite,ondeggia 7s ease-in-out infinite alternate;
+.neve{position:absolute;inset:-420px 0 0 -60px;opacity:.75;will-change:transform;animation:nevica 26s linear infinite,dondola-neve 7s ease-in-out infinite alternate;
   background-size:420px 420px;background-image:radial-gradient(circle at 40px 60px,#fff 3px,transparent 4px),radial-gradient(circle at 190px 140px,#fff 4px,transparent 5px),
   radial-gradient(circle at 330px 40px,#fff 3px,transparent 4px),radial-gradient(circle at 110px 280px,#fff 4px,transparent 5px),radial-gradient(circle at 270px 330px,#fff 3px,transparent 4px),radial-gradient(circle at 385px 230px,#fff 4px,transparent 5px)}
 .neve.lenta{opacity:.45;animation-duration:44s,11s;animation-delay:0s,-5s;background-position:130px 90px}
 @keyframes nevica{to{transform:translate3d(0,420px,0)}}
-@keyframes ondeggia{from{translate:-18px 0}to{translate:18px 0}}
+@keyframes dondola-neve{from{translate:-18px 0}to{translate:18px 0}}
 .luci,.luci::before,.luci::after{position:absolute;inset:0 0 auto;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30'%3E%3Cpath d='M0 2q30 14 60 0M60 2q30 14 60 0M120 2q30 14 60 0M180 2q30 14 60 0' fill='none' stroke='%23072c36' stroke-width='3'/%3E%3Crect x='26' y='7' width='8' height='6' rx='2' fill='%23072c36'/%3E%3Cellipse cx='30' cy='18' rx='5.5' ry='7.5' fill='%23e5402c' opacity='.45'/%3E%3Crect x='86' y='7' width='8' height='6' rx='2' fill='%23072c36'/%3E%3Cellipse cx='90' cy='18' rx='5.5' ry='7.5' fill='%23ffcb3d' opacity='.45'/%3E%3Crect x='146' y='7' width='8' height='6' rx='2' fill='%23072c36'/%3E%3Cellipse cx='150' cy='18' rx='5.5' ry='7.5' fill='%2343b566' opacity='.45'/%3E%3Crect x='206' y='7' width='8' height='6' rx='2' fill='%23072c36'/%3E%3Cellipse cx='210' cy='18' rx='5.5' ry='7.5' fill='%235ccbf2' opacity='.45'/%3E%3C/svg%3E") repeat-x}
 .luci::before,.luci::after{content:"";background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30'%3E%3Ccircle cx='30' cy='17' r='13' fill='%23e5402c' opacity='.28'/%3E%3Cellipse cx='30' cy='18' rx='5.5' ry='7.5' fill='%23e5402c'/%3E%3Cellipse cx='28' cy='15' rx='1.5' ry='2.5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='150' cy='17' r='13' fill='%2343b566' opacity='.28'/%3E%3Cellipse cx='150' cy='18' rx='5.5' ry='7.5' fill='%2343b566'/%3E%3Cellipse cx='148' cy='15' rx='1.5' ry='2.5' fill='%23fff' opacity='.8'/%3E%3C/svg%3E");animation:brilla 3.2s ease-in-out infinite}
 .luci::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30'%3E%3Ccircle cx='90' cy='17' r='13' fill='%23ffcb3d' opacity='.28'/%3E%3Cellipse cx='90' cy='18' rx='5.5' ry='7.5' fill='%23ffcb3d'/%3E%3Cellipse cx='88' cy='15' rx='1.5' ry='2.5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='210' cy='17' r='13' fill='%235ccbf2' opacity='.28'/%3E%3Cellipse cx='210' cy='18' rx='5.5' ry='7.5' fill='%235ccbf2'/%3E%3Cellipse cx='208' cy='15' rx='1.5' ry='2.5' fill='%23fff' opacity='.8'/%3E%3C/svg%3E");animation-delay:-1.6s}
@@ -140,3 +141,10 @@ dialog.esce::backdrop{opacity:0;transition:opacity .18s}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after,::backdrop{animation:none!important;transition:none!important}
 }
+/* Squadra di turno: tutto il riquadro col suo colore, punteggio in negativo, le altre in secondo piano */
+.squadra.di-turno{background:var(--sq);box-shadow:0 0 0 4px #fff,0 0 22px 6px var(--sq);transform:translateY(-4px)}
+.squadra.di-turno .punti{background:var(--inchiostro);color:#fff}
+.squadra.di-turno .punti.neg{color:#ffb4a8}
+.squadra.di-turno .nome{font-weight:800}
+.squadra.di-turno .tondo{background:var(--panna)}
+#squadre:has(.di-turno) .squadra:not(.di-turno){opacity:.6}

@@ -7,6 +7,8 @@
 const CORPO_MASSIMO = 4096; // byte
 const ISCRITTI_MASSIMI = 500; // freno contro chi volesse riempire il database
 const CATEGORIE = ["film", "musica", "letteratura", "italia", "cultura_generale"];
+// Con chi vuole giocare il +1. Le stesse sigle stanno nel modulo, nel pannello e nello schema.
+const SQUADRE_PIU_UNO = ["obbligo_con", "meglio_con", "indifferente", "meglio_contro"];
 
 function risposta(stato, dati, altre) {
   return new Response(JSON.stringify(dati), {
@@ -103,21 +105,30 @@ export async function onRequest({ request, env }) {
   if (cosaPorta === null) return rifiuta("In \"Cosa porti?\" scrivi al massimo 100 caratteri.");
   const necessita = pulisciTesto(dati.necessita, 300);
   if (necessita === null) return rifiuta("Nelle intolleranze e necessità scrivi al massimo 300 caratteri.");
+  if (dati.piu_uno === undefined) return rifiuta("Il modulo è cambiato: ricarica la pagina e rispondi anche alla domanda sul +1.");
+  if (typeof dati.piu_uno !== "boolean") return rifiuta("Dicci se porti un +1.");
+  // Senza +1 nome e preferenza si azzerano, qualunque cosa arrivi.
+  const nomePiuUno = dati.piu_uno ? pulisciNome(dati.piu_uno_nome) : "";
+  if (nomePiuUno === null) return rifiuta("Scrivi il nome del tuo +1 (da 2 a 60 caratteri).");
+  const squadraPiuUno = dati.piu_uno ? dati.piu_uno_squadra : "";
+  if (dati.piu_uno && !SQUADRE_PIU_UNO.includes(squadraPiuUno)) return rifiuta("Scegli dove vuoi il tuo +1: in squadra con te o contro.");
   if (dati.consenso !== true) return rifiuta("Per iscriverti serve il consenso al trattamento dei dati.");
 
   try {
     // Stesso numero = aggiorna. Un numero nuovo entra solo se c'è ancora posto.
     const esito = await env.DB.prepare(
       `INSERT INTO iscrizioni (telefono, nome, film, musica, letteratura, italia, cultura_generale, consenso,
-                               mangia, porta, cosa_porta, necessita)
-       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, 1, ?9, ?10, ?11, ?12
+                               mangia, porta, cosa_porta, necessita, piu_uno, piu_uno_nome, piu_uno_squadra)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, 1, ?9, ?10, ?11, ?12, ?13, ?14, ?15
        WHERE (SELECT COUNT(*) FROM iscrizioni) < ?8 OR EXISTS (SELECT 1 FROM iscrizioni WHERE telefono = ?1)
        ON CONFLICT (telefono) DO UPDATE SET
          nome = excluded.nome, film = excluded.film, musica = excluded.musica, letteratura = excluded.letteratura,
          italia = excluded.italia, cultura_generale = excluded.cultura_generale, consenso = 1,
          mangia = excluded.mangia, porta = excluded.porta, cosa_porta = excluded.cosa_porta, necessita = excluded.necessita,
+         piu_uno = excluded.piu_uno, piu_uno_nome = excluded.piu_uno_nome, piu_uno_squadra = excluded.piu_uno_squadra,
          aggiornata_il = datetime('now')`
-    ).bind(telefono, nome, ...voti, ISCRITTI_MASSIMI, Number(dati.mangia), Number(dati.porta), cosaPorta, necessita).run();
+    ).bind(telefono, nome, ...voti, ISCRITTI_MASSIMI, Number(dati.mangia), Number(dati.porta), cosaPorta, necessita,
+      Number(dati.piu_uno), nomePiuUno, squadraPiuUno).run();
     if (!esito.meta.changes) return rifiuta("Le iscrizioni sono al completo: scrivi all'organizzatore.", 503);
   } catch (errore) {
     console.error("iscrizioni:", errore && errore.message);

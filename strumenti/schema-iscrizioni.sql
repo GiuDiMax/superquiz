@@ -15,5 +15,10 @@ CREATE TABLE IF NOT EXISTS iscrizioni (
   mangia           INTEGER DEFAULT NULL CHECK (mangia IN (0, 1)),
   porta            INTEGER DEFAULT NULL CHECK (porta IN (0, 1)),
   cosa_porta       TEXT NOT NULL DEFAULT '',
-  necessita        TEXT NOT NULL DEFAULT ''
+  necessita        TEXT NOT NULL DEFAULT '',
+  -- Accompagnatore (NULL = iscritto prima che ci fosse la domanda)
+  piu_uno          INTEGER DEFAULT NULL CHECK (piu_uno IN (0, 1)),
+  piu_uno_nome     TEXT NOT NULL DEFAULT '',
+  piu_uno_squadra  TEXT NOT NULL DEFAULT ''
+    CHECK (piu_uno_squadra IN ('', 'obbligo_con', 'meglio_con', 'indifferente', 'meglio_contro'))
 );

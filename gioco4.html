@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>La Sarabanda sotto l’Albero – Superquiz</title>
+<link rel="icon" type="image/png" href="risorse/img/favicon.png">
+<link rel="apple-touch-icon" href="risorse/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b4351">
 <!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -25,7 +27,7 @@
 .casella:active{transform:scale(.96)}
 .casella:focus-visible{z-index:2;box-shadow:0 0 0 8px var(--inchiostro)}
 .casella .num{font:400 clamp(44px,min(12vh,6.4vw),124px)/1 var(--titoli)}
-.casella .info{max-width:100%;font-weight:800;font-size:clamp(14px,1.05vw,20px);line-height:1.15;overflow-wrap:anywhere;
+.casella .info{max-width:100%;font-weight:800;font-size:clamp(14px,1.05vw,20px);line-height:1.15;overflow-wrap:break-word;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .casella.usata{background:var(--buio);color:var(--tenue);box-shadow:inset 0 0 0 2px rgba(169,205,210,.28)}
 .casella.usata .num{font-size:clamp(26px,min(6vh,3.4vw),60px);text-decoration:line-through;text-decoration-thickness:3px}
@@ -64,7 +66,7 @@
 #tracce:empty{display:none}
 .traccia{display:flex;align-items:center;gap:6px;min-height:50px;background:#f6e7c2;border-radius:12px;padding:3px 4px 3px 12px}
 .traccia.nuova{animation:arriva .4s var(--molla)}
-.traccia b{flex:1;min-width:0;font-weight:800;font-size:17px;line-height:1.15;overflow-wrap:anywhere}
+.traccia b{flex:1;min-width:0;font-weight:800;font-size:17px;line-height:1.15;overflow-wrap:break-word}
 .traccia.zitta b{opacity:.6;text-decoration:line-through}
 .traccia button{min-height:44px;padding:4px 11px;border-radius:9px;background:var(--sabbia);font-weight:800;font-size:16px}
 .traccia button[aria-pressed=true]{background:var(--inchiostro);color:var(--panna)}
@@ -79,14 +81,14 @@
 .chi>.prenota:hover:not(:disabled){transform:translateY(-2px)}
 .chi>.prenota:active:not(:disabled){transform:translateY(4px)}
 .chi>.prenota:disabled{background:#eadcb8;box-shadow:inset 8px 0 0 var(--sq);padding-left:20px;cursor:default}
-.chi b{display:block;font-weight:800;font-size:clamp(18px,1.4vw,25px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chi b{display:block;font-weight:800;font-size:clamp(17px,1.3vw,23px);line-height:1.15;overflow:hidden;text-overflow:ellipsis}
 .chi span{font-size:16px;font-weight:700}
 .chi .tondo{height:auto}
-.palco{background:var(--sq);color:var(--inchiostro);border-radius:22px;padding:clamp(14px,2.4vh,28px);text-align:center;display:grid;gap:clamp(8px,1.6vh,16px)}
+.palco{grid-template-columns:minmax(0,1fr);background:var(--sq);color:var(--inchiostro);border-radius:22px;padding:clamp(14px,2.4vh,28px);text-align:center;display:grid;gap:clamp(8px,1.6vh,16px)}
 .palco.entra{animation:botto .55s var(--molla)}
 @keyframes botto{0%{transform:scale(.3) rotate(-6deg);opacity:0}55%{opacity:1}}
 .palco p{font-weight:800;font-size:clamp(18px,1.6vw,28px)}
-.palco strong{font:400 clamp(38px,5.6vw,104px)/1 var(--titoli);overflow-wrap:anywhere}
+.palco strong{font:400 clamp(38px,5.6vw,104px)/1 var(--titoli);overflow:hidden;text-overflow:ellipsis}
 .palco.vinta strong{font-size:clamp(30px,3.6vw,64px)}
 .palco div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .palco .btn{min-height:56px;font-size:clamp(18px,1.4vw,25px);padding:8px 24px}
@@ -96,7 +98,7 @@
 .risposte>*{min-height:64px;min-width:0;border-radius:14px;padding:8px 14px}
 .risposte button{background:var(--sabbia);font-weight:800;font-size:clamp(16px,1.15vw,20px)}
 .risposte button:hover{background:#dfca95}
-.risposte .svelata{background:var(--buio);color:var(--giallo);display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:clamp(19px,1.7vw,30px);line-height:1.15;overflow-wrap:anywhere}
+.risposte .svelata{background:var(--buio);color:var(--giallo);display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:clamp(19px,1.7vw,30px);line-height:1.15;overflow-wrap:break-word}
 .risposte .svelata.nuova{animation:gira-carta .5s var(--molla)}
 .risposte small{color:var(--panna);font-size:15px;font-weight:700}
 @keyframes gira-carta{from{transform:perspective(900px) rotateX(-90deg)}}
@@ -208,14 +210,20 @@ function preparaCanzoni() {
   for (var c = 0; c < CATEGORIE.length; c++) for (var i = 0; i < dati[CATEGORIE[c].chiave].length; i++) {
     var cat = CATEGORIE[c], d = dati[cat.chiave][i], multi = cat.chiave === "multitraccia";
     if (!d || !d.titolo) return "In risorse/canzoni.js, categoria " + cat.chiave + ", la canzone numero " + (i + 1) + " non ha il titolo.";
-    canzoni[cat.sigla + (i + 1)] = { d: d, cat: cat, n: i + 1, multi: multi, tracce: multi ? leggiTracce(d) : d.audio ? [{ nome: "Base", src: indirizzo("", d.audio) }] : [] };
+    canzoni[cat.sigla + (i + 1)] = { d: d, cat: cat, n: i + 1, multi: multi, tracce: multi ? leggiTracce(d) : leggiBase(d) };
   }
   return "";
 }
 function leggiTracce(d) {
   return (d.tracce || []).filter(function (x) { return x && x.file; }).map(function (x) {
-    return { nome: x.nome || "Strumento", src: indirizzo(d.cartella || "", x.file), chiave: (d.cartella || "") + x.file, facoltativa: !!x.facoltativa };
+    var sorgenti = [d.cartella, d.remoto].filter(Boolean).map(function (c) { return indirizzo(c, x.file); });
+    return { nome: x.nome || "Strumento", src: sorgenti[0] || indirizzo("", x.file), riserva: sorgenti[1], chiave: (d.cartella || "") + x.file, facoltativa: !!x.facoltativa };
   });
+}
+/* Brano con un file solo: «audio» (copia sul computer) e, se manca, «remoto» (online). */
+function leggiBase(d) {
+  var sorgenti = [d.audio, d.remoto].filter(Boolean).map(function (s) { return indirizzo("", s); });
+  return sorgenti.length ? [{ nome: "Base", src: sorgenti[0], riserva: sorgenti[1] }] : [];
 }
 /* Strumenti entrati che contano: quelli con il file rotto non tolgono punti. */
 function entrati(id) {
@@ -369,11 +377,17 @@ function caricaWeb(io, elenco) {
   function uno() {
     var i = prossimo++;
     if (L !== io || i >= elenco.length) return Promise.resolve();
-    var t = io.tracce[i];
-    return leggiByte(elenco[i]).then(function (byte) {
-      if (L !== io) return null;
-      t.salto = silenzioIniziale(byte);
-      return contesto().decodeAudioData(byte);
+    var t = io.tracce[i], x = elenco[i];
+    function apri(sorgente) {
+      return leggiByte(sorgente).then(function (byte) {
+        if (L !== io) return null;
+        t.salto = silenzioIniziale(byte);
+        return contesto().decodeAudioData(byte);
+      });
+    }
+    return apri(x).catch(function (e) {
+      if (!x.riserva) throw e;                        // il file sul computer manca: si usa «remoto»
+      return apri({ src: x.riserva });
     }).then(function (b) { t.buffer = b; }).catch(function () { t.stato = "errore"; }).then(function () {
       io.pronti++;
       if (L === io) disegnaLettore();
@@ -399,7 +413,11 @@ function usaAudio(io, elenco) {
   io.modo = "audio";
   io.tracce.forEach(function (t, i) {
     t.a = new Audio(); t.a.preload = "auto"; t.a.muted = true;
-    t.a.addEventListener("error", function () { if (L === io) { t.stato = "errore"; disegna(); } });
+    var riserva = elenco[i].riserva;
+    t.a.addEventListener("error", function () {
+      if (L !== io) return;
+      if (riserva) { t.a.src = riserva; riserva = ""; } else { t.stato = "errore"; disegna(); }
+    });
     t.a.src = elenco[i].src;
   });
 }
