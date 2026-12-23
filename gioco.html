@@ -11,20 +11,19 @@
 <style>
 #giochi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.3vw,24px);min-height:0}
 .gioco{border-radius:28px;min-width:0;min-height:0;display:flex;flex-direction:column;padding:clamp(16px,2.2vw,40px)}
-.gioco h2{font:400 clamp(22px,min(2.8vw,5.2vh),60px)/1.05 var(--titoli);text-wrap:balance}
+.gioco h2{font:400 clamp(20px,min(2.4vw,4.6vh),56px)/1.05 var(--titoli);text-wrap:balance}
 .gioco p{font-size:clamp(14px,min(1.4vw,2.6vh),25px);line-height:1.3;font-weight:700}
-a.gioco{position:relative;overflow:hidden;background:var(--sfondo);color:var(--inchiostro);text-decoration:none;display:grid;grid-template-columns:auto minmax(0,1fr) 29%;grid-template-rows:auto auto minmax(min-content,1fr);gap:6px clamp(10px,1.4vw,26px);
+a.gioco{position:relative;overflow:hidden;background:var(--sfondo);color:var(--inchiostro);text-decoration:none;display:grid;grid-template-columns:auto minmax(0,1fr) 36%;grid-template-rows:auto auto minmax(min-content,1fr);gap:6px clamp(10px,1.4vw,26px);
   box-shadow:inset 0 -12px 0 rgba(16,39,46,.2),inset 0 4px 0 rgba(255,255,255,.45);animation:arriva .55s var(--molla) backwards;transition:transform .2s var(--molla),filter .2s}
 a.gioco:nth-child(2){animation-delay:.08s}a.gioco:nth-child(3){animation-delay:.16s}a.gioco:nth-child(4){animation-delay:.24s}
 a.gioco:hover{transform:translateY(-4px);filter:brightness(1.04)}
 a.gioco:active{transform:scale(.985)}
-.gioco>.figura{grid-column:3;grid-row:1/3;min-height:0}
-.gioco>.figura img{width:100%;height:100%;object-fit:contain;animation:dondola 5s ease-in-out infinite;filter:drop-shadow(0 8px 7px rgba(16,39,46,.28))}
+.gioco>.figura{grid-column:3;grid-row:1/4;position:relative;min-width:0;min-height:0}
+.gioco>.figura img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:dondola 5s ease-in-out infinite;filter:drop-shadow(0 8px 7px rgba(16,39,46,.28))}
 .gioco h2,.gioco>p{grid-column:2;min-width:0}
 .gioco h2{padding-top:.25em}
 .gioco.senza h2,.gioco.senza>p{grid-column:2/-1}
-.fondo{grid-column:1/-1;align-self:end;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.fondo .btn{background:var(--inchiostro);color:var(--panna);font-size:clamp(17px,1.25vw,24px);padding:8px 22px;border-radius:18px}
+.fondo{grid-column:1/3;align-self:end;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .numero{grid-column:1;grid-row:1/3;align-self:center;height:clamp(64px,8vw,150px);width:auto;
   filter:drop-shadow(0 8px 6px rgba(16,39,46,.35));animation:numero 3.6s ease-in-out infinite;animation-delay:var(--r)}
 @keyframes numero{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-7px) rotate(7deg) scale(1.07)}}
@@ -33,8 +32,8 @@ a.gioco:active{transform:scale(.985)}
 @media (max-width:760px){
   #giochi{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
   a.gioco{grid-template-rows:auto auto auto}
-  a.gioco{grid-template-columns:auto minmax(0,1fr) 25%;padding-top:26px}
-  .gioco>.figura{height:auto;max-height:120px}
+  a.gioco{grid-template-columns:auto minmax(0,1fr) 34%;padding-top:26px}
+  .gioco>.figura{height:140px;align-self:center}
   h1{font-size:clamp(24px,7.6vw,40px)}
   #stato{flex:1 1 150px;order:0}
 }
@@ -54,33 +53,33 @@ a.gioco:active{transform:scale(.985)}
 </header>
 
 <main id="giochi" aria-label="Giochi">
-  <a class="gioco" href="gioco1.html" style="--sfondo:#ffc43d" aria-labelledby="g1-titolo g1-vai" aria-describedby="g1-stato">
+  <a class="gioco" href="gioco1.html" style="--sfondo:#ffc43d" aria-labelledby="g1-titolo" aria-describedby="g1-stato">
     <div class="figura" data-img="risorse/img/gioco1.webp" aria-hidden="true"></div>
     <img class="numero" src="risorse/img/numero-1.webp" alt="" style="--r:-1s">
     <h2 id="g1-titolo">Il tabellone</h2>
     <p>Cinque categorie, domande da 100 a 500 punti.</p>
-    <div class="fondo"><p id="g1-stato"></p><span class="btn" id="g1-vai">Gioca</span></div>
+    <div class="fondo"><p id="g1-stato"></p></div>
   </a>
-  <a class="gioco" href="gioco2.html" style="--sfondo:#6fd98f" aria-labelledby="g2-titolo g2-vai" aria-describedby="g2-stato">
+  <a class="gioco" href="gioco2.html" style="--sfondo:#6fd98f" aria-labelledby="g2-titolo" aria-describedby="g2-stato">
     <div class="figura" data-img="risorse/img/gioco2.webp" aria-hidden="true"></div>
     <img class="numero" src="risorse/img/numero-2.webp" alt="" style="--r:-2s">
     <h2 id="g2-titolo">Brani Spotify</h2>
     <p>Scova i brani meno ascoltati, ma evita le bombe.</p>
-    <div class="fondo"><p id="g2-stato"></p><span class="btn" id="g2-vai">Gioca</span></div>
+    <div class="fondo"><p id="g2-stato"></p></div>
   </a>
-  <a class="gioco" href="gioco3.html" style="--sfondo:#ff7a59" aria-labelledby="g3-titolo g3-vai" aria-describedby="g3-stato">
+  <a class="gioco" href="gioco3.html" style="--sfondo:#ff7a59" aria-labelledby="g3-titolo" aria-describedby="g3-stato">
     <div class="figura" data-img="risorse/img/gioco3.webp" aria-hidden="true"></div>
     <img class="numero" src="risorse/img/numero-3.webp" alt="" style="--r:-3s">
     <h2 id="g3-titolo">Quale dei due?</h2>
     <p>Due film a confronto: scegli quello giusto.</p>
-    <div class="fondo"><p id="g3-stato"></p><span class="btn" id="g3-vai">Gioca</span></div>
+    <div class="fondo"><p id="g3-stato"></p></div>
   </a>
-  <a class="gioco" href="gioco4.html" style="--sfondo:#5cc8e8" aria-labelledby="g4-titolo g4-vai" aria-describedby="g4-stato">
+  <a class="gioco" href="gioco4.html" style="--sfondo:#5cc8e8" aria-labelledby="g4-titolo" aria-describedby="g4-stato">
     <div class="figura" data-img="risorse/img/gioco4.webp" aria-hidden="true"></div>
     <img class="numero" src="risorse/img/numero-4.webp" alt="" style="--r:-4s">
     <h2 id="g4-titolo">Indovina il brano</h2>
     <p>Dalla MIDI e dalla multitraccia, a chi si prenota.</p>
-    <div class="fondo"><p id="g4-stato"></p><span class="btn" id="g4-vai">Gioca</span></div>
+    <div class="fondo"><p id="g4-stato"></p></div>
   </a>
 </main>
 <section id="squadre" aria-label="Squadre e punteggi"></section>
@@ -110,7 +109,6 @@ function aggiorna() {
     if (g.n === 1) fatte = fatte.filter(function (id) { return celle.indexOf(id) >= 0; });
     var finito = g.totale > 0 && fatte.length >= g.totale;
     document.getElementById("g" + g.n + "-stato").textContent = !fatte.length ? "Da giocare" : finito ? "Completato" : fatte.length + " " + g.cosa[fatte.length === 1 ? 0 : 1] + " su " + g.totale;
-    document.getElementById("g" + g.n + "-vai").textContent = !fatte.length ? "Gioca" : finito ? "Rivedi" : "Continua";
   });
 }
 SQ.avvia({ cambio: aggiorna });
