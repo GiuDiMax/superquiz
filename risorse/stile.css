@@ -63,9 +63,10 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
 /* Squadre */
 #squadre{display:flex;gap:var(--gap);min-width:0}
 .squadra{flex:1 1 0;min-width:0;container-type:inline-size;background:var(--panna);color:var(--inchiostro);border-radius:18px;padding:7px 10px 9px;
-  border-top:8px solid var(--sq);display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:center}
+  border-top:8px solid var(--sq);display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-content:center}
+.squadra>.riga{grid-column:2}
 .riga{display:flex;align-items:center;gap:6px;min-width:0}
-.avatar{flex:none;width:clamp(44px,4vw,68px);height:clamp(44px,4vw,68px);object-fit:contain;filter:drop-shadow(0 3px 3px rgba(16,39,46,.3));animation:ondeggia 4.8s ease-in-out infinite}
+.avatar{flex:none;grid-row:1/span 2;align-self:center;width:clamp(56px,30cqw,104px);height:clamp(56px,min(30cqw,13vh),104px);object-fit:contain;filter:drop-shadow(0 3px 3px rgba(16,39,46,.3));animation:ondeggia 4.8s ease-in-out infinite}
 @keyframes ondeggia{50%{transform:translateY(-3px) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){.avatar{animation:none}}
 .nome{flex:1;min-width:0;width:100%;height:44px;border:2px solid transparent;border-radius:10px;background:transparent;padding:0 8px;
@@ -83,8 +84,9 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
 @keyframes salto{35%{transform:scale(1.3)}}
 /* Carte strette: meno spazio ad avatar e margini, più al nome */
 @container (max-width:280px){
-  .avatar{width:36px;height:36px}
-  .riga:first-child{gap:3px}
+  .squadra{column-gap:4px}
+  .avatar{width:54px;height:64px}
+  .riga{gap:2px}
   .nome{font-size:16px;padding:0 3px}
 }
 
@@ -132,8 +134,9 @@ dialog.esce::backdrop{opacity:0;transition:opacity .18s}
   header .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #squadre{position:sticky;bottom:0;z-index:3;overflow-x:auto;background:var(--buio);margin:0 -8px -8px;padding:8px}
   .squadra{flex:1 0 max(calc(50% - 4px),178px);padding:2px 5px 5px;gap:0}
-  .riga,.riga:first-child{gap:2px}
-  .squadra .avatar{width:24px;height:24px}
+  .riga{gap:2px}
+  .squadra{column-gap:3px}
+  .squadra .avatar{width:40px;height:52px}
   .squadra .nome{font-size:16px;padding:0 2px}
   .punti{font-size:26px}
   #avviso{bottom:140px}

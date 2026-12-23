@@ -33,7 +33,7 @@ const PASSO_MANUALE = estrai("risorse/squadre.js", /PASSO = (\d+)/);
 const NOMI = estrai("risorse/squadre.js", /var NOMI = (\[[^\]]*\])/);
 const PUNTI_FILM = estrai("gioco3.html", /PUNTI = (\d+)/);
 const QUANTI_BRANI = estrai("gioco2.html", /QUANTE = (\d+)/);
-const FIN = estrai("gioco5.html", /var regole = (\{[\s\S]*?\n\});/);
+const FIN = estrai("gioco6.html", /var regole = (\{[\s\S]*?\n\});/);
 
 /* ---------- Utilità ---------- */
 const h = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -55,7 +55,8 @@ const righe = (voci) => '<table class="regole">' + voci.map((v) => `<tr><th>${v[
 const capitolo = (id, numero, nome, contenuto) =>
   `<section class="capitolo" id="${id}"><h2><span class="pallino">${numero}</span>${h(nome)}</h2>${contenuto}</section>`;
 
-const NOMI_GIOCHI = ["La Tombolona del Sapere", "Jingle Bomb!", "Pandoro o Panettone?", "La Sarabanda sotto l’Albero", "Il Cenone dei Campioni"];
+const NOMI_GIOCHI = ["La Tombolona del Sapere", "Jingle Bomb!", "Pandoro o Panettone?", "La Sarabanda sotto l’Albero", "Risate sotto il Vischio", "Il Cenone dei Campioni"];
+const AGGIUNTE = estrai("gioco5.html", /var AGGIUNTE = (\[[^\]]*\])/);
 
 /* ---------- Gioco 1 ---------- */
 function gioco1() {
@@ -181,6 +182,16 @@ function gioco4() {
 
 /* ---------- Gioco 5 ---------- */
 function gioco5() {
+  return righe([
+    ["Come si gioca", "<b>Gara di barzellette</b> a squadre. Non ci sono domande né turni obbligatori: ordine e giudizio li decide il conduttore."],
+    ["Punti", `Dopo ogni barzelletta si toccano i tasti ${AGGIUNTE.map((v) => "<b>" + segno(v) + "</b>").join(", ")} sotto la squadra. Si possono usare più volte; in questo gioco i punti si aggiungono soltanto.`],
+    ["Errori", "«Annulla l’ultima aggiunta» toglie l’ultimo punteggio dato in questo gioco."],
+    ["Il resto", "I punti si sommano a quelli degli altri giochi, quindi contano per scegliere le finaliste e per il podio. «Reset» del solo gioco toglie solo i punti delle barzellette."]
+  ]);
+}
+
+/* ---------- Gioco 6 ---------- */
+function gioco6() {
   const max = FIN.valoreMassimo, min = FIN.valoreMinimo, pezzi = FIN.film.colonne * FIN.film.righe, q = FIN.quotaSbagliato;
   const indizi = 4;
   const scala = Array.from({ length: indizi + 1 }, (_, p) => Math.max(min, max - p * FIN.musica.perIndizio));
@@ -209,7 +220,7 @@ function gioco5() {
 
 /* ---------- Pagina ---------- */
 const oggi = new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
-const capitoli = [gioco1, gioco2, gioco3, gioco4, gioco5].map((f, i) => capitolo("g" + (i + 1), i + 1, NOMI_GIOCHI[i], f())).join("\n");
+const capitoli = [gioco1, gioco2, gioco3, gioco4, gioco5, gioco6].map((f, i) => capitolo("g" + (i + 1), i + 1, NOMI_GIOCHI[i], f())).join("\n");
 const html = `<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Christmas Superquiz – Soluzioni per il conduttore</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -279,7 +290,7 @@ tr,.voce,.duello,.riquadro,.allarme{break-inside:avoid}
 <h3>Regole generali</h3>
 ${righe([
   ["Squadre", `Quattro: ${NOMI.map(h).join(", ")}. I nomi si cambiano cliccandoci sopra.`],
-  ["Punteggio", "I punti dei cinque giochi si sommano e possono andare sotto zero."],
+  ["Punteggio", "I punti dei sei giochi si sommano e possono andare sotto zero."],
   ["Correzioni", `I tasti − e + tolgono o aggiungono ${PASSO_MANUALE} punti; il punteggio si può anche scrivere a mano. «Annulla ultima» annulla l’ultima azione.`],
   ["Reset", "Azzera un solo gioco oppure tutto il Superquiz."]
 ])}

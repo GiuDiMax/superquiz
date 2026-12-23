@@ -1,6 +1,6 @@
 # Christmas Superquiz
 
-Quiz a squadre per feste: cinque giochi (l’ultimo è Il Cenone dei Campioni, tra le due squadre in testa), punteggi in comune.
+Quiz a squadre per feste: sei giochi (l’ultimo è Il Cenone dei Campioni, tra le due squadre in testa), punteggi in comune.
 
 ## Aprire in locale
 
@@ -22,7 +22,8 @@ Apri il file con un editor di testo (anche Blocco note), salva e ricarica la pag
 | `risorse/brani.js` | Jingle Bomb! |
 | `risorse/film.js` | Pandoro o Panettone? |
 | `risorse/canzoni.js` | La Sarabanda sotto l’Albero |
-| `risorse/finale-canzoni.js`, `risorse/finale-film.js` | Il Cenone dei Campioni (le regole del punteggio sono in cima a `gioco5.html`) |
+| `gioco5.html` | Risate sotto il Vischio, la gara di barzellette (nessuna domanda: solo punti) |
+| `risorse/finale-canzoni.js`, `risorse/finale-film.js` | Il Cenone dei Campioni (le regole del punteggio sono in cima a `gioco6.html`) |
 
 - Cambia solo ciò che sta tra virgolette; dentro un testo le virgolette si scrivono `\"`.
 - Non cambiare gli `id`: servono a ricordare le caselle già giocate.

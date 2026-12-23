@@ -10,7 +10,8 @@
         usate   { idCella: { esiti: { idSquadra: { giusta, delta } }, ...campi tuoi } }
         aperta  null oppure { id, mostra, ...campi tuoi }: il popup aperto
         ...più i campi propri del gioco (vedi "iniziale")
-     Nomi usati: "tabellone" (gioco1), "brani" (gioco2), "film" (gioco3).
+     Nomi usati: "tabellone" (gioco1), "brani" (gioco2), "film" (gioco3),
+     "sarabanda" (gioco4), "barzellette" (gioco5), "finale" (gioco6).
 
    HTML NECESSARIO nella pagina: <header> con #trofeo, #annulla, #reset;
      <section id="squadre">; poi <script src="risorse/squadre.js">.
@@ -385,7 +386,7 @@ function cartaSquadra(t) {
   nome.addEventListener("input", function () { io().nome = nome.value; carta.setAttribute("aria-label", nomeDi(io())); fatto(); });
   nome.addEventListener("change", function () { nome.value = io().nome = nomeDi(io()); fatto(); });
   nome.addEventListener("keydown", function (e) { if (e.key === "Enter") nome.blur(); });
-  su.append(faccia, nome);
+  su.append(nome);
   var punti = el("input", "punti"), inizio = t.punti;
   punti.type = "number"; punti.step = "any"; punti.value = t.punti; punti.dataset.id = id;
   punti.setAttribute("aria-label", "Punteggio della squadra"); punti.title = "Clicca per scrivere il punteggio";
@@ -411,7 +412,7 @@ function cartaSquadra(t) {
     };
   }
   giu.append(bottone("tondo", ICONE.meno, "Togli " + PASSO + " punti", passo(-PASSO)), punti, bottone("tondo", ICONE.piu, "Aggiungi " + PASSO + " punti", passo(PASSO)));
-  carta.append(su, giu);
+  carta.append(faccia, su, giu);       // personaggio a sinistra; a destra nome e punteggio
   return carta;
 }
 function disegnaSquadre() {
@@ -490,7 +491,7 @@ function preparaReset(opz) {
 /* ---------- Nomi lunghi ----------
    Le parole non si spezzano mai: se un nome non ci sta (al massimo su due righe)
    si rimpicciolisce il carattere. Vale ovunque compaia il nome di una squadra. */
-var NOMI_A_VISTA = "#squadre .nome,.turno p,#turno .scelta-sq b,#p-elenco .scelta-sq b,.chi b,.palco strong,.finalista b,.scelta b,.sfidante b,.posto b,#classifica li span:nth-child(2),.a-chi";
+var NOMI_A_VISTA = "#squadre .nome,.turno p,#turno .scelta-sq b,#p-elenco .scelta-sq b,.chi b,.palco strong,.finalista b,.scelta b,.sfidante b,.posto b,#classifica li span:nth-child(2),.a-chi,.comico b";
 function adatta() {
   document.querySelectorAll(NOMI_A_VISTA).forEach(function (n) {
     n.style.fontSize = "";
