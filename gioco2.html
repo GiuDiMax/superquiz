@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brani Spotify – Superquiz</title>
+<meta name="theme-color" content="#0b4351">
+<!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="risorse/stile.css">
+<style>
+:root{--verde:#6fd98f}
+main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
+
+/* Turno */
+#turno{display:flex;align-items:center;gap:8px;min-width:0}
+#turno h2{flex:none;font:400 clamp(20px,1.7vw,32px)/1 var(--titoli);margin-right:4px}
+.scelta-sq{min-width:0;min-height:44px;padding:6px 16px;border-radius:12px;background:var(--buio);color:var(--panna);
+  border-left:10px solid var(--sq);font-weight:800;font-size:clamp(16px,1.15vw,21px);transition:background .14s,transform .14s}
+.scelta-sq b{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scelta-sq:hover{transform:translateY(-2px)}
+#turno .scelta-sq[aria-pressed=true]{background:var(--sq);color:var(--inchiostro)}
+#bombe-finali{margin-left:auto;flex:none}
+.squadra.di-turno{outline:5px solid var(--giallo);outline-offset:-1px}
+
+/* Carte: fronte (copertina, titolo, artista) e retro (punti) */
+#carte{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:var(--gap);min-height:0}
+.carta{min-width:0;min-height:0;padding:0;border-radius:16px;background:none;color:var(--inchiostro);perspective:900px;text-align:left;
+  display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);
+  transition:transform .18s var(--molla),filter .18s;animation:arriva .5s var(--molla) backwards;animation-delay:calc(var(--n)*18ms)}
+.carta:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.06);z-index:1}
+.carta:active{transform:scale(.96)}
+.carta:focus-visible{z-index:2;box-shadow:0 0 0 8px var(--inchiostro)}
+.gira{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);min-width:0;min-height:0;transform-style:preserve-3d}
+.pronto .gira{transition:transform .6s cubic-bezier(.4,.1,.2,1.1)}
+.girata .gira{transform:rotateY(180deg)}
+.faccia{position:relative;grid-area:1/1;min-width:0;min-height:0;overflow:hidden;border-radius:16px;background:var(--panna);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;align-items:stretch;box-shadow:0 5px 0 rgba(4,28,35,.55)}
+.retro{transform:rotateY(180deg);background:var(--verde);border-bottom:8px solid var(--sq,var(--sabbia))}
+.bomba .retro{background:var(--no);color:#fff}
+.cover{position:relative;flex:none;height:100%;aspect-ratio:1;overflow:hidden;display:block;background:var(--sabbia)}
+.cover svg,.cover img{position:absolute;inset:0;width:100%;height:100%;display:block;stroke:none}
+.cover img{object-fit:cover}
+.testi{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 10px;font-family:var(--testo)}
+.t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;font-weight:800;font-size:clamp(15px,min(2.5vh,1.3vw),28px);line-height:1.12}
+.a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;overflow-wrap:anywhere;font-weight:500;font-size:clamp(14px,min(2vh,1.05vw),21px);line-height:1.25}
+.retro .t{-webkit-line-clamp:1;font-size:clamp(14px,min(2vh,1.05vw),21px)}
+.v{font:400 clamp(22px,min(4.3vh,2.4vw),50px)/1 var(--titoli);white-space:nowrap}
+.pp{font-weight:700;font-size:clamp(12px,min(1.8vh,.95vw),18px);line-height:1.2;white-space:nowrap}
+.chi{position:absolute;right:6px;bottom:4px;width:clamp(24px,2.6vw,46px);aspect-ratio:1;object-fit:contain}
+.errore{align-self:center;margin:auto;max-width:680px;background:var(--panna);color:var(--inchiostro);padding:28px;border-radius:20px;font-size:21px;line-height:1.5}
+
+/* Popup della carta girata */
+#popup{--cat:var(--verde);width:min(1240px,calc(100vw - 24px))}
+#popup.bomba{--cat:var(--no)}
+#popup.scossa .scheda{animation:scossa .5s}
+@keyframes scossa{15%,45%,75%{transform:translate(-15px,5px)}30%,60%,90%{transform:translate(15px,-5px)}}
+.scheda{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);min-height:min(560px,calc(100vh - 20px))}
+.arte{position:relative;overflow:hidden;background:var(--cat);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+.arte::before{content:"";position:absolute;left:50%;top:44%;width:1600px;height:1600px;margin:-800px;
+  background:repeating-conic-gradient(rgba(255,255,255,.26) 0 10deg,transparent 10deg 20deg);animation:gira 40s linear infinite}
+.bomba .arte{color:#fff}
+.bomba .arte::before{opacity:.35}
+.arte>*{position:relative}
+.arte .figura{position:relative;width:100%;height:clamp(130px,34vh,340px);display:grid;place-items:center}
+.arte .cover{border-radius:18px;box-shadow:0 12px 24px rgba(16,39,46,.4)}
+.bomba .arte .cover{transform:rotate(-6deg);filter:grayscale(.6) brightness(.75)}
+.arte .scoppio{position:absolute;left:50%;top:50%;height:92%;width:auto;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 12px rgba(16,39,46,.5))}
+/* Effetti a schermo intero: fuori dalla scheda, così lo scossone non li sposta */
+.coriandolo,.onda,.lampo,.festa{position:fixed;left:0;top:0;pointer-events:none;z-index:5}
+.coriandolo{width:13px;height:20px;border-radius:3px}
+.onda{width:120px;height:120px;margin:-60px;border-radius:50%;border:16px solid var(--giallo)}
+.lampo{right:0;bottom:0;background:radial-gradient(circle at var(--x) var(--y),#fff 0,#ffcb3d 28%,#ff7a59 62%,transparent 100%)}
+.festa{width:min(70vh,90vw);aspect-ratio:1;object-fit:contain}
+.arte .nome-carta{font:400 clamp(24px,2.4vw,42px)/1.05 var(--titoli)}
+.arte .valore{font:400 clamp(46px,6vw,112px)/.95 var(--titoli);white-space:nowrap}
+.arte .valore small{font-size:.32em;margin-left:.2em}
+.arte .a-chi{font-weight:800;font-size:clamp(18px,1.5vw,28px);line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.corpo{display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.9vh,20px);padding:clamp(16px,2vw,34px);min-width:0}
+#p-titolo{font:400 clamp(28px,3vw,54px)/1.08 var(--titoli);overflow-wrap:anywhere;outline:0;box-shadow:none}
+#p-artista{font-weight:700;font-size:clamp(18px,1.7vw,30px);line-height:1.2;overflow-wrap:anywhere;margin-top:6px}
+.pop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;font-weight:800;font-size:clamp(17px,1.35vw,24px)}
+.pop .barra{height:18px;border-radius:9px;background:var(--sabbia);overflow:hidden}
+.pop .barra i{display:block;height:100%;border-radius:9px;background:var(--inchiostro)}
+.pop b{font:400 clamp(26px,2.2vw,40px)/1 var(--titoli)}
+#ascolto{flex:none}
+#ascolto iframe{display:block;width:100%;height:152px;border:0;border-radius:14px}
+#ascolto p{padding:16px;text-align:center;border:3px dashed #bfae86;border-radius:14px;font-size:18px;font-weight:700}
+#ascolto .lettore{display:flex;align-items:center;gap:16px;background:var(--buio);border-radius:16px;padding:12px 18px 14px 12px}
+.lettore .btn{flex:none;min-width:236px}
+.lettore .barra{flex:1;min-width:0;height:12px;border-radius:6px;background:var(--fondo-2);overflow:hidden}
+.lettore .barra i{display:block;height:100%;width:0;background:var(--giallo);border-radius:6px}
+#p-squadre{border:0;padding:0;min-width:0}
+#p-squadre h3{font-weight:800;font-size:clamp(17px,1.2vw,21px);margin-bottom:8px}
+#p-elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+#p-elenco .scelta-sq{background:#f6e7c2;color:var(--inchiostro);text-align:left;padding:7px 12px}
+#p-elenco .scelta-sq span{font-size:16px;font-weight:700}
+#p-elenco .scelta-sq[aria-pressed=true]{background:var(--sq);box-shadow:inset 0 0 0 4px var(--inchiostro)}
+#p-elenco .scelta-sq:focus-visible{outline-color:var(--inchiostro);box-shadow:none}
+.piede{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#chiudi{min-width:150px}
+
+@media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
+@media (min-width:761px) and (max-width:1100px){
+  .testi{padding:4px 6px}
+  .fronte .cover{height:auto;width:40%;align-self:center;border-radius:0 8px 8px 0}
+  .retro .cover{display:none}
+}
+@media (max-width:760px){
+  #turno{overflow-x:auto;padding:4px}
+  .scelta-sq{flex:none;max-width:60vw}
+  #carte{grid-template-rows:none;grid-auto-rows:1fr;flex:none}
+  .carta,.faccia{border-radius:10px}
+  .faccia{flex-direction:column}
+  .cover{height:auto;width:100%}
+  .testi{padding:4px 3px 6px;justify-content:flex-start;text-align:center;gap:3px}
+  .t,.retro .t{font-size:12px;line-height:1.1;-webkit-hyphens:auto;hyphens:auto}
+  .retro .t{-webkit-line-clamp:2}
+  .a{font-size:11px;line-height:1.15;-webkit-line-clamp:2}
+  .retro .testi{justify-content:center}
+  .v{font-size:clamp(17px,5.2vw,30px)}
+  .pp{font-size:11px}
+  .chi{right:auto;left:3px;top:3px;bottom:auto;width:26px}
+  .arte .cover{width:auto;height:100%}
+  .lettore .btn{min-width:0}
+  .scheda{grid-template-columns:minmax(0,1fr);min-height:0}
+  .arte{padding:12px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 14px;text-align:left;align-items:center}
+  .arte .figura{height:104px;grid-row:1/4}
+  #p-elenco{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #p-elenco .scelta-sq{max-width:none}
+  .piede .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="raggi" aria-hidden="true"></div>
+
+<header>
+  <a class="btn scuro" href="gioco.html" aria-label="Torna alla home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg><span>Home</span></a>
+  <div id="trofeo" aria-hidden="true"></div>
+  <h1>Brani Spotify</h1>
+  <p id="stato"></p>
+  <div class="azioni">
+    <button class="btn scuro" id="annulla" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Annulla ultima</span></button>
+    <button class="btn scuro" id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg><span>Reset</span></button>
+  </div>
+</header>
+
+<main>
+  <div id="turno" role="group" aria-labelledby="t-titolo">
+    <h2 id="t-titolo">Tocca a</h2>
+  </div>
+  <div id="carte" role="group" aria-label="Carte dei brani"></div>
+</main>
+<section id="squadre" aria-label="Squadre e punteggi"></section>
+
+<dialog id="popup" aria-labelledby="p-titolo" aria-describedby="p-artista p-carta p-valore p-a">
+  <div class="scheda">
+    <div class="arte" id="p-arte">
+      <div class="figura" id="p-figura" aria-hidden="true"></div>
+      <p class="nome-carta" id="p-carta"></p>
+      <p class="valore" id="p-valore"></p>
+      <p class="a-chi" id="p-a"></p>
+    </div>
+    <div class="corpo">
+      <div>
+        <h2 id="p-titolo" tabindex="-1"></h2>
+        <p id="p-artista"></p>
+      </div>
+      <div class="pop"><span id="p-pop-nome">Popolarità</span><div class="barra" aria-hidden="true"><i id="p-barra"></i></div><b id="p-pop"></b></div>
+      <div id="ascolto"></div>
+      <div id="p-squadre" role="group" aria-labelledby="p-chi">
+        <h3 id="p-chi">Punti assegnati a (tocca per correggere)</h3>
+        <div id="p-elenco"></div>
+      </div>
+      <div class="piede">
+        <button class="btn" id="copri" type="button">Rimetti in gioco</button>
+        <button class="btn scuro" id="chiudi" type="button">Chiudi</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="risorse/brani.js"></script>
+<script src="risorse/squadre.js"></script>
+<script>
+(function () {
+"use strict";
+var SQ = window.Superquiz, el = SQ.el, COLORI = SQ.COLORI, G = "brani", QUANTE = 25;
+var $ = function (id) { return document.getElementById(id); };
+var dati = (window.SUPERQUIZ_DATI || {})[G] || {}, regole = dati.regole || {};
+var brani = {};               // id carta ("b1") -> campi di brani.js + { punti, bomba, cover }
+var ids = [], bottoni = [];   // bottoni[posizione]
+var mostrata = null, popup = $("popup");
+var girando = false;          // true mentre la carta si gira, prima del popup
+var spostando = false;        // true mentre i punti passano da una squadra all'altra
+function gioco() { return SQ.gioco(G); }
+
+/* ---------- Brani e punteggi (regole in risorse/brani.js) ---------- */
+function preparaBrani() {
+  var lista = Array.isArray(dati.brani) ? dati.brani : [];
+  if (!lista.length) return "Non riesco a leggere i brani. Controlla che il file risorse/brani.js ci sia e che non manchi una virgola o una virgoletta.";
+  if (lista.length !== QUANTE) return "In risorse/brani.js servono " + QUANTE + " brani: ora sono " + lista.length + ".";
+  for (var i = 0; i < lista.length; i++) {
+    var b = lista[i];
+    if (!b || !b.titolo || typeof b.popolarita !== "number" || !isFinite(b.popolarita)) return "In risorse/brani.js il brano numero " + (i + 1) + " non ha il titolo, oppure la popolarità non è un numero.";
+    brani["b" + (i + 1)] = Object.assign({}, b);
+    ids.push("b" + (i + 1));
+  }
+  /* Dal più al meno popolare; a parità resta l'ordine del file. */
+  var classifica = ids.slice().sort(function (x, y) { return brani[y].popolarita - brani[x].popolarita || ids.indexOf(x) - ids.indexOf(y); });
+  var salvi = QUANTE - regole.bombe;
+  classifica.forEach(function (id, r) {
+    var b = brani[id];
+    b.bomba = r >= salvi;
+    b.punti = b.bomba ? regole.puntiBomba : regole.punteggio === "popolarita" ? regole.base - b.popolarita : (r + 1) * regole.passo;
+  });
+  return "";
+}
+function mescola() {
+  var a = ids.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+
+/* ---------- Turno ---------- */
+function esiste(id) { return SQ.squadre().some(function (t) { return t.id === id; }); }
+function diTurno() { var t = gioco().turno; return esiste(t) ? t : SQ.squadre()[0].id; }
+function dopo(id) {
+  var s = SQ.squadre(), i = s.findIndex(function (t) { return t.id === id; });
+  return s[(i + 1) % s.length].id;
+}
+function proprietaria(u) { return Object.keys(u.esiti)[0] || null; }
+
+/* Rimette in regola lo stato dopo ogni modifica. Una carta girata ha sempre una squadra:
+   se «Annulla ultima» le toglie i punti, la carta torna in gioco. */
+function sistema() {
+  var g = gioco(), ricoperta = false;
+  var o = Array.isArray(g.ordine) ? g.ordine : [];
+  if (o.length !== ids.length || ids.some(function (id) { return o.indexOf(id) < 0; })) g.ordine = mescola();
+  Object.keys(g.usate).forEach(function (id) {
+    if (!brani[id]) delete g.usate[id];
+    else if (!proprietaria(g.usate[id]) && !g.usate[id].scoperta) { delete g.usate[id]; ricoperta = true; }
+  });
+  /* Annullato un «Rimetti in gioco»: torna anche il turno di allora. */
+  if (g.rimessa && g.usate[g.rimessa.id]) { g.turno = g.rimessa.turno; g.ultima = g.rimessa.id; g.rimessa = null; }
+  if (g.aperta && !g.usate[g.aperta.id]) g.aperta = null;
+  SQ.salva();
+  return ricoperta;
+}
+
+/* ---------- Copertine ----------
+   Nell'ordine: campo "copertina", copertina presa da Spotify, disegno.
+   Il disegno sta sempre sotto: si vede finché l'immagine non arriva, o se manca. */
+var TINTE = [["#ff7a59", "#10272e", "#ffcb3d"], ["#5ccbf2", "#fff5de", "#b8301f"], ["#ffcb3d", "#0b4351", "#ff7a59"], ["#1d7a45", "#ffcb3d", "#fff5de"], ["#ffa9b8", "#b8301f", "#0b4351"]];
+var FORME = [
+  function (b, c) { return [62, 48, 34, 20, 8].map(function (r, i) { return '<circle cx="66" cy="62" r="' + r + '" fill="' + (i % 2 ? c : b) + '"/>'; }).join(""); },
+  function (b, c) { return '<circle cx="50" cy="46" r="32" fill="' + c + '"/>' + [52, 64, 76, 88].map(function (y, i) { return '<path d="M0 ' + y + "h100v" + (4 + i * 2) + 'H0z" fill="' + b + '"/>'; }).join(""); },
+  function (b, c) { return '<path d="M-10 50 50-10h26L-10 76zM-10 102 102-10h26L-10 128zM42 110 110 42v26l-42 42z" fill="' + b + '"/><circle cx="50" cy="50" r="21" fill="' + c + '"/>'; },
+  function (b, c) { return [38, 66, 84, 52, 72, 30].map(function (y, i) { return '<rect x="' + (9 + i * 14) + '" y="' + (94 - y) + '" width="11" height="' + y + '" rx="3" fill="' + (i % 2 ? c : b) + '"/>'; }).join(""); },
+  function (b, c) { return '<path d="M0 0h50a50 50 0 0 1-50 50zM100 50v50H50a50 50 0 0 1 50-50z" fill="' + b + '"/><path d="M50 0h50v50A50 50 0 0 1 50 0zM0 50a50 50 0 0 1 50 50H0z" fill="' + c + '"/>'; }
+];
+function copertina(id) {
+  var i = ids.indexOf(id), f = i % 5, giro = Math.floor(i / 5), t = TINTE[(f * 2 + giro) % 5], c = el("span", "cover");
+  c.dataset.brano = id;
+  c.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="' + t[0] + '"/><g transform="rotate(' + (f % 2 ? 0 : giro * 90) + ' 50 50)">' + FORME[f](t[1], t[2]) + "</g></svg>";
+  vesti(c);
+  return c;
+}
+function vesti(c) {
+  var src = brani[c.dataset.brano].cover;
+  if (!src || c.querySelector("img")) return;
+  var img = new Image(); img.alt = ""; img.draggable = false;
+  img.onerror = function () { img.remove(); };
+  img.src = src; c.appendChild(img);
+}
+function caricaCopertine() {
+  ids.forEach(function (id) {
+    var b = brani[id], codice = codiceSpotify(b.spotifyId);
+    if (b.copertina) { b.cover = b.copertina; return; }
+    if (!codice || !window.fetch) return;
+    fetch("https://open.spotify.com/oembed?url=https://open.spotify.com/track/" + codice)
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) {
+        if (!/^https:\/\//.test(d.thumbnail_url || "")) return;
+        b.cover = d.thumbnail_url;
+        document.querySelectorAll('.cover[data-brano="' + id + '"]').forEach(vesti);
+      }).catch(function () {});             // senza rete resta il disegno
+  });
+}
+
+/* ---------- Tabellone ---------- */
+function disegnaCarte() {
+  for (var n = 0; n < QUANTE; n++) (function (n) {
+    var b = el("button", "carta"), dentro = el("span", "gira"); b.type = "button"; b.style.setProperty("--n", n);
+    dentro.append(el("span", "faccia fronte"), el("span", "faccia retro")); b.appendChild(dentro);
+    b.addEventListener("click", function () { gira(gioco().ordine[n]); });
+    bottoni.push(b); $("carte").appendChild(b);
+  })(n);
+  $("carte").addEventListener("keydown", function (e) {
+    var n = bottoni.indexOf(document.activeElement), c = n % 5, a = -1;
+    if (n < 0) return;
+    if (e.key === "ArrowRight" && c < 4) a = n + 1;
+    else if (e.key === "ArrowLeft" && c > 0) a = n - 1;
+    else if (e.key === "ArrowDown") a = n + 5;
+    else if (e.key === "ArrowUp") a = n - 5;
+    else return;
+    e.preventDefault();
+    if (bottoni[a]) bottoni[a].focus();
+  });
+}
+function tastoSquadra(t, scelta, azione) {
+  var b = el("button", "scelta-sq"); b.type = "button"; b.style.setProperty("--sq", COLORI[t.colore]);
+  b.setAttribute("aria-pressed", scelta); b.dataset.sq = t.id;
+  b.appendChild(el("b", "", SQ.nomeDi(t)));
+  b.addEventListener("click", function () { azione(t.id); });
+  return b;
+}
+/* Ridisegna un gruppo di tasti squadra senza perdere il fuoco. */
+function riempi(box, tasti) {
+  var a = document.activeElement, fuoco = a && box.contains(a) ? a.dataset.sq : null;
+  box.querySelectorAll(".scelta-sq").forEach(function (n) { n.remove(); });
+  tasti.forEach(function (b) { box.appendChild(b); if (b.dataset.sq === fuoco) b.focus({ preventScroll: true }); });
+}
+function daGiocare() { var u = gioco().usate; return ids.filter(function (id) { return !u[id]; }); }
+function aggiorna() {
+  var g = gioco(), squadre = SQ.squadre(), turno = diTurno();
+  g.ordine.forEach(function (id, n) {
+    var b = bottoni[n], u = g.usate[id], d = brani[id];
+    var fronte = b.querySelector(".fronte"), retro = b.querySelector(".retro"), chi = d.titolo + (d.artista ? ", " + d.artista : "");
+    if (b.dataset.brano !== id) {           // si ridisegna solo ciò che cambia
+      b.dataset.brano = id; fronte.textContent = "";
+      var testi = el("span", "testi");
+      testi.append(el("span", "t", d.titolo), el("span", "a", d.artista || ""));
+      fronte.append(copertina(id), testi);
+    }
+    b.className = "carta" + (u ? " girata" + (u.bomba ? " bomba" : "") : "");
+    var t = u && squadre.find(function (q) { return q.id === proprietaria(u); });
+    if (t) b.style.setProperty("--sq", COLORI[t.colore]); else b.style.removeProperty("--sq");
+    var firma = u ? [id, u.punti, u.bomba, t && t.colore].join() : "";
+    if ((retro.dataset.firma || "") !== firma) {
+      retro.dataset.firma = firma; retro.textContent = "";
+      if (u) {
+        var esito = el("span", "testi");
+        esito.append(el("span", "t", d.titolo), el("span", "v", SQ.conSegno(u.punti)), el("span", "pp", (u.bomba ? "Bomba, pop. " : "Pop. ") + d.popolarita));
+        retro.append(copertina(id), esito);
+        if (t) {
+          var faccia = el("img", "chi"); faccia.alt = ""; faccia.onerror = function () { this.remove(); };
+          faccia.src = "risorse/img/avatar-" + (t.colore % 5 + 1) + ".png"; retro.appendChild(faccia);
+        }
+      }
+    }
+    b.setAttribute("aria-label", chi + (u ? ", " + (u.bomba ? "bomba, " : "") + "popolarità " + d.popolarita + ", " + SQ.conSegno(u.punti) + " punti" + (t ? " a " + SQ.nomeDi(t) : "") : ", da scegliere"));
+  });
+
+  riempi($("turno"), squadre.map(function (t) {
+    return tastoSquadra(t, t.id === turno, function (id) { gioco().turno = id; SQ.salva(); aggiorna(); });
+  }));
+  document.querySelectorAll("#squadre .squadra").forEach(function (c) {
+    c.classList.toggle("di-turno", c.querySelector(".punti").dataset.id === turno);
+  });
+
+  var resto = daGiocare(), bombe = resto.filter(function (id) { return brani[id].bomba; }).length;
+  var testo = (resto.length === 1 ? "Resta 1 brano" : "Restano " + resto.length + " brani") + ", " + (bombe === 1 ? "1 bomba" : bombe ? bombe + " bombe" : "nessuna bomba");
+  if (resto.length === QUANTE) testo = "Meno è popolare, più vale. Attenti: i " + bombe + " meno popolari sono bombe";
+  if (resto.length === bombe) {
+    var max = Math.max.apply(null, squadre.map(function (t) { return t.punti; }));
+    var primi = squadre.filter(function (t) { return t.punti === max; }).map(SQ.nomeDi);
+    testo = (bombe ? "Restano solo bombe: " : "Brani finiti: ") + (primi.length === 1 ? "in testa " + primi[0] : "parità tra " + primi.slice(0, -1).join(", ") + " e " + primi[primi.length - 1]);
+  }
+  $("stato").textContent = testo;
+
+  /* Finiti i brani buoni, le bombe si possono scoprire senza far perdere punti a nessuno. */
+  var fine = $("bombe-finali");
+  if (fine) fine.remove();
+  if (bombe && resto.length === bombe) {
+    fine = el("button", "btn giallo", "Scopri le bombe"); fine.type = "button"; fine.id = "bombe-finali";
+    fine.addEventListener("click", function () {
+      daGiocare().forEach(function (id) { gioco().usate[id] = { esiti: {}, punti: brani[id].punti, bomba: brani[id].bomba, scoperta: true }; });
+      SQ.salva(); aggiorna(); bottoni[0].focus({ preventScroll: true });
+    });
+    $("turno").appendChild(fine);
+  }
+}
+
+/* ---------- Girare una carta ---------- */
+function gira(id) {
+  var g = gioco(), b = brani[id];
+  if (popup.open || girando) return;
+  if (!g.usate[id]) {
+    var t = diTurno(), prima = { turno: t, ultima: g.ultima, rimessa: g.rimessa };
+    g.usate[id] = { esiti: {}, punti: b.punti, bomba: b.bomba, prima: prima };
+    g.ultima = id; g.rimessa = null; g.turno = dopo(t);
+    g.aperta = { id: id, mostra: true };
+    SQ.assegna(G, id, t, b.punti > 0, b.punti, prima);
+    /* Prima la carta si gira sul tabellone, poi si apre. */
+    girando = true;
+    setTimeout(function () {
+      girando = false;
+      var a = gioco().aperta;
+      if (!a || a.id !== id) return;                                             // annullata nel frattempo
+      if (document.querySelector("dialog[open]")) { gioco().aperta = null; SQ.salva(); return; }
+      mostra(id, true);
+    }, SQ.calmo.matches ? 0 : 620);
+    return;
+  }
+  mostra(id);
+}
+/* Passa i punti della carta a un'altra squadra. Se è l'ultima girata, il turno riparte da lì. */
+function sposta(id, squadra) {
+  var u = gioco().usate[id], vecchia = proprietaria(u);
+  if (vecchia === squadra) return;
+  spostando = true;
+  if (vecchia) SQ.correggi(G, id, vecchia);
+  spostando = false;
+  var g = gioco(), ultima = g.ultima === id;
+  if (ultima) g.turno = dopo(squadra);
+  SQ.assegna(G, id, squadra, u.punti > 0, u.punti, ultima ? u.prima : null);
+}
+function copri(id) {
+  var g = gioco(), u = g.usate[id];
+  if (g.ultima === id && u.prima) {
+    g.rimessa = { id: id, turno: g.turno };
+    g.turno = u.prima.turno; g.ultima = u.prima.ultima;
+  }
+  SQ.rimetti(G, [id]);
+}
+
+/* ---------- Popup ----------
+   Subito dopo l'apertura e dopo ogni scelta i clic sono ignorati per un attimo:
+   così un doppio clic non preme per sbaglio ciò che è appena comparso. */
+var sblocco = 0;
+function blocca() { sblocco = performance.now() + 400; }
+function bloccato() { return performance.now() < sblocco || popup.classList.contains("esce"); }
+
+function codiceSpotify(x) {
+  var m = /^(?:.*track[\/:])?([A-Za-z0-9]{22})(?:[?#\/].*)?$/.exec(String(x || "").trim());
+  return m ? m[1] : null;
+}
+var suono = null;
+function fermaAscolto() {
+  if (suono) { suono.pause(); suono = null; }
+  $("ascolto").textContent = "";
+}
+/* Anteprima dal file "audio"; se manca, lettore di Spotify con "spotifyId". */
+function disegnaAscolto(b) {
+  fermaAscolto();
+  var box = $("ascolto"), codice = codiceSpotify(b.spotifyId);
+  if (b.audio) {
+    var a = suono = new Audio(), riga = el("div", "lettore"), barra = el("div", "barra"), pieno = el("i");
+    var tasto = el("button", "btn giallo"), scritta = el("span");
+    a.preload = "auto"; tasto.type = "button";
+    function adegua() {
+      tasto.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + (a.paused ? "M7 4.5v15l12-7.5z" : "M7 5h3v14H7zM14 5h3v14h-3z") + '"/></svg>';
+      scritta.textContent = a.paused ? "Ascolta l'anteprima" : "Metti in pausa"; tasto.appendChild(scritta);
+    }
+    function guasto() { if (suono === a) { box.textContent = ""; box.appendChild(el("p", "", "Non riesco a riprodurre l'anteprima di questo brano")); } }
+    tasto.addEventListener("click", function () {
+      if (!a.paused) { a.pause(); return; }
+      var p = a.play(); if (p) p.catch(function (e) { if (e.name !== "AbortError") guasto(); });
+    });
+    ["play", "pause", "ended"].forEach(function (e) { a.addEventListener(e, adegua); });
+    a.addEventListener("timeupdate", function () { pieno.style.width = (a.duration ? a.currentTime / a.duration * 100 : 0) + "%"; });
+    a.addEventListener("error", guasto);
+    a.src = b.audio;
+    adegua(); barra.setAttribute("aria-hidden", "true"); barra.appendChild(pieno); riga.append(tasto, barra); box.appendChild(riga);
+    return;
+  }
+  if (!codice || navigator.onLine === false) {
+    box.appendChild(el("p", "", codice ? "Nessuna connessione: il brano non si può ascoltare." : "Ascolto non disponibile per questo brano"));
+    return;
+  }
+  var f = el("iframe"); f.title = "Ascolta " + b.titolo + " su Spotify";
+  f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+  f.src = "https://open.spotify.com/embed/track/" + codice;
+  box.appendChild(f);
+}
+function disegnaScelta(id) {
+  var u = gioco().usate[id], sua = proprietaria(u), lei = SQ.squadre().find(function (t) { return t.id === sua; });
+  $("p-a").textContent = lei ? "a " + SQ.nomeDi(lei) : "";
+  $("p-chi").textContent = sua ? "Punti assegnati a (tocca per correggere)" : "Punti non assegnati (tocca una squadra per darli)";
+  riempi($("p-elenco"), SQ.squadre().map(function (t) {
+    var b = tastoSquadra(t, t.id === sua, function (sq) {
+      if (bloccato()) return;
+      sposta(id, sq); blocca(); disegnaScelta(id);
+    });
+    b.appendChild(el("span", "", SQ.leggibile(t.punti) + " punti"));
+    return b;
+  }));
+}
+function mostra(id, nuova) {
+  var g = gioco(), u = g.usate[id], b = brani[id], n = g.ordine.indexOf(id);
+  if (!u || popup.open) return;
+  g.aperta = { id: id, mostra: true }; mostrata = id;
+  SQ.salva();
+
+  var r = bottoni[n].getBoundingClientRect();
+  popup.style.setProperty("--dx", Math.round(r.left + r.width / 2 - innerWidth / 2) + "px");
+  popup.style.setProperty("--dy", Math.round(r.top + r.height / 2 - innerHeight / 2) + "px");
+  popup.classList.toggle("bomba", !!u.bomba);
+  $("p-carta").textContent = u.bomba ? "È una bomba!" : "Punti ottenuti";
+  $("p-valore").textContent = SQ.conSegno(u.punti); $("p-valore").appendChild(el("small", "", " punti"));
+  $("p-titolo").textContent = b.titolo;
+  $("p-artista").textContent = b.artista || "";
+  $("p-pop").textContent = b.popolarita; $("p-pop-nome").textContent = b.stimata ? "Popolarità stimata" : "Popolarità";
+  $("p-barra").style.width = Math.max(0, Math.min(100, b.popolarita)) + "%";
+  $("p-figura").textContent = ""; $("p-figura").appendChild(copertina(id));
+  if (u.bomba) {
+    var ordigno = el("img", "scoppio"); ordigno.alt = ""; ordigno.onerror = function () { ordigno.remove(); };
+    ordigno.src = "risorse/img/bomba.png"; $("p-figura").appendChild(ordigno);
+  }
+  disegnaAscolto(b);
+  disegnaScelta(id);
+  blocca();
+  SQ.apri(popup, $("p-titolo"));
+  if (nuova && !SQ.calmo.matches && popup.animate) {
+    if (u.bomba) innesca();
+    setTimeout(function () {
+      if (popup.open && mostrata === id && !popup.classList.contains("esce")) { if (u.bomba) esplodi(); else festeggia(u.punti); }
+    }, u.bomba ? 950 : 480);
+  }
+}
+
+/* ---------- Effetti (solo quando la carta viene girata, mai con "meno animazioni") ---------- */
+function centro() { var r = $("p-figura").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+function effetto(n, passi, durata) {
+  popup.appendChild(n);
+  n.animate(passi, { duration: durata, fill: "both", easing: "ease-out" }).onfinish = function () { n.remove(); };
+}
+function schegge(quante, tinte, forza) {
+  var o = centro();
+  for (var i = 0; i < quante; i++) {
+    var c = el("i", "coriandolo"), ang = Math.random() * Math.PI * 2, f = forza * (.35 + Math.random() * .65), dx = Math.cos(ang) * f, dy = Math.sin(ang) * f - 60, g = Math.random() * 900;
+    c.style.background = tinte[i % tinte.length];
+    effetto(c, [
+      { transform: "translate(" + o.x + "px," + o.y + "px) rotate(0deg)", opacity: 1, easing: "cubic-bezier(.1,.7,.4,1)" },
+      { transform: "translate(" + (o.x + dx) + "px," + (o.y + dy) + "px) rotate(" + g + "deg)", opacity: 1, offset: .45, easing: "ease-in" },
+      { transform: "translate(" + (o.x + dx * 1.25) + "px," + (o.y + dy + 520) + "px) rotate(" + g * 2 + "deg)", opacity: 0 }
+    ], 1300 + Math.random() * 700);
+  }
+}
+/* La bomba pulsa, si gonfia e scoppia; poi resta al suo posto. */
+function innesca() {
+  var b = $("p-figura").querySelector(".scoppio"), p = "translate(-50%,-50%) ";
+  if (b) b.animate([
+    { transform: p + "scale(.5)", offset: 0 }, { transform: p + "scale(1)", offset: .35 }, { transform: p + "scale(.92) rotate(-5deg)", offset: .45 },
+    { transform: p + "scale(1.1) rotate(5deg)", offset: .55 }, { transform: p + "scale(1.6)", offset: .72 }, { transform: p + "scale(1)", offset: 1 }
+  ], { duration: 1320, easing: "ease-in-out" });
+}
+function esplodi() {
+  var o = centro(), lampo = el("i", "lampo"), t = "translate(" + o.x + "px," + o.y + "px) ";
+  lampo.style.setProperty("--x", o.x + "px"); lampo.style.setProperty("--y", o.y + "px");
+  effetto(lampo, [{ opacity: .9 }, { opacity: 0 }], 520);
+  effetto(el("i", "onda"), [{ transform: t + "scale(.2)", opacity: 1 }, { transform: t + "scale(9)", opacity: 0 }], 750);
+  schegge(56, ["#ff7a59", "#ffcb3d", "#10272e", "#b8301f", "#fff5de"], 620);
+  popup.classList.remove("scossa"); void popup.offsetWidth; popup.classList.add("scossa");
+}
+function festeggia(punti) {
+  var o = centro(), img = el("img", "festa"), t = "translate(" + o.x + "px," + o.y + "px) translate(-50%,-50%) ";
+  img.alt = ""; img.onerror = function () { img.remove(); }; img.src = "risorse/img/coriandoli.png";
+  effetto(img, [{ transform: t + "scale(.1) rotate(-40deg)", opacity: 1 }, { transform: t + "scale(1) rotate(8deg)", opacity: 1, offset: .5 }, { transform: t + "scale(1.2) rotate(16deg)", opacity: 0 }], 1100);
+  schegge(Math.round(20 + Math.min(40, Math.max(0, punti) / 5)), COLORI, 480);   // più punti, più coriandoli
+}
+
+SQ.preparaFinestra(popup);
+$("chiudi").addEventListener("click", function () { if (!bloccato()) SQ.chiudi(popup); });
+$("copri").addEventListener("click", function () {
+  if (bloccato()) return;
+  copri(mostrata); SQ.chiudi(popup);
+  SQ.avvisa("Brano di nuovo in gioco, punti restituiti");
+});
+popup.addEventListener("close", function () {
+  var id = mostrata, g = gioco();
+  popup.classList.remove("esce", "scossa");
+  fermaAscolto();
+  popup.querySelectorAll(".coriandolo,.onda,.lampo,.festa").forEach(function (n) { n.remove(); });
+  mostrata = null;
+  if (g.aperta && g.aperta.id === id) g.aperta = null;
+  SQ.salva(); aggiorna();
+  if (g.aperta) mostra(g.aperta.id);
+  else if (id) bottoni[g.ordine.indexOf(id)].focus({ preventScroll: true });
+});
+
+/* Chiamata dopo ogni modifica; esterna = arriva da un'altra scheda: allinea anche il popup. */
+function cambio(esterna) {
+  if (spostando) return;
+  var ricoperta = sistema();
+  aggiorna();
+  if (ricoperta && !esterna) SQ.avvisa("Brano di nuovo in gioco, punti annullati");
+  if (!esterna) return;
+  var a = gioco().aperta;
+  if (popup.open) {
+    if (!a || a.id !== mostrata) SQ.chiudi(popup);
+    else disegnaScelta(mostrata);
+  } else if (a && !girando) mostra(a.id);
+}
+
+/* ---------- Avvio ---------- */
+var errore = preparaBrani();
+if (errore) {
+  $("turno").hidden = true; $("carte").hidden = true;
+  document.querySelector("main").appendChild(el("p", "errore", errore));
+  SQ.avvia({ gioco: G, titolo: "i brani" });
+} else {
+  caricaCopertine(); disegnaCarte();
+  SQ.avvia({ gioco: G, titolo: "i brani", cambio: cambio,
+    iniziale: function () { return { ordine: mescola(), turno: null, ultima: null, rimessa: null }; } });
+  if (gioco().aperta) mostra(gioco().aperta.id);
+  /* Le carte già girate compaiono girate: l'animazione vale solo da qui in poi. */
+  void $("carte").offsetWidth; $("carte").classList.add("pronto");
+}
+})();
+</script>
+</body>
+</html>

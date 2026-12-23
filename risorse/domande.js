@@ -1,0 +1,82 @@
+/* ============================================================
+   SUPERQUIZ: LE DOMANDE
+   Modifica qui i testi, salva il file e ricarica la pagina (F5).
+
+   - Cambia solo ciò che sta tra le virgolette "..."
+   - Per usare le virgolette dentro un testo scrivi \"  (oppure « »)
+   - Per andare a capo dentro un testo scrivi \n
+   - Non cambiare gli "id": servono a ricordare le caselle già giocate
+   ============================================================ */
+
+window.SUPERQUIZ_DATI = window.SUPERQUIZ_DATI || {};
+
+/* Gioco 1: il tabellone. I prossimi giochi avranno un blocco proprio. */
+window.SUPERQUIZ_DATI.tabellone = {
+  categorie: [
+    {
+      id: "film",
+      nome: "Film",
+      immagine: "risorse/img/film.png",
+      colore: "#ff7a59",
+      domande: [
+        { punti: 100, domanda: "Domanda di prova – Film da 100", risposta: "Risposta di prova – Film da 100" },
+        { punti: 200, domanda: "Domanda di prova – Film da 200", risposta: "Risposta di prova – Film da 200" },
+        { punti: 300, domanda: "Domanda di prova – Film da 300", risposta: "Risposta di prova – Film da 300" },
+        { punti: 400, domanda: "Domanda di prova – Film da 400", risposta: "Risposta di prova – Film da 400" },
+        { punti: 500, domanda: "Domanda di prova – Film da 500", risposta: "Risposta di prova – Film da 500" }
+      ]
+    },
+    {
+      id: "musica",
+      nome: "Musica",
+      immagine: "risorse/img/musica.png",
+      colore: "#ffcb3d",
+      domande: [
+        { punti: 100, domanda: "Domanda di prova – Musica da 100", risposta: "Risposta di prova – Musica da 100" },
+        { punti: 200, domanda: "Domanda di prova – Musica da 200", risposta: "Risposta di prova – Musica da 200" },
+        { punti: 300, domanda: "Domanda di prova – Musica da 300", risposta: "Risposta di prova – Musica da 300" },
+        { punti: 400, domanda: "Domanda di prova – Musica da 400", risposta: "Risposta di prova – Musica da 400" },
+        { punti: 500, domanda: "Domanda di prova – Musica da 500", risposta: "Risposta di prova – Musica da 500" }
+      ]
+    },
+    {
+      id: "cultura",
+      nome: "Cultura generale",
+      immagine: "risorse/img/cultura.png",
+      colore: "#5ccbf2",
+      domande: [
+        { punti: 100, domanda: "Domanda di prova – Cultura generale da 100", risposta: "Risposta di prova – Cultura generale da 100" },
+        { punti: 200, domanda: "Domanda di prova – Cultura generale da 200", risposta: "Risposta di prova – Cultura generale da 200" },
+        { punti: 300, domanda: "Domanda di prova – Cultura generale da 300", risposta: "Risposta di prova – Cultura generale da 300" },
+        { punti: 400, domanda: "Domanda di prova – Cultura generale da 400", risposta: "Risposta di prova – Cultura generale da 400" },
+        { punti: 500, domanda: "Domanda di prova – Cultura generale da 500", risposta: "Risposta di prova – Cultura generale da 500" }
+      ]
+    },
+    {
+      id: "letteratura",
+      nome: "Letteratura",
+      immagine: "risorse/img/letteratura.png",
+      colore: "#ffa9b8",
+      domande: [
+        { punti: 100, domanda: "Domanda di prova – Letteratura da 100", risposta: "Risposta di prova – Letteratura da 100" },
+        { punti: 200, domanda: "Domanda di prova – Letteratura da 200", risposta: "Risposta di prova – Letteratura da 200" },
+        { punti: 300, domanda: "Domanda di prova – Letteratura da 300", risposta: "Risposta di prova – Letteratura da 300" },
+        { punti: 400, domanda: "Domanda di prova – Letteratura da 400", risposta: "Risposta di prova – Letteratura da 400" },
+        { punti: 500, domanda: "Domanda di prova – Letteratura da 500", risposta: "Risposta di prova – Letteratura da 500" }
+      ]
+    },
+    {
+      id: "italia",
+      nome: "Italia",
+      immagine: "risorse/img/italia.png",
+      colore: "#6fd98f",
+      domande: [
+        { punti: 100, domanda: "Domanda di prova – Italia da 100", risposta: "Risposta di prova – Italia da 100" },
+        { punti: 200, domanda: "Domanda di prova – Italia da 200", risposta: "Risposta di prova – Italia da 200" },
+        { punti: 300, domanda: "Domanda di prova – Italia da 300", risposta: "Risposta di prova – Italia da 300" },
+        { punti: 400, domanda: "Domanda di prova – Italia da 400", risposta: "Risposta di prova – Italia da 400" },
+        { punti: 500, domanda: "Domanda di prova – Italia da 500", risposta: "Risposta di prova – Italia da 500" }
+      ]
+    }
+  ]
+};

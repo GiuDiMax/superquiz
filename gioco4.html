@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Indovina il brano – Superquiz</title>
+<meta name="theme-color" content="#0b4351">
+<!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="risorse/stile.css">
+<style>
+/* Tabellone: due categorie, cinque canzoni ciascuna */
+#tabellone{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--gap);min-height:0}
+.fila{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(var(--quante,5),minmax(0,1fr));gap:var(--gap);min-height:0}
+.cat{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;min-height:0;overflow:hidden;background:var(--panna);color:var(--inchiostro);
+  border-radius:22px;padding:clamp(10px,1.4vw,26px);border-left:12px solid var(--cat)}
+.cat h2{font:400 clamp(22px,2.4vw,46px)/1.05 var(--titoli)}
+.cat p{font-weight:700;font-size:clamp(15px,1.1vw,21px);line-height:1.35}
+.casella{position:relative;min-width:0;min-height:0;padding:8px 8px 34px;border-radius:20px;background:var(--cat);color:var(--inchiostro);overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  box-shadow:inset 0 -8px 0 rgba(16,39,46,.26),inset 0 3px 0 rgba(255,255,255,.42);transition:transform .18s var(--molla),filter .18s;
+  animation:arriva .5s var(--molla) backwards;animation-delay:calc(var(--i)*55ms)}
+.casella:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.08);z-index:1}
+.casella:active{transform:scale(.96)}
+.casella:focus-visible{z-index:2;box-shadow:0 0 0 8px var(--inchiostro)}
+.casella .num{font:400 clamp(44px,min(12vh,6.4vw),124px)/1 var(--titoli)}
+.casella .info{max-width:100%;font-weight:800;font-size:clamp(14px,1.05vw,20px);line-height:1.15;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.casella.usata{background:var(--buio);color:var(--tenue);box-shadow:inset 0 0 0 2px rgba(169,205,210,.28)}
+.casella.usata .num{font-size:clamp(26px,min(6vh,3.4vw),60px);text-decoration:line-through;text-decoration-thickness:3px}
+.segni{position:absolute;right:8px;bottom:10px;display:flex;gap:3px;font-size:clamp(12px,1.9vh,19px)}
+.segni i{display:grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--sq);color:var(--inchiostro)}
+.segni svg{width:.95em;height:.95em;stroke-width:4}
+.errore{align-self:center;justify-self:center;grid-row:1/-1;max-width:680px;background:var(--panna);color:var(--inchiostro);padding:28px;border-radius:20px;font-size:21px;line-height:1.5}
+
+/* Popup della canzone */
+#popup{width:min(1320px,calc(100vw - 24px))}
+#popup.scossa{animation:scossa .42s}
+@keyframes scossa{20%,60%{transform:translateX(-13px)}40%,80%{transform:translateX(13px)}}
+.scheda{display:grid;grid-template-columns:minmax(0,28fr) minmax(0,72fr);min-height:min(660px,calc(100vh - 20px))}
+.arte{position:relative;overflow:hidden;background:var(--cat);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+.arte::before{content:"";position:absolute;left:50%;top:40%;width:1600px;height:1600px;margin:-800px;
+  background:repeating-conic-gradient(rgba(255,255,255,.26) 0 10deg,transparent 10deg 20deg);animation:gira 40s linear infinite}
+.arte>*{position:relative}
+.arte .figura{width:100%;height:clamp(120px,30vh,320px)}
+.arte .figura img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px rgba(16,39,46,.28))}
+.suona .arte .figura img{animation:dondola 1.1s ease-in-out infinite}
+.arte h2{font:400 clamp(24px,2.2vw,40px)/1.05 var(--titoli);outline:0;box-shadow:none}
+.arte .valore{font:400 clamp(44px,5.4vw,100px)/.95 var(--titoli)}
+.arte .valore small{font-size:.32em;margin-left:.2em}
+.onde{display:flex;align-items:flex-end;gap:6px;height:44px}
+.onde i{width:10px;height:100%;border-radius:5px;background:var(--inchiostro);transform:scaleY(.16);transform-origin:bottom}
+.suona .onde i{animation:onda .7s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.23s)}
+@keyframes onda{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.corpo{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,1.7vh,18px);padding:clamp(14px,1.8vw,30px);min-width:0}
+
+.lettore{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#play{min-width:150px;font-size:clamp(19px,1.5vw,26px);box-shadow:0 5px 0 #c08f0e}
+.barra{flex:1 1 120px;height:14px;border-radius:7px;background:var(--sabbia);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--inchiostro)}
+#audio-stato{flex:1 0 100%;font-weight:700;font-size:17px;line-height:1.35}
+#tracce{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+#tracce:empty{display:none}
+.traccia{display:flex;align-items:center;gap:6px;min-height:50px;background:#f6e7c2;border-radius:12px;padding:3px 4px 3px 12px}
+.traccia.nuova{animation:arriva .4s var(--molla)}
+.traccia b{flex:1;min-width:0;font-weight:800;font-size:17px;line-height:1.15;overflow-wrap:anywhere}
+.traccia.zitta b{opacity:.6;text-decoration:line-through}
+.traccia button{min-height:44px;padding:4px 11px;border-radius:9px;background:var(--sabbia);font-weight:800;font-size:16px}
+.traccia button[aria-pressed=true]{background:var(--inchiostro);color:var(--panna)}
+.traccia.extra{background:transparent;box-shadow:inset 0 0 0 2px #bfae86}
+.ancora{display:flex;align-items:center;padding:0 12px;min-height:50px;font-weight:700;font-size:17px;border-radius:12px;border:2px dashed #bfae86}
+
+/* Prenotazione */
+#gara h3{font-weight:800;font-size:clamp(18px,1.4vw,24px);margin-bottom:8px}
+.elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.chi{display:flex;gap:6px;min-width:0}
+.chi>.prenota{flex:1;min-width:0;min-height:62px;padding:8px 14px;border-radius:14px;background:var(--sq);color:var(--inchiostro);text-align:left;box-shadow:0 5px 0 rgba(4,28,35,.35);transition:transform .14s}
+.chi>.prenota:hover:not(:disabled){transform:translateY(-2px)}
+.chi>.prenota:active:not(:disabled){transform:translateY(4px)}
+.chi>.prenota:disabled{background:#eadcb8;box-shadow:inset 8px 0 0 var(--sq);padding-left:20px;cursor:default}
+.chi b{display:block;font-weight:800;font-size:clamp(18px,1.4vw,25px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chi span{font-size:16px;font-weight:700}
+.chi .tondo{height:auto}
+.palco{background:var(--sq);color:var(--inchiostro);border-radius:22px;padding:clamp(14px,2.4vh,28px);text-align:center;display:grid;gap:clamp(8px,1.6vh,16px)}
+.palco.entra{animation:botto .55s var(--molla)}
+@keyframes botto{0%{transform:scale(.3) rotate(-6deg);opacity:0}55%{opacity:1}}
+.palco p{font-weight:800;font-size:clamp(18px,1.6vw,28px)}
+.palco strong{font:400 clamp(38px,5.6vw,104px)/1 var(--titoli);overflow-wrap:anywhere}
+.palco.vinta strong{font-size:clamp(30px,3.6vw,64px)}
+.palco div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.palco .btn{min-height:56px;font-size:clamp(18px,1.4vw,25px);padding:8px 24px}
+.palco .btn[aria-pressed=true]{background:var(--ok);color:#fff}
+
+.risposte{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+.risposte>*{min-height:64px;min-width:0;border-radius:14px;padding:8px 14px}
+.risposte button{background:var(--sabbia);font-weight:800;font-size:clamp(16px,1.15vw,20px)}
+.risposte button:hover{background:#dfca95}
+.risposte .svelata{background:var(--buio);color:var(--giallo);display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:clamp(19px,1.7vw,30px);line-height:1.15;overflow-wrap:anywhere}
+.risposte .svelata.nuova{animation:gira-carta .5s var(--molla)}
+.risposte small{color:var(--panna);font-size:15px;font-weight:700}
+@keyframes gira-carta{from{transform:perspective(900px) rotateX(-90deg)}}
+.piede{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#chiudi{min-width:150px}
+.coriandolo{position:fixed;left:0;top:0;width:13px;height:20px;border-radius:3px;pointer-events:none;z-index:5}
+
+@media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
+@media (max-width:760px){
+  #tabellone{grid-template-rows:auto}
+  .fila{grid-template-columns:repeat(var(--quante,5),minmax(0,1fr))}
+  .cat{grid-column:1/-1}
+  .casella{height:92px;border-radius:14px;padding:4px 2px 24px}
+  .casella .info{display:none}
+  .segni{right:3px;bottom:5px;gap:1px;font-size:10px}
+  .scheda{grid-template-columns:minmax(0,1fr);min-height:0}
+  .arte{padding:12px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:0 14px;text-align:left}
+  .arte .figura{height:90px;grid-row:1/3}
+  .arte.senza{grid-template-columns:minmax(0,1fr)}
+  .onde{display:none}
+  .risposte{grid-template-columns:minmax(0,1fr)}
+  .risposte>*{min-height:50px}
+  .elenco{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .piede .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="raggi" aria-hidden="true"></div>
+
+<header>
+  <a class="btn scuro" href="gioco.html" aria-label="Torna alla home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg><span>Home</span></a>
+  <div id="trofeo" aria-hidden="true"></div>
+  <h1>Indovina il brano</h1>
+  <p id="stato"></p>
+  <div class="azioni">
+    <button class="btn scuro" id="annulla" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Annulla ultima</span></button>
+    <button class="btn scuro" id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg><span>Reset</span></button>
+  </div>
+</header>
+
+<main id="tabellone" aria-label="Canzoni da indovinare"></main>
+<section id="squadre" aria-label="Squadre e punteggi"></section>
+
+<dialog id="popup" aria-labelledby="p-titolo">
+  <div class="scheda">
+    <div class="arte" id="p-arte">
+      <div class="figura" id="p-figura" aria-hidden="true"></div>
+      <h2 id="p-titolo" tabindex="-1"></h2>
+      <p class="valore" id="p-valore"></p>
+      <div class="onde" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div>
+    </div>
+    <div class="corpo">
+      <div class="lettore">
+        <button class="btn giallo" id="play" type="button">Ascolta</button>
+        <button class="btn" id="dacapo" type="button">Da capo</button>
+        <button class="btn" id="aggiungi-str" type="button"></button>
+        <div class="barra" aria-hidden="true"><i id="avanzamento"></i></div>
+        <p id="audio-stato" role="status"></p>
+      </div>
+      <div id="tracce" role="group" aria-label="Strumenti"></div>
+      <div id="gara" aria-live="polite"></div>
+      <div class="risposte" id="risposte"></div>
+      <div class="piede">
+        <button class="btn" id="rimetti" type="button">Rimetti in gioco</button>
+        <button class="btn scuro" id="chiudi" type="button">Chiudi</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="risorse/canzoni.js"></script>
+<script src="risorse/squadre.js"></script>
+<script>
+(function () {
+"use strict";
+var SQ = window.Superquiz, el = SQ.el, ICONE = SQ.ICONE, COLORI = SQ.COLORI, G = "sarabanda", TITOLO = "«Indovina il brano»";
+var $ = function (id) { return document.getElementById(id); };
+var dati = (window.SUPERQUIZ_DATI || {})[G] || {}, regole = dati.regole || {};
+var CATEGORIE = [
+  { chiave: "midi", sigla: "m", nome: "Dal MIDI", colore: "#5ccbf2" },
+  { chiave: "multitraccia", sigla: "t", nome: "Multitraccia", colore: "#ff7a59" }
+];
+var RISPOSTE = [
+  { k: "titolo", nome: "titolo" },
+  { k: "artista", nome: "cantante", bonus: "bonusArtista" },
+  { k: "anno", nome: "anno", bonus: "bonusAnno" }
+];
+var canzoni = {};             // id ("m1", "t3") -> { d, cat, n, multi, tracce: [{ nome, src, facoltativa }], bottone }
+var mostrata = null;          // id della canzone nel popup
+var popup = $("popup");
+var spostando = false;        // true mentre un esito viene tolto e riassegnato con un altro punteggio
+function gioco() { return SQ.gioco(G); }
+
+/* STATO: usate[id] = { esiti, tracce: [indici entrati], svelato: { titolo, artista, anno },
+                        bonus: { artista, anno }, valore: punti del titolo quando è stato indovinato }
+          aperta    = { id, mostra, prenotata: idSquadra oppure null }
+   svelato.titolo vale "auto" se è comparso da solo con «Giusta»: annullando, si nasconde di nuovo. */
+
+/* ---------- Canzoni e regole (in risorse/canzoni.js) ---------- */
+function indirizzo(cartella, file) {
+  if (/^https?:/i.test(cartella + file)) return cartella ? cartella + encodeURIComponent(file) : file;
+  return (cartella + file).split("/").map(encodeURIComponent).join("/");
+}
+function preparaCanzoni() {
+  var r = regole, m = r.midi, t = r.multitraccia;
+  if (!Array.isArray(dati.midi) || !Array.isArray(dati.multitraccia)) return "Non riesco a leggere le canzoni. Controlla che il file risorse/canzoni.js ci sia e che non manchi una virgola o una virgoletta.";
+  if (!m || !t || [m.titolo, m.sbagliato, t.partenza, t.perStrumento, t.minimo, t.quotaSbagliato, r.bonusArtista, r.bonusAnno].some(function (n) { return typeof n !== "number" || !isFinite(n); }))
+    return "In risorse/canzoni.js manca una regola del punteggio, oppure non è un numero.";
+  for (var c = 0; c < CATEGORIE.length; c++) for (var i = 0; i < dati[CATEGORIE[c].chiave].length; i++) {
+    var cat = CATEGORIE[c], d = dati[cat.chiave][i], multi = cat.chiave === "multitraccia";
+    if (!d || !d.titolo) return "In risorse/canzoni.js, categoria " + cat.chiave + ", la canzone numero " + (i + 1) + " non ha il titolo.";
+    canzoni[cat.sigla + (i + 1)] = { d: d, cat: cat, n: i + 1, multi: multi, tracce: multi ? leggiTracce(d) : d.audio ? [{ nome: "Base", src: indirizzo("", d.audio) }] : [] };
+  }
+  return "";
+}
+function leggiTracce(d) {
+  return (d.tracce || []).filter(function (x) { return x && x.file; }).map(function (x) {
+    return { nome: x.nome || "Strumento", src: indirizzo(d.cartella || "", x.file), facoltativa: !!x.facoltativa };
+  });
+}
+/* Strumenti entrati che contano: quelli con il file rotto non tolgono punti. */
+function entrati(id) {
+  var u = gioco().usate[id], sani = u.tracce.filter(function (i) { return !rotta(id, i); });
+  return sani.length || u.tracce.length;
+}
+function valoreOra(id) {
+  if (!canzoni[id].multi) return regole.midi.titolo;
+  var m = regole.multitraccia;
+  return Math.max(m.minimo, m.partenza - Math.abs(m.perStrumento) * Math.max(0, entrati(id) - 1));
+}
+function perdita(id) { return canzoni[id].multi ? -Math.round(valoreOra(id) * regole.multitraccia.quotaSbagliato) : -Math.abs(regole.midi.sbagliato); }
+function totale(u) { return u.valore + (u.bonus.artista ? regole.bonusArtista : 0) + (u.bonus.anno ? regole.bonusAnno : 0); }
+function vincitrice(u) { return Object.keys(u.esiti).find(function (s) { return u.esiti[s].giusta; }) || null; }
+function risolta(u) { return !!(vincitrice(u) || u.svelato.titolo); }
+function squadra(id) { return SQ.squadre().find(function (t) { return t.id === id; }); }
+
+/* Rimette in regola lo stato dopo ogni modifica o caricamento. */
+function sistema() {
+  var g = gioco();
+  Object.keys(g.usate).forEach(function (id) {
+    var c = canzoni[id], u = g.usate[id];
+    if (!c) { delete g.usate[id]; return; }
+    ["svelato", "bonus"].forEach(function (k) { if (!u[k] || typeof u[k] !== "object") u[k] = {}; });
+    var primo = c.tracce.findIndex(function (t) { return !t.facoltativa; });
+    u.tracce = (Array.isArray(u.tracce) ? u.tracce : []).filter(function (i, n, a) { return c.tracce[i] && !c.tracce[i].facoltativa && a.indexOf(i) === n; });
+    if (!u.tracce.length && primo >= 0) u.tracce = [primo];
+    if (typeof u.valore !== "number") u.valore = 0;
+    if (!vincitrice(u)) { u.bonus = {}; if (u.svelato.titolo === "auto") u.svelato.titolo = false; }
+  });
+  var a = g.aperta;
+  if (a && !g.usate[a.id]) g.aperta = a = null;
+  if (a && (!squadra(a.prenotata) || g.usate[a.id].esiti[a.prenotata] || vincitrice(g.usate[a.id]))) a.prenotata = null;
+  SQ.salva();
+}
+
+/* ---------- Tabellone ---------- */
+function disegnaTabellone() {
+  var spiega = {
+    midi: "Titolo: " + regole.midi.titolo + " punti. Chi sbaglia ne perde " + Math.abs(regole.midi.sbagliato) + ".",
+    multitraccia: "Uno strumento alla volta: si parte da " + regole.multitraccia.partenza + " punti e ogni aggiunta ne toglie " + Math.abs(regole.multitraccia.perStrumento) + "."
+  };
+  CATEGORIE.forEach(function (cat) {
+    var fila = el("section", "fila"), testa = el("div", "cat"), ids = Object.keys(canzoni).filter(function (id) { return canzoni[id].cat === cat; });
+    fila.setAttribute("aria-label", cat.nome); fila.style.setProperty("--cat", cat.colore); fila.style.setProperty("--quante", ids.length || 1);
+    testa.append(el("h2", "", cat.nome), el("p", "", spiega[cat.chiave]),
+      el("p", "", "Bonus: cantante +" + regole.bonusArtista + ", anno +" + regole.bonusAnno + "."));
+    fila.appendChild(testa);
+    ids.forEach(function (id, i) {
+      var b = el("button", "casella"); b.type = "button"; b.style.setProperty("--i", i); b.dataset.cella = id;
+      b.append(el("span", "num", canzoni[id].n), el("span", "info"), el("span", "segni"));
+      b.addEventListener("click", function () { apriCanzone(id); });
+      canzoni[id].bottone = b; fila.appendChild(b);
+    });
+    $("tabellone").appendChild(fila);
+  });
+}
+function aggiorna() {
+  var ids = Object.keys(canzoni), usate = gioco().usate, squadre = SQ.squadre(), rimaste = 0;
+  ids.forEach(function (id) {
+    var c = canzoni[id], u = usate[id], b = c.bottone, info = b.querySelector(".info"), segni = b.querySelector(".segni");
+    if (!u) rimaste++;
+    b.classList.toggle("usata", !!u);
+    info.textContent = u && u.svelato.titolo ? c.d.titolo : !c.tracce.length ? "Audio mancante" : ""; info.hidden = !info.textContent;
+    b.setAttribute("aria-label", c.cat.nome + ", canzone " + c.n + (u ? ", già giocata" : "") + (info.textContent ? ", " + info.textContent : ""));
+    segni.textContent = "";
+    if (u) squadre.forEach(function (t) {
+      var e = u.esiti[t.id];
+      if (!e) return;
+      var s = el("i"); s.style.setProperty("--sq", COLORI[t.colore]); s.innerHTML = e.giusta ? ICONE.si : ICONE.no; segni.appendChild(s);
+    });
+  });
+  var testo = rimaste === 1 ? "Manca 1 canzone" : "Mancano " + rimaste + " canzoni";
+  if (!rimaste) {
+    var max = Math.max.apply(null, squadre.map(function (t) { return t.punti; }));
+    var primi = squadre.filter(function (t) { return t.punti === max; }).map(SQ.nomeDi);
+    testo = "Canzoni finite: " + (primi.length === 1 ? "in testa " + primi[0] : "parità tra " + primi.slice(0, -1).join(", ") + " e " + primi[primi.length - 1]);
+  }
+  $("stato").textContent = testo;
+}
+
+/* ---------- Lettore ----------
+   Tutte le tracce suonano insieme fin dall'inizio, ma quelle non ancora entrate sono mute:
+   così uno strumento aggiunto è già a tempo. Un controllo periodico corregge gli sfasamenti. */
+var L = null;                 // { id, tracce: [{ a, stato, muta, sola, accesa, cerca }], vuole, corre, pos, tutto, dal }
+var orologio = null;
+function rotta(id, i) { return !!L && L.id === id && L.tracce[i].stato === "errore"; }
+/* Entrata: deve essere pronta per suonare, anche se messa a tacere. */
+function entrata(i) {
+  var u = gioco().usate[L.id];
+  return canzoni[L.id].tracce[i].facoltativa ? L.tracce[i].accesa : L.tutto || (!!u && u.tracce.indexOf(i) >= 0);
+}
+function udibile(i) {
+  var t = L.tracce[i];
+  if (!entrata(i) || t.muta) return false;
+  return t.sola || canzoni[L.id].tracce[i].facoltativa || !L.tracce.some(function (x) { return x.sola; });
+}
+function sane() { return L.tracce.filter(function (t) { return t.stato !== "errore"; }); }
+function guida() { return L.tracce.find(function (t, i) { return t.stato !== "errore" && entrata(i); }) || sane()[0]; }
+
+function creaLettore(id) {
+  fermaTutto();
+  var io = L = { id: id, vuole: false, corre: false, pos: 0, tutto: false, dal: 0, tracce: [] };
+  io.tracce = canzoni[id].tracce.map(function (x) {
+    var t = { a: new Audio(), stato: "", muta: false, sola: false, accesa: false, cerca: 0 };
+    t.a.preload = "auto"; t.a.muted = true;
+    t.a.addEventListener("error", function () { if (L === io) { t.stato = "errore"; disegna(); } });
+    t.a.src = x.src;
+    return t;
+  });
+  orologio = setInterval(controlla, 200);
+}
+function fermaTutto() {
+  clearInterval(orologio); orologio = null;
+  if (!L) return;
+  var v = L; L = null;
+  v.tracce.forEach(function (t) { t.a.pause(); t.a.removeAttribute("src"); t.a.load(); });
+}
+function zittisci() { L.tracce.forEach(function (t) { t.a.pause(); t.a.playbackRate = 1; }); L.corre = false; }
+function volumi() { L.tracce.forEach(function (t, i) { t.a.muted = !udibile(i); }); }
+function pausa() {
+  if (!L) return;
+  var m = guida();
+  if (m && L.corre) L.pos = m.a.currentTime;
+  L.vuole = false; zittisci(); disegnaLettore();
+}
+function suona() {
+  if (!L || !sane().length) return;
+  L.vuole = true; L.dal = performance.now(); controlla();
+}
+function daCapo() { if (L) { zittisci(); L.pos = 0; suona(); } }
+function parti(t) {
+  var io = L, p = t.a.play();
+  if (p) p.catch(function (e) {
+    if (L !== io || e.name !== "NotAllowedError" || !L.vuole) return;
+    pausa(); SQ.avvisa("Il browser ha bloccato l'audio: premi di nuovo «Ascolta».");
+  });
+}
+function pronta(t) { return !t.a.seeking && (t.a.readyState >= 3 || t.a.ended); }
+function controlla() {
+  if (!L) return;
+  var m = guida();
+  if (L.vuole && !m) { L.vuole = false; zittisci(); }
+  if (L.vuole) {
+    volumi();
+    var servono = L.tracce.filter(function (t, i) { return t.stato !== "errore" && entrata(i); }), ora = performance.now();
+    if (!servono.length) servono = [m];
+    if (!L.corre) {
+      /* Allinea tutte le tracce, poi parte appena quelle entrate sono pronte
+         (per le altre aspetta al massimo 2 secondi: si agganciano dopo, in silenzio). */
+      sane().forEach(function (t) { if (t.a.readyState > 0 && !t.a.seeking && Math.abs(t.a.currentTime - L.pos) > .03) t.a.currentTime = L.pos; });
+      if (servono.every(pronta) && (sane().every(pronta) || ora - L.dal > 2000)) {
+        L.corre = true;
+        sane().filter(pronta).forEach(parti);
+      }
+    } else if (m.a.ended) {
+      L.vuole = false; L.pos = 0; zittisci();
+    } else if (!servono.every(pronta)) {
+      L.pos = m.a.currentTime; zittisci();          // manca un pezzo: si fermano tutte e si riparte insieme
+    } else {
+      L.pos = m.a.currentTime;
+      sane().forEach(function (t) {
+        if (t === m) { if (t.a.paused) parti(t); return; }
+        if (t.a.ended || !pronta(t)) return;
+        var d = t.a.currentTime - m.a.currentTime;
+        if (Math.abs(d) > .25) {
+          if (ora - t.cerca > 1500) { t.cerca = ora; t.a.playbackRate = 1; t.a.currentTime = m.a.currentTime; }
+        } else t.a.playbackRate = Math.abs(d) > .015 ? 1 - Math.max(-.04, Math.min(.04, d * .5)) : 1;
+        if (t.a.paused) parti(t);
+      });
+    }
+  }
+  disegnaLettore();
+}
+function prossima() {
+  var u = gioco().usate[mostrata];
+  return canzoni[mostrata].tracce.findIndex(function (t, i) { return !t.facoltativa && u.tracce.indexOf(i) < 0 && !rotta(mostrata, i); });
+}
+function disegnaLettore() {
+  var u = mostrata && gioco().usate[mostrata];
+  if (!L || !u) return;
+  var m = guida(), testo = "", agg = $("aggiungi-str"), fine = risolta(u);
+  if (!L.tracce.length) testo = "Audio mancante: aggiungilo in risorse/canzoni.js. Intanto la canzone si può cantare!";
+  else if (!m) testo = "Audio mancante: controlla la connessione, oppure i file indicati in risorse/canzoni.js.";
+  else if (L.vuole && !L.corre) testo = "Carico l'audio…";
+  if ($("audio-stato").textContent !== testo) $("audio-stato").textContent = testo;
+  $("audio-stato").hidden = !testo;
+  popup.classList.toggle("suona", L.corre);
+  $("play").hidden = $("dacapo").hidden = $("avanzamento").parentNode.hidden = !m;
+  $("play").textContent = L.vuole ? "Pausa" : L.pos > .1 ? "Riprendi" : "Ascolta";
+  $("avanzamento").style.width = m && m.a.duration ? Math.min(100, L.pos / m.a.duration * 100) + "%" : "0";
+  agg.hidden = !canzoni[mostrata].multi || !m || prossima() < 0 || (fine && L.tutto);
+  agg.textContent = fine ? "Suona tutto" : "Aggiungi strumento";
+}
+/* Il segnale della prenotazione: due note, senza bisogno di file. */
+var ctx = null;
+function campanello() {
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+    [[620, 0], [930, .13]].forEach(function (n) {
+      var o = ctx.createOscillator(), v = ctx.createGain(), t = ctx.currentTime + n[1];
+      o.type = "square"; o.frequency.value = n[0];
+      v.gain.setValueAtTime(.0001, ctx.currentTime); v.gain.setValueAtTime(.16, t); v.gain.exponentialRampToValueAtTime(.001, t + .32);
+      o.connect(v); v.connect(ctx.destination); o.start(t); o.stop(t + .34);
+    });
+  } catch (e) { /* senza suono si gioca lo stesso */ }
+}
+
+/* ---------- Popup ----------
+   Subito dopo l'apertura e dopo ogni scelta i clic sono ignorati per un attimo:
+   così un doppio clic non preme per sbaglio ciò che è appena comparso. */
+var sblocco = 0;
+function blocca() { sblocco = performance.now() + 400; }
+function bloccato() { return performance.now() < sblocco || popup.classList.contains("esce"); }
+
+function tasto(classe, testo, k, azione) {
+  var b = el("button", classe, testo); b.type = "button"; b.dataset.k = k;
+  b.addEventListener("click", function () { if (!bloccato()) azione(); });
+  return b;
+}
+function disegna(entra) {
+  var id = mostrata, u = id && gioco().usate[id];
+  if (!u || !L) return;
+  var a = document.activeElement, k = a && popup.contains(a) ? a.dataset.k : null;
+  volumi(); disegnaLettore(); disegnaTracce(id, u); disegnaGara(id, u, entra); disegnaRisposte(id, u);
+  $("p-valore").textContent = vincitrice(u) ? u.valore : valoreOra(id); $("p-valore").appendChild(el("small", "", " punti"));
+  if (k) {                                         // il fuoco resta dov'era, o passa alla prima scelta
+    var f = popup.querySelector('[data-k="' + k + '"]:not(:disabled)') || $("gara").querySelector("button:not(:disabled)") || $("chiudi");
+    f.focus({ preventScroll: true });
+  }
+}
+var tracceViste = 0;
+function disegnaTracce(id, u) {
+  var box = $("tracce"), c = canzoni[id], prima = tracceViste; box.textContent = "";
+  if (!c.multi || !sane().length || gioco().aperta && gioco().aperta.prenotata || risolta(u)) return;
+  tracceViste = u.tracce.length;
+  u.tracce.forEach(function (i, n) {
+    var t = L.tracce[i], nome = c.tracce[i].nome, riga = el("div", "traccia" + (n >= prima ? " nuova" : "") + (rotta(id, i) || udibile(i) ? "" : " zitta"));
+    riga.append(el("b", "", nome + (rotta(id, i) ? ": audio mancante" : "")));
+    if (!rotta(id, i)) [["muta", "Muto"], ["sola", "Solo"]].forEach(function (x) {
+      var b = tasto("", x[1], x[0] + i, function () { t[x[0]] = !t[x[0]]; disegna(); });
+      b.setAttribute("aria-pressed", t[x[0]]); b.setAttribute("aria-label", x[1] + ", " + nome);
+      riga.appendChild(b);
+    });
+    box.appendChild(riga);
+  });
+  var resto = c.tracce.filter(function (x, i) { return !x.facoltativa && u.tracce.indexOf(i) < 0 && !rotta(id, i); }).length;
+  if (resto) box.appendChild(el("p", "ancora", resto === 1 ? "Manca 1 strumento" : "Mancano " + resto + " strumenti"));
+  c.tracce.forEach(function (x, i) {
+    var t = L.tracce[i];
+    if (!x.facoltativa || rotta(id, i)) return;
+    var riga = el("div", "traccia extra"), b = tasto("", t.accesa ? "Togli" : "Aggiungi", "extra" + i, function () { t.accesa = !t.accesa; disegna(); });
+    b.setAttribute("aria-label", (t.accesa ? "Togli " : "Aggiungi ") + x.nome + ", non cambia i punti");
+    riga.append(el("b", "", x.nome + " (gratis)"), b); box.appendChild(riga);
+  });
+}
+function disegnaGara(id, u, entra) {
+  var box = $("gara"), pren = squadra((gioco().aperta || {}).prenotata), vin = vincitrice(u); box.textContent = "";
+  if (pren || vin) {
+    var t = pren || squadra(vin), palco = el("div", "palco" + (pren ? "" : " vinta") + (entra ? " entra" : "")), tasti = el("div");
+    palco.style.setProperty("--sq", t ? COLORI[t.colore] : "#ecdcb4");
+    if (pren) {
+      palco.append(el("p", "", "Prenotazione di"), el("strong", "", SQ.nomeDi(t)));
+      tasti.append(
+        tasto("btn ok", "Giusta " + SQ.conSegno(valoreOra(id)), "si", function () { giusta(id, t.id); }),
+        tasto("btn no", "Sbagliata " + SQ.conSegno(perdita(id)), "no", function () { sbagliata(id, t.id); }),
+        tasto("btn", "Togli prenotazione", "togli", function () { gioco().aperta.prenotata = null; SQ.salva(); blocca(); disegna(); }));
+    } else {
+      palco.append(el("p", "", "Indovinata! " + SQ.conSegno(u.esiti[vin].delta) + " punti"), el("strong", "", t ? SQ.nomeDi(t) : "Squadra tolta"));
+      if (t) RISPOSTE.forEach(function (r) {
+        if (!r.bonus || !canzoni[id].d[r.k]) return;
+        var b = tasto("btn", "Bonus " + r.nome + " " + SQ.conSegno(regole[r.bonus]), "bonus" + r.k, function () { bonus(id, t.id, r.k); });
+        b.setAttribute("aria-pressed", !!u.bonus[r.k]); tasti.appendChild(b);
+      });
+      tasti.appendChild(tasto("btn", "Correggi", "correggi", function () {
+        SQ.correggi(G, id, vin);                    // punti restituiti: si torna a scegliere giusta o sbagliata
+        if (squadra(vin)) gioco().aperta.prenotata = vin;
+        SQ.salva(); blocca(); disegna();
+      }));
+    }
+    palco.appendChild(tasti); box.appendChild(palco);
+    return;
+  }
+  var elenco = el("div", "elenco"), squadre = SQ.squadre(), libere = squadre.some(function (t) { return !u.esiti[t.id]; });
+  box.appendChild(el("h3", "", libere ? "Chi si è prenotato per primo?" : "Hanno sbagliato tutti: mostra la risposta"));
+  squadre.forEach(function (t) {
+    var chi = el("div", "chi"), e = u.esiti[t.id], b = tasto("prenota", null, "sq" + t.id, function () { prenota(id, t.id); });
+    chi.style.setProperty("--sq", COLORI[t.colore]);
+    b.append(el("b", "", SQ.nomeDi(t)), el("span", "", e ? "Fuori, " + SQ.conSegno(e.delta) + " punti" : SQ.leggibile(t.punti) + " punti"));
+    b.disabled = !!e; chi.appendChild(b);
+    if (e) {
+      var via = SQ.bottone("tondo", ICONE.indietro, "Annulla l'errore di " + SQ.nomeDi(t), function () {
+        if (!bloccato()) { blocca(); SQ.correggi(G, id, t.id); }
+      });
+      via.dataset.k = "via" + t.id; chi.appendChild(via);
+    }
+    elenco.appendChild(chi);
+  });
+  box.appendChild(elenco);
+}
+var svelatePrima = {};
+function disegnaRisposte(id, u) {
+  var box = $("risposte"), d = canzoni[id].d; box.textContent = "";
+  RISPOSTE.forEach(function (r) {
+    if (!u.svelato[r.k]) {
+      box.appendChild(tasto("", "Mostra " + (r.k === "anno" ? "l'anno" : "il " + r.nome), "mostra" + r.k, function () {
+        gioco().usate[id].svelato[r.k] = true;
+        if (r.k === "titolo") gioco().aperta.mostra = true;
+        SQ.salva(); disegna();
+      }));
+      return;
+    }
+    var p = el("p", "svelata" + (svelatePrima[r.k] ? "" : " nuova"), d[r.k] || "Non indicato");
+    if (r.k === "anno" && d.daVerificare) p.appendChild(el("small", "", "da verificare"));
+    box.appendChild(p);
+  });
+  svelatePrima = Object.assign({}, u.svelato);
+}
+
+/* ---------- Mosse del conduttore ---------- */
+function prenota(id, sq) {
+  gioco().aperta.prenotata = sq; SQ.salva();
+  pausa(); campanello(); blocca(); disegna(true);
+}
+function giusta(id, sq) {
+  var g = gioco(), u = g.usate[id];
+  u.valore = valoreOra(id); u.bonus = {};
+  if (!u.svelato.titolo) u.svelato.titolo = "auto";
+  g.aperta.prenotata = null; g.aperta.mostra = true;
+  blocca();
+  SQ.assegna(G, id, sq, true, u.valore);
+  coriandoli($("gara"));
+}
+function sbagliata(id, sq) {
+  var delta = perdita(id);
+  gioco().aperta.prenotata = null; blocca();
+  SQ.assegna(G, id, sq, false, delta);
+  popup.classList.remove("scossa"); void popup.offsetWidth; popup.classList.add("scossa");
+}
+function bonus(id, sq, k) {
+  var u = gioco().usate[id];
+  u.bonus[k] = !u.bonus[k];
+  if (u.bonus[k]) u.svelato[k] = true;
+  spostando = true; SQ.correggi(G, id, sq); spostando = false;
+  SQ.assegna(G, id, sq, true, totale(u));
+}
+function coriandoli(da) {
+  if (SQ.calmo.matches || !da.animate) return;
+  var r = da.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + 30;
+  for (var i = 0; i < 44; i++) (function (c) {
+    c.style.background = COLORI[i % 5]; popup.appendChild(c);
+    var ang = -Math.PI / 2 + (Math.random() - .5) * 2.4, f = 180 + Math.random() * 420, dx = Math.cos(ang) * f, dy = Math.sin(ang) * f, g = Math.random() * 900;
+    c.animate([
+      { transform: "translate(" + x + "px," + y + "px) rotate(0deg)", opacity: 1, easing: "cubic-bezier(.1,.7,.4,1)" },
+      { transform: "translate(" + (x + dx) + "px," + (y + dy) + "px) rotate(" + g + "deg)", opacity: 1, offset: .4, easing: "ease-in" },
+      { transform: "translate(" + (x + dx * 1.3) + "px," + (y + dy + 620) + "px) rotate(" + g * 2 + "deg)", opacity: 0 }
+    ], { duration: 1500 + Math.random() * 700, fill: "both" }).onfinish = function () { c.remove(); };
+  })(el("i", "coriandolo"));
+}
+
+function apriCanzone(id) {
+  var c = canzoni[id], g = gioco();
+  if (!c || popup.open) return;
+  if (!g.usate[id]) g.usate[id] = { esiti: {} };
+  if (!g.aperta || g.aperta.id !== id) g.aperta = { id: id, mostra: !!(g.usate[id].svelato || {}).titolo, prenotata: null };
+  sistema();
+  mostrata = id;
+  var r = c.bottone.getBoundingClientRect();
+  popup.style.setProperty("--cat", c.cat.colore);
+  popup.style.setProperty("--dx", Math.round(r.left + r.width / 2 - innerWidth / 2) + "px");
+  popup.style.setProperty("--dy", Math.round(r.top + r.height / 2 - innerHeight / 2) + "px");
+  $("p-titolo").textContent = c.cat.nome + ", canzone " + c.n;
+  SQ.immagine($("p-figura"), $("p-arte"), "risorse/img/musica.png");
+  tracceViste = g.usate[id].tracce.length; svelatePrima = Object.assign({}, g.usate[id].svelato);
+  creaLettore(id); disegna(); blocca();
+  SQ.apri(popup, $("p-titolo"));
+  aggiorna();
+}
+
+SQ.preparaFinestra(popup);
+$("play").addEventListener("click", function () { if (!bloccato() && L) { if (L.vuole) pausa(); else suona(); } });
+$("dacapo").addEventListener("click", function () { if (!bloccato()) daCapo(); });
+$("aggiungi-str").addEventListener("click", function () {
+  if (bloccato() || !L) return;
+  var u = gioco().usate[mostrata], i = prossima();
+  if (risolta(u)) {                                 // si ascolta intera: il valore non cambia più
+    L.tutto = true; L.tracce.forEach(function (t) { t.muta = t.sola = false; });
+    suona();
+  } else if (i >= 0) { u.tracce.push(i); SQ.salva(); }
+  disegna();
+});
+$("chiudi").addEventListener("click", function () { if (!bloccato()) SQ.chiudi(popup); });
+$("rimetti").addEventListener("click", function () {
+  if (bloccato()) return;
+  pausa(); SQ.rimetti(G, [mostrata]); SQ.chiudi(popup);
+  SQ.avvisa("Canzone di nuovo in gioco, punti restituiti");
+});
+popup.addEventListener("close", function () {
+  if (popup.open) return;                           // evento in ritardo: intanto è stata aperta un'altra canzone
+  var id = mostrata, g = gioco();
+  fermaTutto();
+  popup.classList.remove("esce", "scossa", "suona");
+  popup.querySelectorAll(".coriandolo").forEach(function (n) { n.remove(); });
+  mostrata = null;
+  if (g.aperta && g.aperta.id === id) g.aperta = null;
+  SQ.salva(); aggiorna();
+  if (g.aperta) apriCanzone(g.aperta.id);
+  else if (id) canzoni[id].bottone.focus({ preventScroll: true });
+});
+
+/* Chiamata dopo ogni modifica; esterna = arriva da un'altra scheda: allinea anche il popup. */
+function cambio(esterna) {
+  if (spostando) return;
+  sistema(); aggiorna();
+  var a = gioco().aperta;
+  if (popup.open) {
+    if (esterna && (!a || a.id !== mostrata)) SQ.chiudi(popup);
+    else disegna();
+  } else if (esterna && a) apriCanzone(a.id);
+}
+
+/* ---------- Avvio ---------- */
+var errore = preparaCanzoni();
+if (errore) {
+  $("tabellone").appendChild(el("p", "errore", errore));
+  SQ.avvia({ gioco: G, titolo: TITOLO });
+} else {
+  disegnaTabellone();
+  SQ.avvia({ gioco: G, titolo: TITOLO, cambio: cambio });
+  if (gioco().aperta) apriCanzone(gioco().aperta.id);
+}
+})();
+</script>
+</body>
+</html>

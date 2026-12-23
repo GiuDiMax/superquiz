@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quale dei due? – Superquiz</title>
+<meta name="theme-color" content="#0b4351">
+<!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="risorse/stile.css">
+<style>
+#gioco{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px;min-height:0}
+#sfida{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);min-height:0}
+
+/* Domanda e squadra di turno */
+.testa{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-width:0}
+#domanda{font:400 clamp(26px,3.3vw,64px)/1.05 var(--titoli);outline:0;box-shadow:none;text-wrap:balance}
+.turno{display:flex;align-items:center;gap:12px;min-width:0;max-width:52%;background:var(--panna);color:var(--inchiostro);border-left:12px solid var(--sq,var(--sabbia));border-radius:16px;padding:5px 6px 5px 14px}
+.turno p{min-width:0;font-weight:700;font-size:clamp(16px,1.2vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.turno b{font-weight:800}
+.turno .btn{flex:none;min-height:44px;padding:6px 14px;box-shadow:none;font-size:clamp(16px,1vw,18px)}
+
+/* I due film */
+.duello{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.6vw,30px);min-height:0}
+.oppure{position:absolute;left:50%;top:50%;z-index:2;width:clamp(44px,4.6vw,88px);height:clamp(44px,4.6vw,88px);margin:calc(clamp(44px,4.6vw,88px)/-2);display:grid;place-items:center;
+  border-radius:50%;background:var(--giallo);color:var(--inchiostro);border:5px solid var(--fondo);font:400 clamp(24px,2.6vw,50px)/1 var(--titoli);padding-bottom:.12em;pointer-events:none}
+.film{position:relative;container-type:size;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(10px,1.4vw,28px);min-width:0;min-height:0;padding:clamp(8px,.9vw,18px);
+  text-align:left;border-radius:26px;background:var(--panna);color:var(--inchiostro);box-shadow:inset 0 -8px 0 rgba(16,39,46,.16);
+  transition:transform .2s var(--molla),background .3s,box-shadow .3s}
+.film.entra{animation:da-sinistra .55s var(--molla) backwards}
+.film+.oppure+.film.entra{animation-name:da-destra;animation-delay:.08s}
+@keyframes da-sinistra{from{opacity:0;transform:translateX(-70px) rotate(-3deg)}}
+@keyframes da-destra{from{opacity:0;transform:translateX(70px) rotate(3deg)}}
+.film:not([aria-disabled=true]):hover{transform:translateY(-5px)}
+.film:not([aria-disabled=true]):active{transform:scale(.98)}
+.film:focus-visible{z-index:1;box-shadow:0 0 0 8px var(--inchiostro)}
+.film[aria-disabled=true]{cursor:default}
+/* Locandina intera, sempre 2:3: la misura segue lo spazio nella carta (cq = carta), la cornice sta fuori */
+.poster{position:relative;width:min(46cqw,66.666cqh);aspect-ratio:2/3;align-self:center;background:var(--inchiostro);box-shadow:0 0 0 4px var(--inchiostro)}
+.poster svg,.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;stroke:none}
+.poster svg{background:var(--cat)}
+.poster svg.specchio{transform:scaleX(-1)}
+.dati{display:flex;flex-direction:column;gap:clamp(4px,1vh,12px);min-width:0;min-height:0;padding-block:clamp(2px,.6vw,10px)}
+.genere{font-weight:700;font-size:clamp(16px,1.2vw,23px)}
+.titolo{font:400 clamp(21px,min(2.9vw,5.4vh),58px)/1.04 var(--titoli);overflow-wrap:anywhere;text-wrap:balance}
+.scelta{align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 8px;border-radius:12px;background:var(--no);color:#fff;font-weight:800;font-size:clamp(15px,1.1vw,21px);animation:arriva .4s var(--molla)}
+.scelta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scelta.giusta{background:var(--ok)}
+.valore{margin-top:auto;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:clamp(84px,15vh,170px);padding:8px clamp(10px,1.2vw,24px);border-radius:16px;
+  border:3px dashed #a8946a;font:400 clamp(30px,min(3.9vw,8vh),78px)/1 var(--titoli)}
+.valore small{font:700 clamp(15px,1.15vw,22px)/1.2 var(--testo)}
+.film.svelata .valore{border:0;background:var(--buio);color:var(--panna);animation:gira-carta .55s var(--molla) backwards}
+.film.vince{background:var(--giallo);box-shadow:0 0 0 6px var(--panna),0 0 60px rgba(255,203,61,.55);animation:vittoria .7s .1s var(--molla)}
+.film.vince .valore{color:var(--giallo)}
+.film.perde{background:#c9bd9f}
+.film.perde .poster{filter:grayscale(.75)}
+.film.scossa{animation:scossa .42s}
+@keyframes gira-carta{from{transform:perspective(900px) rotateX(-90deg)}}
+@keyframes vittoria{40%{transform:scale(1.035) rotate(-.8deg)}70%{transform:scale(1.01) rotate(.5deg)}}
+@keyframes scossa{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+
+/* Esito e comandi */
+.piede{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;min-height:56px}
+#esito{min-width:0;font-weight:700;font-size:clamp(18px,1.6vw,30px);line-height:1.2;overflow-wrap:anywhere}
+#esito b{font:400 1.25em/1 var(--titoli);color:var(--giallo)}
+.comandi{display:flex;gap:10px;flex:none}
+#prossima{font-size:clamp(18px,1.45vw,26px);padding-inline:26px}
+
+.crediti{grid-row:2;color:var(--tenue);font-size:13px;line-height:1.3;text-align:center}
+
+/* Fine partita */
+#finale{align-self:center;justify-self:center;width:min(760px,100%);max-height:100%;overflow:auto;background:var(--panna);color:var(--inchiostro);border-radius:28px;padding:clamp(18px,2.4vw,40px)}
+#finale h2{font:400 clamp(28px,3vw,54px)/1.05 var(--titoli);outline:0;box-shadow:none}
+#finale>p{font-size:clamp(17px,1.3vw,22px);font-weight:700;margin-top:6px}
+#classifica{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:6px}
+#classifica li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;align-items:center;gap:10px;background:#f6e7c2;border-left:10px solid var(--sq);border-radius:12px;padding:6px 16px;font-weight:800;font-size:clamp(18px,1.5vw,26px)}
+#classifica li span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#classifica .p{font:400 1.25em/1.1 var(--titoli)}
+.errore{align-self:center;justify-self:center;max-width:680px;background:var(--panna);color:var(--inchiostro);padding:28px;border-radius:20px;font-size:21px;line-height:1.5}
+.coriandolo{position:fixed;left:0;top:0;width:13px;height:20px;border-radius:3px;pointer-events:none;z-index:5}
+
+@media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
+@media (max-width:760px){
+  #sfida{grid-template-rows:auto auto auto;align-content:start}
+  .testa{flex-direction:column;align-items:stretch}
+  .turno{max-width:none;justify-content:space-between}
+  .film{container-type:inline-size;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);border-radius:18px;gap:12px;padding:12px}
+  .poster{width:min(100cqw,12vh);justify-self:center}
+  .oppure{top:calc(12px + .75*min(50vw - 36px,12vh))}
+  .valore{min-height:78px;padding:6px 8px;font-size:clamp(23px,6.6vw,40px)}
+  .piede{flex-direction:column;align-items:stretch}
+  .comandi .btn{flex:1;padding-inline:10px}
+}
+</style>
+</head>
+<body>
+<div class="raggi" aria-hidden="true"></div>
+
+<header>
+  <a class="btn scuro" href="gioco.html" aria-label="Torna alla home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg><span>Home</span></a>
+  <div id="trofeo" aria-hidden="true"></div>
+  <h1>Quale dei due?</h1>
+  <p id="stato"></p>
+  <div class="azioni">
+    <button class="btn scuro" id="annulla" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Annulla ultima</span></button>
+    <button class="btn scuro" id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg><span>Reset</span></button>
+  </div>
+</header>
+
+<main id="gioco">
+  <section id="sfida" aria-labelledby="domanda" hidden>
+    <div class="testa">
+      <h2 id="domanda" tabindex="-1"></h2>
+      <div class="turno" id="turno">
+        <p id="di-turno"></p>
+        <button class="btn" id="cambia" type="button">Cambia squadra</button>
+      </div>
+    </div>
+    <div class="duello">
+      <button class="film" id="film-0" type="button"></button>
+      <span class="oppure" aria-hidden="true">o</span>
+      <button class="film" id="film-1" type="button"></button>
+    </div>
+    <div class="piede">
+      <p id="esito" role="status"></p>
+      <div class="comandi" id="comandi">
+        <button class="btn" id="correggi" type="button">Correggi la risposta</button>
+        <button class="btn giallo" id="prossima" type="button"></button>
+      </div>
+    </div>
+  </section>
+  <section id="finale" aria-labelledby="f-titolo" hidden>
+    <h2 id="f-titolo" tabindex="-1"></h2>
+    <p>Classifica generale, con i punti di tutti i giochi</p>
+    <ol id="classifica"></ol>
+    <a class="btn giallo" href="gioco.html">Scegli un altro gioco</a>
+  </section>
+  <footer class="crediti">Questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB. Voti: IMDb. Oscar: Wikidata e Wikipedia. Dati al 23 dicembre 2026.</footer>
+</main>
+<section id="squadre" aria-label="Squadre e punteggi"></section>
+
+<script src="risorse/film.js"></script>
+<script src="risorse/squadre.js"></script>
+<script>
+(function () {
+"use strict";
+var SQ = window.Superquiz, el = SQ.el, ICONE = SQ.ICONE, COLORI = SQ.COLORI, G = "film", PUNTI = 100;
+var $ = function (id) { return document.getElementById(id); };
+function gioco() { return SQ.gioco(G); }
+
+/* ---------- Tipi di domanda ---------- */
+var TIPI = {
+  incasso: { domanda: "Quale ha incassato di più?", vince: "Ha incassato di più", scrivi: function (n) { return [n.toLocaleString("it-IT", { useGrouping: "always" }), n === 1 ? "milione di dollari" : "milioni di dollari"]; } },
+  voto: { domanda: "Quale ha il voto più alto su IMDb?", vince: "Ha il voto più alto", scrivi: function (n) { return [n.toLocaleString("it-IT", { minimumFractionDigits: 1 }), "su IMDb"]; } },
+  durata: { domanda: "Quale dura di più?", vince: "Dura di più", scrivi: function (n) {
+    var h = Math.floor(n / 60), m = n % 60;
+    return [(h ? h + " h" : "") + (h && m ? " " : "") + (m || !h ? m + " min" : ""), n + " minuti"];
+  } },
+  oscar: { domanda: "Quale ha vinto più Oscar?", vince: "Ne ha vinti di più", scrivi: function (n) { return [String(n), "Oscar"]; } },
+  anno: { domanda: "Quale è uscito prima?", vince: "È uscito prima", minore: true, scrivi: function (n) { return [String(n), "anno di uscita"]; } }
+};
+
+/* ---------- Dati ---------- */
+var dati = (window.SUPERQUIZ_DATI || {})[G] || {}, sfide = {};
+(Array.isArray(dati.sfide) ? dati.sfide : []).forEach(function (s) {
+  var t = TIPI[s.tipo], f = (s.film || []).map(function (c) { return (dati.film || {})[c]; });
+  if (!s.id || !t || f.length !== 2 || !f.every(function (x) { return x && typeof x[s.tipo] === "number"; })) return;
+  var a = f[0][s.tipo], b = f[1][s.tipo];
+  sfide[s.id] = { tipo: s.tipo, t: t, film: f, giusti: a === b ? [true, true] : [(a > b) !== !!t.minore, (b > a) !== !!t.minore] };
+});
+
+/* ---------- Ordine e turni ---------- */
+function mescola(a) {
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+  return a;
+}
+/* A giri: in ogni giro una sfida per tipo, così gli argomenti si alternano. */
+function nuovoOrdine() {
+  var mazzi = {}, r = [];
+  mescola(Object.keys(sfide)).forEach(function (id) { var t = sfide[id].tipo; (mazzi[t] = mazzi[t] || []).push(id); });
+  for (;;) {
+    var giro = mescola(Object.keys(mazzi).filter(function (t) { return mazzi[t].length; }));
+    if (!giro.length) return r;
+    giro.forEach(function (t) { r.push(mazzi[t].pop()); });
+  }
+}
+/* L'ordine salvato, adattato se nel frattempo è cambiato film.js. */
+function ordine() {
+  var o = gioco().ordine;
+  o = (Array.isArray(o) ? o : []).filter(function (id, i) { return sfide[id] && o.indexOf(id) === i; });
+  return o.concat(Object.keys(sfide).filter(function (id) { return o.indexOf(id) < 0; }));
+}
+function svelata() {                       // id della sfida con i valori in vista
+  var g = gioco(), a = g.aperta;
+  return a && a.mostra && sfide[a.id] && g.usate[a.id] ? a.id : null;
+}
+function attuale() {
+  var u = gioco().usate;
+  return svelata() || ordine().find(function (id) { return !u[id]; }) || null;
+}
+function trova(id) { return SQ.squadre().find(function (t) { return t.id === id; }); }
+/* Se la squadra di turno è stata tolta, tocca a chi ha preso il suo posto. */
+function diTurno() {
+  var g = gioco(), s = SQ.squadre();
+  return trova(g.turno) || s[(g.posto > 0 ? Math.floor(g.posto) : 0) % s.length];
+}
+function passaTurno() {
+  var g = gioco(), s = SQ.squadre(), i = s.indexOf(trova(g.turno));
+  if (g.turno && i < 0) g.turno = diTurno().id;
+  else g.turno = s[(Math.max(0, i) + 1) % s.length].id;
+}
+
+/* ---------- Locandine disegnate ---------- */
+var N = "#10272e", P = "#fff5de", C = "#ff7a59", V = "#0f5262";
+function forma(d, c) { return '<path d="' + d + '" fill="' + c + '"/>'; }
+function cerchio(x, y, r, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>'; }
+function stelle() { return [[30, 40], [165, 30], [60, 95], [178, 120], [22, 150], [105, 28]].map(function (p, i) { return cerchio(p[0], p[1], i % 2 ? 3 : 4.5, P); }).join(""); }
+var SCENE = {
+  sole: cerchio(110, 120, 58, P) + forma("M0 205q55-50 110-12t90-14v121H0z", C) + forma("M0 245q70-45 125-8t75-6v69H0z", N) + forma("M38 232v-44q0-7 7-7t7 7v16h9v-10q0-6 6-6t6 6v22H52v16z", V),
+  luna: forma("M0 0h200v300H0z", V) + stelle() + cerchio(122, 105, 46, P) + cerchio(108, 94, 9, "#ecdcb4") + cerchio(136, 120, 13, "#ecdcb4") + forma("M0 225q50-50 105-10t95-22v107H0z", "var(--cat)") + forma("M0 262q80-34 200-4v42H0z", N),
+  mare: cerchio(148, 78, 32, P) + forma("M94 78v104H34q34-34 60-104z", P) + forma("M104 104v78h46q-18-46-46-78z", C) + forma("M26 190h146l-24 34H50z", N) + forma("M0 226q25-20 50 0t50 0 50 0 50 0v74H0z", V) + forma("M0 258q25-18 50 0t50 0 50 0 50 0v42H0z", N),
+  citta: cerchio(142, 74, 36, P) + forma("M0 150h46v-34h40v60h34v-88h44v52h36v160H0z", V) + forma("M0 212h34v-32h48v44h42v-54h40v36h36v94H0z", N) +
+    [[14, 232], [46, 198], [60, 198], [46, 222], [96, 244], [136, 188], [148, 188], [136, 214], [176, 226], [60, 250], [148, 240]].map(function (p) { return forma("M" + p[0] + " " + p[1] + "h8v11h-8z", "#ffcb3d"); }).join(""),
+  monti: cerchio(52, 74, 30, P) + forma("M-20 250 82 104l92 146z", V) + forma("m82 104 26 41-17 10-12-10-14 12-9-14z", P) + forma("m60 260 84-118 86 118z", N) + forma("m144 142 21 29-13 8-9-8-12 9-8-9z", P) + forma("M0 242q100-26 200 0v58H0z", C),
+  razzo: forma("M0 0h200v300H0z", N) + stelle() + cerchio(30, 268, 78, "var(--cat)") + cerchio(52, 236, 12, V) + cerchio(12, 262, 9, V) +
+    '<g transform="rotate(24 118 130)">' + forma("M92 178h52l-26 62z", "#ffcb3d") + forma("M88 130l-22 46h26zM148 130l22 46h-26z", C) + forma("M118 48q36 44 30 132H88q-6-88 30-132z", P) + cerchio(118, 112, 14, V) + "</g>",
+  casa: cerchio(150, 66, 28, P) + forma("M0 226q100-46 200 0v74H0z", V) + forma("M52 142h96v92H52z", P) + forma("m38 148 62-62 62 62z", N) + forma("M88 186h26v48H88z", C) + forma("M62 160h18v18H62zM122 160h18v18h-18z", N) + forma("M0 260q100-34 200 0v40H0z", N),
+  occhio: forma("M0 0h200v64q-100 64-200 0zM0 300h200v-74q-100-64-200 0z", N) + forma("M12 146q88-92 176 0-88 92-176 0z", P) + cerchio(100, 146, 41, V) + cerchio(100, 146, 20, N) + cerchio(113, 132, 8, P)
+};
+function locandina(f, i) {
+  var box = el("span", "poster"); box.setAttribute("aria-hidden", "true"); box.style.setProperty("--cat", f.colore || "#ffcb3d");
+  function disegna() { box.innerHTML = '<svg class="' + (i ? "specchio" : "") + '" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice">' + (SCENE[f.scena] || SCENE.sole) + "</svg>"; }
+  if (!f.immagine) { disegna(); return box; }
+  var img = new Image(); img.alt = ""; img.draggable = false; img.onerror = disegna; img.src = f.immagine;
+  box.appendChild(img);
+  return box;
+}
+
+/* ---------- Disegno, sempre dallo stato ---------- */
+var disegnata = null, scoperta = null;     // sfida nelle carte; true se i valori sono in vista
+function disegnaCarte(id) {
+  [0, 1].forEach(function (i) {
+    var f = sfide[id].film[i], c = $("film-" + i), d = el("span", "dati");
+    c.textContent = "";
+    d.append(el("span", "genere", f.genere || ""), el("span", "titolo", f.titolo), el("span", "valore"));
+    c.append(locandina(f, i), d);
+    c.classList.remove("entra"); void c.offsetWidth; c.classList.add("entra");
+  });
+}
+function disegnaValori(id, si) {
+  var s = sfide[id], scelta = si ? gioco().usate[id].scelta : null, pari = s.giusti[0] && s.giusti[1];
+  [0, 1].forEach(function (i) {
+    var c = $("film-" + i), v = c.querySelector(".valore"), vecchia = c.querySelector(".scelta");
+    if (vecchia) vecchia.remove();
+    c.classList.remove("scossa");
+    if (si) c.classList.remove("entra");   // altrimenti l'ingresso copre l'animazione dell'esito
+    c.classList.toggle("svelata", si); c.classList.toggle("vince", si && s.giusti[i]); c.classList.toggle("perde", si && !s.giusti[i]);
+    c.setAttribute("aria-disabled", si);
+    v.textContent = "";
+    if (!si) { var q = el("span", "", "?"); q.setAttribute("aria-hidden", "true"); v.appendChild(q); return; }
+    var testo = s.t.scrivi(s.film[i][s.tipo]);
+    v.append(el("span", "", testo[0]), el("small", "", testo[1]));
+    if (s.giusti[i]) v.appendChild(el("small", "", pari ? "Parità: valgono entrambi" : s.t.vince));
+    if (i === scelta) {
+      var b = el("span", "scelta" + (s.giusti[i] ? " giusta" : "")); b.innerHTML = s.giusti[i] ? ICONE.si : ICONE.no;
+      b.appendChild(el("span")); c.querySelector(".dati").insertBefore(b, v);
+    }
+  });
+}
+function scriviSeDiverso(n, html) { if (n.innerHTML !== html) n.innerHTML = html; }
+function sicuro(t) { return el("i", "", t).innerHTML; }
+
+function disegna() {
+  var ids = Object.keys(sfide), g = gioco();
+  if (!ids.length) return;
+  var id = attuale(), si = !!svelata(), fatte = ids.filter(function (x) { return g.usate[x]; }).length;
+  $("sfida").hidden = !id; $("finale").hidden = !!id;
+  if (!id) { disegnata = scoperta = null; $("stato").textContent = "Sfide finite"; disegnaFinale(); return; }
+
+  $("stato").textContent = "Sfida " + (si ? fatte : fatte + 1) + " di " + ids.length;
+  if (id !== disegnata) { $("domanda").textContent = sfide[id].t.domanda; disegnaCarte(id); scoperta = null; }
+  if (si !== scoperta) disegnaValori(id, si);
+  disegnata = id; scoperta = si;
+
+  /* Nomi e punti possono cambiare in qualsiasi momento: si riscrivono sempre. */
+  var u = g.usate[id], chi = si ? Object.keys(u.esiti)[0] : null, t = si ? trova(chi) : diTurno(), nome = t ? SQ.nomeDi(t) : "Squadra tolta";
+  if (!si && trova(g.turno)) g.posto = SQ.squadre().indexOf(t);
+  $("turno").style.setProperty("--sq", t ? COLORI[t.colore] : "#ecdcb4");
+  scriviSeDiverso($("di-turno"), (si ? "Ha risposto " : "Tocca a ") + "<b>" + sicuro(nome) + "</b>");
+  $("cambia").hidden = si;
+  $("comandi").hidden = !si;
+  $("prossima").textContent = fatte < ids.length ? "Prossima sfida" : "Vedi la classifica";
+  if (si) {
+    var e = u.esiti[chi], giusta = e ? e.giusta : sfide[id].giusti[u.scelta], segno = document.querySelector(".scelta span");
+    if (segno) segno.textContent = "Scelto da " + nome;
+    scriviSeDiverso($("esito"), "<b>" + (giusta ? "Giusto!" : "Sbagliato!") + "</b> " + (e ? sicuro(nome + ": " + SQ.conSegno(e.delta) + " punti") : ""));
+  } else scriviSeDiverso($("esito"), "Scegliete un film: " + SQ.conSegno(PUNTI) + " se è giusto, " + SQ.conSegno(SQ.variazione(PUNTI, false)) + " se è sbagliato");
+}
+function disegnaFinale() {
+  var lista = SQ.squadre().slice().sort(function (a, b) { return b.punti - a.punti; }), box = $("classifica");
+  var primi = lista.filter(function (t) { return t.punti === lista[0].punti; }).map(SQ.nomeDi);
+  $("f-titolo").textContent = primi.length === 1 ? "In testa: " + primi[0] : "Parità tra " + primi.slice(0, -1).join(", ") + " e " + primi[primi.length - 1];
+  box.textContent = "";
+  lista.forEach(function (t) {
+    var li = el("li"), posto = lista.findIndex(function (x) { return x.punti === t.punti; }) + 1;
+    li.style.setProperty("--sq", COLORI[t.colore]);
+    li.append(el("span", "", posto + "."), el("span", "", SQ.nomeDi(t)), el("span", "p", SQ.leggibile(t.punti)));
+    box.appendChild(li);
+  });
+}
+
+/* ---------- Azioni ----------
+   Dopo ogni azione i clic sono ignorati per un attimo, contro i doppi clic. */
+var sblocco = 0;
+function bloccato() { return performance.now() < sblocco; }
+function blocca() { sblocco = performance.now() + 450; }
+
+function scegli(i) {
+  var id = attuale(), g = gioco();
+  if (bloccato() || !id || svelata()) return;
+  var t = diTurno(), giusta = sfide[id].giusti[i];
+  /* Annullando si torna esattamente a prima della risposta. */
+  var prima = { turno: t.id, aperta: null, usate: JSON.parse(JSON.stringify(g.usate)) };
+  g.turno = t.id;
+  g.usate[id] = { esiti: {}, scelta: i };
+  g.aperta = { id: id, mostra: true };
+  blocca();
+  SQ.assegna(G, id, t.id, giusta, SQ.variazione(PUNTI, giusta), prima);   // ridisegna da sé
+  if (giusta) coriandoli($("film-" + i)); else $("film-" + i).classList.add("scossa");
+  $("prossima").focus({ preventScroll: true });
+  mostraComandi();
+}
+/* Telefono: la barra delle squadre è fissa in basso, quindi esito e pulsanti vanno portati sopra. */
+function mostraComandi() {
+  var sotto = $("comandi").getBoundingClientRect().bottom + 10 - $("squadre").getBoundingClientRect().top;
+  if (getComputedStyle($("squadre")).position === "sticky" && sotto > 0) window.scrollBy({ top: sotto, behavior: SQ.calmo.matches ? "auto" : "smooth" });
+}
+function prossima() {
+  if (bloccato() || !svelata()) return;
+  passaTurno(); gioco().aperta = null;
+  blocca(); disegna(); SQ.salva();
+  $(attuale() ? "domanda" : "f-titolo").focus();
+}
+/* Toglie la risposta in vista: punti restituiti, stessa sfida e stessa squadra. */
+function correggi() {
+  var id = svelata();
+  if (bloccato() || !id) return;
+  gioco().aperta = null;
+  Object.keys(gioco().usate[id].esiti).forEach(function (sq) { SQ.correggi(G, id, sq); });
+  delete gioco().usate[id];
+  blocca(); disegna(); SQ.salva();
+  $("domanda").focus();
+  SQ.avvisa("Risposta tolta, punti restituiti: scegliete di nuovo");
+}
+function coriandoli(da) {
+  if (SQ.calmo.matches || !da.animate) return;
+  var r = da.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  for (var i = 0; i < 44; i++) (function (c) {
+    c.style.background = COLORI[i % 5]; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c);
+    var ang = -Math.PI / 2 + (Math.random() - .5) * 2.4, f = 180 + Math.random() * 420, dx = Math.cos(ang) * f, dy = Math.sin(ang) * f, g = Math.random() * 900;
+    c.animate([
+      { transform: "translate(" + x + "px," + y + "px) rotate(0deg)", opacity: 1, easing: "cubic-bezier(.1,.7,.4,1)" },
+      { transform: "translate(" + (x + dx) + "px," + (y + dy) + "px) rotate(" + g + "deg)", opacity: 1, offset: .4, easing: "ease-in" },
+      { transform: "translate(" + (x + dx * 1.3) + "px," + (y + dy + 620) + "px) rotate(" + g * 2 + "deg)", opacity: 0 }
+    ], { duration: 1500 + Math.random() * 700, fill: "both" }).onfinish = function () { c.remove(); };
+  })(el("i", "coriandolo"));
+}
+
+[0, 1].forEach(function (i) { $("film-" + i).addEventListener("click", function () { scegli(i); }); });
+$("prossima").addEventListener("click", prossima);
+$("correggi").addEventListener("click", correggi);
+$("cambia").addEventListener("click", function () {
+  if (svelata()) return;
+  gioco().turno = diTurno().id; passaTurno(); disegna(); SQ.salva();
+});
+/* Frecce sinistra e destra: spostano la scelta tra i due film. */
+document.addEventListener("keydown", function (e) {
+  if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector("dialog[open]") || !attuale() || svelata()) return;
+  e.preventDefault(); $("film-" + (e.key === "ArrowLeft" ? 0 : 1)).focus();
+});
+
+/* ---------- Avvio ---------- */
+if (!Object.keys(sfide).length) $("gioco").appendChild(el("p", "errore", "Non riesco a leggere i film. Controlla che il file risorse/film.js ci sia e che non manchi una virgola o una virgoletta."));
+SQ.avvia({
+  gioco: G, titolo: "le sfide sul cinema",
+  iniziale: function () { return { ordine: nuovoOrdine(), turno: null, posto: 0 }; },
+  cambio: disegna
+});
+})();
+</script>
+</body>
+</html>

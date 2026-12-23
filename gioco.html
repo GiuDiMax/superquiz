@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superquiz</title>
+<meta name="theme-color" content="#0b4351">
+<!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="risorse/stile.css">
+<style>
+#giochi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.3vw,24px);min-height:0}
+.gioco{border-radius:28px;min-width:0;min-height:0;display:flex;flex-direction:column;padding:clamp(16px,2.2vw,40px)}
+.gioco h2{font:400 clamp(28px,3.6vw,68px)/1 var(--titoli)}
+.gioco p{font-size:clamp(17px,1.45vw,26px);line-height:1.35;font-weight:700}
+a.gioco{position:relative;overflow:hidden;background:var(--sfondo);color:var(--inchiostro);text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr) 36%;grid-template-rows:auto minmax(0,1fr) auto;gap:6px 12px;
+  box-shadow:inset 0 -12px 0 rgba(16,39,46,.2),inset 0 4px 0 rgba(255,255,255,.45);animation:arriva .55s var(--molla) backwards;transition:transform .2s var(--molla),filter .2s}
+a.gioco:nth-child(2){animation-delay:.08s}a.gioco:nth-child(3){animation-delay:.16s}a.gioco:nth-child(4){animation-delay:.24s}
+a.gioco:hover{transform:translateY(-4px);filter:brightness(1.04)}
+a.gioco:active{transform:scale(.985)}
+.gioco>.figura{grid-column:2;grid-row:1/3;min-height:0}
+.gioco>.figura img{width:100%;height:100%;object-fit:contain;animation:dondola 5s ease-in-out infinite;filter:drop-shadow(0 8px 7px rgba(16,39,46,.28))}
+.gioco h2,.gioco>p{grid-column:1}
+.gioco.senza h2,.gioco.senza>p{grid-column:1/-1}
+.fondo{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fondo .btn{background:var(--inchiostro);color:var(--panna);font-size:clamp(17px,1.25vw,24px);padding:8px 22px;border-radius:18px}
+@media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
+@media (max-width:760px){
+  #giochi{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  a.gioco{grid-template-rows:auto auto auto}
+  .gioco>.figura{height:120px}
+}
+</style>
+</head>
+<body>
+<div class="raggi" aria-hidden="true"></div>
+
+<header>
+  <div id="trofeo" aria-hidden="true"></div>
+  <h1>Superquiz</h1>
+  <p id="stato">Scegli un gioco: i punti si sommano</p>
+  <div class="azioni">
+    <button class="btn scuro" id="annulla" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Annulla ultima</span></button>
+    <button class="btn scuro" id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg><span>Reset</span></button>
+  </div>
+</header>
+
+<main id="giochi" aria-label="Giochi">
+  <a class="gioco" href="gioco1.html" style="--sfondo:#ffc43d" aria-labelledby="g1-titolo g1-vai" aria-describedby="g1-stato">
+    <div class="figura" data-img="risorse/img/gioco1.png" aria-hidden="true"></div>
+    <h2 id="g1-titolo">Il tabellone</h2>
+    <p>Cinque categorie, domande da 100 a 500 punti.</p>
+    <div class="fondo"><p id="g1-stato"></p><span class="btn" id="g1-vai">Gioca</span></div>
+  </a>
+  <a class="gioco" href="gioco2.html" style="--sfondo:#6fd98f" aria-labelledby="g2-titolo g2-vai" aria-describedby="g2-stato">
+    <div class="figura" data-img="risorse/img/gioco2.png" aria-hidden="true"></div>
+    <h2 id="g2-titolo">Brani Spotify</h2>
+    <p>Scova i brani meno ascoltati, ma evita le bombe.</p>
+    <div class="fondo"><p id="g2-stato"></p><span class="btn" id="g2-vai">Gioca</span></div>
+  </a>
+  <a class="gioco" href="gioco3.html" style="--sfondo:#ff7a59" aria-labelledby="g3-titolo g3-vai" aria-describedby="g3-stato">
+    <div class="figura" data-img="risorse/img/gioco3.png" aria-hidden="true"></div>
+    <h2 id="g3-titolo">Quale dei due?</h2>
+    <p>Due film a confronto: scegli quello giusto.</p>
+    <div class="fondo"><p id="g3-stato"></p><span class="btn" id="g3-vai">Gioca</span></div>
+  </a>
+  <a class="gioco" href="gioco4.html" style="--sfondo:#5cc8e8" aria-labelledby="g4-titolo g4-vai" aria-describedby="g4-stato">
+    <div class="figura" data-img="risorse/img/gioco4.png" aria-hidden="true"></div>
+    <h2 id="g4-titolo">Indovina il brano</h2>
+    <p>Dalla MIDI e dalla multitraccia, a chi si prenota.</p>
+    <div class="fondo"><p id="g4-stato"></p><span class="btn" id="g4-vai">Gioca</span></div>
+  </a>
+</main>
+<section id="squadre" aria-label="Squadre e punteggi"></section>
+
+<script src="risorse/domande.js"></script>
+<script src="risorse/squadre.js"></script>
+<script>
+(function () {
+"use strict";
+var SQ = window.Superquiz, dati = (window.SUPERQUIZ_DATI || {}).tabellone || {}, categorie = dati.categorie || [];
+var celle = [];
+categorie.forEach(function (c) {
+  (c.domande || []).forEach(function (d) { celle.push(c.id + "-" + d.punti); });
+});
+document.querySelectorAll("[data-img]").forEach(function (f) { SQ.immagine(f, f.parentNode, f.dataset.img); });
+
+/* Avanzamento di ogni gioco: celle usate sul totale. */
+var elenco = [
+  { n: 1, nome: "tabellone", totale: celle.length, cosa: "domande" },
+  { n: 2, nome: "brani", totale: 25, cosa: "carte" },
+  { n: 3, nome: "film", totale: 20, cosa: "sfide" },
+  { n: 4, nome: "sarabanda", totale: 10, cosa: "brani" }
+];
+function aggiorna() {
+  elenco.forEach(function (g) {
+    var fatte = Object.keys(SQ.gioco(g.nome).usate);
+    if (g.n === 1) fatte = fatte.filter(function (id) { return celle.indexOf(id) >= 0; });
+    var finito = g.totale > 0 && fatte.length >= g.totale;
+    document.getElementById("g" + g.n + "-stato").textContent = !fatte.length ? "Da giocare" : finito ? "Completato" : fatte.length + " " + g.cosa + " su " + g.totale;
+    document.getElementById("g" + g.n + "-vai").textContent = !fatte.length ? "Gioca" : finito ? "Rivedi" : "Continua";
+  });
+}
+SQ.avvia({ cambio: aggiorna });
+})();
+</script>
+</body>
+</html>

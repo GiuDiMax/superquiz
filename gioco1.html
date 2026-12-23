@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il tabellone – Superquiz</title>
+<meta name="theme-color" content="#0b4351">
+<!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="risorse/stile.css">
+<style>
+/* Tabellone */
+#tabellone{display:grid;grid-template-columns:repeat(var(--colonne,5),minmax(0,1fr));gap:var(--gap);min-height:0}
+.colonna{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.75fr) repeat(var(--righe,5),minmax(0,1fr));gap:var(--gap);min-height:0}
+.cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;min-width:0;overflow:hidden;
+  color:var(--inchiostro);text-align:center;background:var(--panna);border-radius:18px;padding:6px;border-bottom:8px solid var(--cat)}
+.cat .figura{flex:1 1 0;min-height:0;width:100%;display:flex;justify-content:center}
+.cat img{height:100%;width:100%;object-fit:contain;animation:dondola 4.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s)}
+.cat h2{font:400 clamp(18px,1.75vw,34px)/1.05 var(--titoli);min-width:0;overflow-wrap:anywhere}
+.casella{position:relative;min-height:0;min-width:0;padding:0;border-radius:16px;background:var(--cat);color:var(--inchiostro);
+  font:400 clamp(24px,min(5.6vh,4vw),64px)/1 var(--titoli);
+  box-shadow:inset 0 -7px 0 rgba(16,39,46,.26),inset 0 3px 0 rgba(255,255,255,.42);
+  transition:transform .18s var(--molla),filter .18s;
+  animation:arriva .5s var(--molla) backwards;animation-delay:calc(var(--i)*55ms + var(--r)*45ms)}
+.casella:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.08);z-index:1}
+.casella:active{transform:scale(.96)}
+.casella:focus-visible{z-index:2;box-shadow:0 0 0 8px var(--inchiostro)}
+.casella.usata{background:var(--buio);color:var(--tenue);box-shadow:inset 0 0 0 2px rgba(169,205,210,.28);
+  font-size:clamp(17px,min(3.4vh,2.6vw),36px)}
+.casella.usata .num{text-decoration:line-through;text-decoration-thickness:3px}
+.segni{position:absolute;right:7px;bottom:7px;display:flex;gap:3px;font-size:clamp(11px,1.9vh,19px)}
+.segni i{display:grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--sq);color:var(--inchiostro)}
+.segni svg{width:.95em;height:.95em;stroke-width:4}
+.errore{grid-column:1/-1;align-self:center;justify-self:center;max-width:680px;background:var(--panna);color:var(--inchiostro);padding:28px;border-radius:20px;font-size:21px;line-height:1.5}
+
+/* Popup della domanda */
+#popup{width:min(1280px,calc(100vw - 24px))}
+#popup.scossa{animation:scossa .42s}
+@keyframes scossa{20%,60%{transform:translateX(-13px)}40%,80%{transform:translateX(13px)}}
+.scheda{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);min-height:min(600px,calc(100vh - 20px))}
+.arte{position:relative;overflow:hidden;background:var(--cat);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+.arte::before{content:"";position:absolute;left:50%;top:44%;width:1600px;height:1600px;margin:-800px;
+  background:repeating-conic-gradient(rgba(255,255,255,.26) 0 10deg,transparent 10deg 20deg);animation:gira 40s linear infinite}
+.arte>*{position:relative}
+.arte .figura{width:100%;height:clamp(150px,40vh,400px);animation:spunta .6s .2s var(--molla) backwards}
+.arte .figura img{width:100%;height:100%;object-fit:contain;animation:dondola 4s ease-in-out infinite;filter:drop-shadow(0 12px 10px rgba(16,39,46,.28))}
+@keyframes spunta{from{transform:scale(0) rotate(-25deg)}}
+.arte h2{font:400 clamp(26px,2.7vw,46px)/1.05 var(--titoli);outline:0;box-shadow:none}
+.arte .valore{font:400 clamp(44px,5.6vw,104px)/.95 var(--titoli)}
+.arte .valore small{font-size:.34em;margin-left:.2em}
+.corpo{display:flex;flex-direction:column;gap:clamp(10px,2vh,22px);padding:clamp(16px,2.2vw,36px);min-width:0}
+.domanda{flex:1;display:flex;align-items:center;font-weight:800;font-size:clamp(24px,2.9vw,50px);line-height:1.18;text-wrap:balance;overflow-wrap:anywhere;white-space:pre-line}
+.zona-risposta{min-height:clamp(64px,11vh,104px);display:grid;grid-template-columns:minmax(0,1fr)}
+#mostra{font-size:clamp(19px,1.6vw,28px);box-shadow:0 5px 0 #c08f0e}
+#risposta{display:flex;align-items:center;background:var(--buio);color:var(--giallo);border-radius:16px;padding:10px 22px;box-shadow:none;
+  font-weight:800;font-size:clamp(21px,2.2vw,38px);line-height:1.2;outline:0;overflow-wrap:anywhere;white-space:pre-line;animation:gira-carta .5s var(--molla)}
+@keyframes gira-carta{from{transform:perspective(900px) rotateX(-90deg)}}
+#esiti{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#esiti.due{grid-template-columns:repeat(2,minmax(0,1fr))}
+.esito{display:grid;grid-template-columns:minmax(0,1fr) auto auto 44px;align-items:center;gap:8px;background:#f6e7c2;border-left:10px solid var(--sq);border-radius:14px;padding:7px 8px 9px 12px}
+.esito b{display:block;min-width:0;font-weight:800;font-size:clamp(17px,1.3vw,23px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esito .p{font-size:17px;font-weight:700;white-space:nowrap}
+#esiti.due .esito{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+#esiti.due .esito>div{grid-column:1/-1;display:flex;align-items:center;gap:10px;justify-content:space-between;min-width:0}
+.esito .btn{padding:6px 14px;min-height:44px;font-size:clamp(16px,1.05vw,19px)}
+.esito .btn.scelto{opacity:1;filter:none;outline:4px solid var(--inchiostro);outline-offset:-4px}
+.piede{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#chiudi{min-width:150px}
+.coriandolo{position:fixed;left:0;top:0;width:13px;height:20px;border-radius:3px;pointer-events:none;z-index:5}
+
+@media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
+@media (min-width:761px) and (max-height:760px){
+  .cat{flex-direction:row;gap:8px}
+  .cat .figura{flex:0 1 42%;height:100%}
+}
+@media (max-width:760px){
+  .colonna{grid-template-rows:104px repeat(var(--righe,5),62px)}
+  .cat{border-radius:12px;padding:4px 1px}
+  .cat h2{font-size:clamp(11px,3.3vw,20px);min-height:2.1em;display:grid;place-items:center}
+  .casella{border-radius:12px}
+  .segni{right:3px;bottom:3px;gap:1px;font-size:10px}
+  .scheda{grid-template-columns:minmax(0,1fr);min-height:0}
+  .arte{padding:12px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 14px;text-align:left}
+  .arte .figura{height:104px;grid-row:1/3}
+  .arte.senza{grid-template-columns:minmax(0,1fr)}
+  #esiti.due{grid-template-columns:minmax(0,1fr)}
+  .esito{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  .esito>div{grid-column:1/-1;display:flex;align-items:center;gap:10px;justify-content:space-between;min-width:0}
+  .piede .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="raggi" aria-hidden="true"></div>
+
+<header>
+  <a class="btn scuro" href="gioco.html" aria-label="Torna alla home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg><span>Home</span></a>
+  <div id="trofeo" aria-hidden="true"></div>
+  <h1>Il tabellone</h1>
+  <p id="stato"></p>
+  <div class="azioni">
+    <button class="btn scuro" id="annulla" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Annulla ultima</span></button>
+    <button class="btn scuro" id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg><span>Reset</span></button>
+  </div>
+</header>
+
+<main id="tabellone" aria-label="Tabellone delle domande"></main>
+<section id="squadre" aria-label="Squadre e punteggi"></section>
+
+<dialog id="popup" aria-labelledby="p-categoria p-valore" aria-describedby="p-domanda">
+  <div class="scheda">
+    <div class="arte" id="p-arte">
+      <div class="figura" id="p-figura" aria-hidden="true"></div>
+      <h2 id="p-categoria" tabindex="-1"></h2>
+      <p class="valore" id="p-valore"></p>
+    </div>
+    <div class="corpo">
+      <p class="domanda" id="p-domanda"></p>
+      <div class="zona-risposta">
+        <button class="btn giallo" id="mostra" type="button">Mostra la risposta</button>
+        <p id="risposta" tabindex="-1" hidden></p>
+      </div>
+      <div id="esiti"></div>
+      <div class="piede">
+        <button class="btn" id="rimetti" type="button">Rimetti in gioco</button>
+        <button class="btn scuro" id="chiudi" type="button">Chiudi</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="risorse/domande.js"></script>
+<script src="risorse/squadre.js"></script>
+<script>
+(function () {
+"use strict";
+var SQ = window.Superquiz, el = SQ.el, ICONE = SQ.ICONE, COLORI = SQ.COLORI, G = "tabellone";
+var $ = function (id) { return document.getElementById(id); };
+var dati = (window.SUPERQUIZ_DATI || {})[G], categorie = dati && Array.isArray(dati.categorie) ? dati.categorie : [];
+var celle = {};               // id casella -> { cat, d, bottone }
+var mostrata = null;          // id della domanda nel popup
+var popup = $("popup");
+function gioco() { return SQ.gioco(G); }
+
+/* ---------- Tabellone ---------- */
+function disegnaTabellone() {
+  var tab = $("tabellone");
+  if (!categorie.length) {
+    tab.appendChild(el("p", "errore", "Non riesco a leggere le domande. Controlla che il file risorse/domande.js ci sia e che non manchi una virgola o una virgoletta."));
+    return;
+  }
+  tab.style.setProperty("--colonne", categorie.length);
+  tab.style.setProperty("--righe", Math.max.apply(null, categorie.map(function (c) { return (c.domande || []).length; })));
+  categorie.forEach(function (cat, i) {
+    var col = el("section", "colonna"), testa = el("div", "cat"), fig = el("div", "figura");
+    col.style.setProperty("--cat", cat.colore || "#ffcb3d"); col.style.setProperty("--i", i);
+    col.setAttribute("aria-label", cat.nome);
+    testa.append(fig, el("h2", "", cat.nome)); SQ.immagine(fig, testa, cat.immagine);
+    col.appendChild(testa);
+    (cat.domande || []).forEach(function (d, r) {
+      var id = cat.id + "-" + d.punti, b = el("button", "casella");
+      b.type = "button"; b.style.setProperty("--r", r); b.dataset.cella = id;
+      b.append(el("span", "num", d.punti), el("span", "segni"));
+      b.addEventListener("click", function () { apriDomanda(id, false); });
+      celle[id] = { cat: cat, d: d, bottone: b };
+      col.appendChild(b);
+    });
+    tab.appendChild(col);
+  });
+}
+function aggiorna() {
+  var ids = Object.keys(celle), rimaste = 0, usate = gioco().usate, squadre = SQ.squadre();
+  ids.forEach(function (id) {
+    var c = celle[id], u = usate[id], segni = c.bottone.querySelector(".segni");
+    if (!u) rimaste++;
+    c.bottone.classList.toggle("usata", !!u);
+    c.bottone.setAttribute("aria-label", c.cat.nome + ", " + c.d.punti + " punti" + (u ? ", già giocata" : ""));
+    segni.textContent = "";
+    if (u) squadre.forEach(function (t) {
+      var e = u.esiti[t.id];
+      if (!e) return;
+      var s = el("i"); s.style.setProperty("--sq", COLORI[t.colore]); s.innerHTML = e.giusta ? ICONE.si : ICONE.no;
+      segni.appendChild(s);
+    });
+  });
+  var testo = rimaste === 1 ? "Manca 1 domanda" : "Mancano " + rimaste + " domande";
+  if (!rimaste) {
+    var max = Math.max.apply(null, squadre.map(function (t) { return t.punti; }));
+    var primi = squadre.filter(function (t) { return t.punti === max; }).map(SQ.nomeDi);
+    testo = "Tabellone finito: " + (primi.length === 1 ? "in testa " + primi[0] : "parità tra " + primi.slice(0, -1).join(", ") + " e " + primi[primi.length - 1]);
+  }
+  $("stato").textContent = ids.length ? testo : "";
+}
+
+/* ---------- Popup ----------
+   Subito dopo l'apertura e dopo ogni punteggio i clic sono ignorati per un attimo:
+   così un doppio clic non preme per sbaglio ciò che è appena comparso. */
+var sblocco = 0;
+function blocca() { sblocco = performance.now() + 400; }
+function bloccato() { return performance.now() < sblocco || popup.classList.contains("esce"); }
+
+function mostraRisposta(si) {
+  $("risposta").textContent = si ? celle[mostrata].d.risposta : "";
+  $("risposta").hidden = !si; $("mostra").hidden = si;
+}
+function apriDomanda(id, mostra) {
+  var c = celle[id], g = gioco();
+  if (!c || popup.open) return;
+  if (!g.usate[id]) g.usate[id] = { esiti: {} };
+  g.aperta = { id: id, mostra: mostra };
+  mostrata = id;
+  SQ.salva();
+
+  var r = c.bottone.getBoundingClientRect();
+  popup.style.setProperty("--cat", c.cat.colore || "#ffcb3d");
+  popup.style.setProperty("--dx", Math.round(r.left + r.width / 2 - innerWidth / 2) + "px");
+  popup.style.setProperty("--dy", Math.round(r.top + r.height / 2 - innerHeight / 2) + "px");
+  $("p-categoria").textContent = c.cat.nome;
+  $("p-valore").textContent = c.d.punti; $("p-valore").appendChild(el("small", "", " punti"));
+  $("p-domanda").textContent = c.d.domanda;
+  mostraRisposta(mostra);
+  SQ.immagine($("p-figura"), $("p-arte"), c.cat.immagine);
+  disegnaEsiti(id);
+  blocca();
+  SQ.apri(popup, $("p-categoria"));
+  aggiorna();
+}
+function disegnaEsiti(id) {
+  var box = $("esiti"), v = celle[id].d.punti, squadre = SQ.squadre(); box.textContent = "";
+  box.classList.toggle("due", squadre.length > 3);
+  squadre.forEach(function (t) {
+    var riga = el("div", "esito"), chi = el("div"), p = el("span", "p"), nome = SQ.nomeDi(t);
+    riga.setAttribute("role", "group"); riga.setAttribute("aria-label", nome); riga.style.setProperty("--sq", COLORI[t.colore]);
+    chi.append(el("b", "", nome), p);
+    function tasto(giusta) {
+      var testo = giusta ? "Giusta" : "Sbagliata", delta = SQ.conSegno(SQ.variazione(v, giusta));
+      var b = SQ.bottone("btn " + (giusta ? "ok" : "no"), giusta ? ICONE.si : ICONE.no, testo + ", " + nome + ", " + delta + " punti", function () {
+        if (bloccato() || !SQ.assegna(G, id, t.id, giusta, SQ.variazione(v, giusta))) return;
+        blocca(); rinfresca();
+        if (giusta) coriandoli(b); else scuoti();
+      });
+      b.appendChild(el("span", "", testo));
+      return b;
+    }
+    var si = tasto(true), no = tasto(false);
+    var via = SQ.bottone("tondo", ICONE.indietro, "Annulla il punteggio di " + nome, function () {
+      if (bloccato()) return;
+      SQ.correggi(G, id, t.id); blocca(); rinfresca(); si.focus();
+    });
+    function rinfresca() {
+      var u = gioco().usate[id], e = u && u.esiti[t.id];
+      p.textContent = SQ.leggibile(t.punti) + " punti" + (e ? " (" + SQ.conSegno(e.delta) + ")" : "");
+      si.setAttribute("aria-disabled", !!e); no.setAttribute("aria-disabled", !!e);
+      si.classList.toggle("scelto", !!e && e.giusta); no.classList.toggle("scelto", !!e && !e.giusta);
+      via.style.visibility = e ? "" : "hidden";
+    }
+    rinfresca();
+    riga.append(chi, si, no, via); box.appendChild(riga);
+  });
+}
+function scuoti() { popup.classList.remove("scossa"); void popup.offsetWidth; popup.classList.add("scossa"); }
+/* A scossa finita la classe resta: toglierla farebbe ripartire l'animazione d'ingresso. */
+function coriandoli(da) {
+  if (SQ.calmo.matches || !da.animate) return;
+  var r = da.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top;
+  for (var i = 0; i < 44; i++) (function (c) {
+    c.style.background = COLORI[i % 5]; popup.appendChild(c);
+    var ang = -Math.PI / 2 + (Math.random() - .5) * 2.4, f = 180 + Math.random() * 420, dx = Math.cos(ang) * f, dy = Math.sin(ang) * f, g = Math.random() * 900;
+    c.animate([
+      { transform: "translate(" + x + "px," + y + "px) rotate(0deg)", opacity: 1, easing: "cubic-bezier(.1,.7,.4,1)" },
+      { transform: "translate(" + (x + dx) + "px," + (y + dy) + "px) rotate(" + g + "deg)", opacity: 1, offset: .4, easing: "ease-in" },
+      { transform: "translate(" + (x + dx * 1.3) + "px," + (y + dy + 620) + "px) rotate(" + g * 2 + "deg)", opacity: 0 }
+    ], { duration: 1500 + Math.random() * 700, fill: "both" }).onfinish = function () { c.remove(); };
+  })(el("i", "coriandolo"));
+}
+
+SQ.preparaFinestra(popup);
+$("mostra").addEventListener("click", function () {
+  if (bloccato() || !gioco().aperta) return;
+  gioco().aperta.mostra = true; SQ.salva();
+  mostraRisposta(true); $("risposta").focus({ preventScroll: true });
+});
+$("chiudi").addEventListener("click", function () { if (!bloccato()) SQ.chiudi(popup); });
+$("rimetti").addEventListener("click", function () {
+  if (bloccato()) return;
+  SQ.rimetti(G, [mostrata]); SQ.chiudi(popup);
+  SQ.avvisa("Domanda di nuovo in gioco, punti restituiti");
+});
+popup.addEventListener("close", function () {
+  var id = mostrata, g = gioco();
+  popup.classList.remove("esce", "scossa");
+  popup.querySelectorAll(".coriandolo").forEach(function (n) { n.remove(); });
+  mostrata = null;
+  if (g.aperta && g.aperta.id === id) g.aperta = null;
+  SQ.salva(); aggiorna();
+  if (g.aperta) apriDomanda(g.aperta.id, g.aperta.mostra);
+  else if (id) celle[id].bottone.focus({ preventScroll: true });
+});
+
+/* Modifiche arrivate da un'altra scheda: allinea anche il popup. */
+function cambio(esterna) {
+  aggiorna();
+  if (!esterna) return;
+  var a = gioco().aperta;
+  if (popup.open) {
+    if (!a || a.id !== mostrata) SQ.chiudi(popup);
+    else { disegnaEsiti(mostrata); mostraRisposta(a.mostra); }
+  } else if (a) apriDomanda(a.id, a.mostra);
+}
+
+/* ---------- Avvio ---------- */
+disegnaTabellone();
+if (gioco().aperta && !celle[gioco().aperta.id]) gioco().aperta = null;
+SQ.avvia({ gioco: G, titolo: "il tabellone", cambio: cambio });
+if (gioco().aperta) apriDomanda(gioco().aperta.id, gioco().aperta.mostra);
+})();
+</script>
+</body>
+</html>

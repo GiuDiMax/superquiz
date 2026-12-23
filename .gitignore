@@ -1,0 +1,28 @@
+# Segreti
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+secrets*
+
+# Strumenti
+.wrangler/
+node_modules/
+.claude/
+
+# File temporanei e di sistema
+*.tmp
+*.temp
+*.bak
+*.log
+*~
+tmp/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Audio di M-Live: resta solo sul PC
+risorse/audio/domenica-bestiale.mp3
+risorse/audio/yes-i-know-my-way/
