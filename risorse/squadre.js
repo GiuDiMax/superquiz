@@ -52,7 +52,7 @@ window.Superquiz = (function () {
 "use strict";
 
 var CHIAVE = "superquiz.squadre", PREFISSO = "superquiz.gioco.";
-var MIN_SQUADRE = 2, MAX_SQUADRE = 5, PASSO = 50, PENALITA = 0.5, MAX_STORIA = 60, LIMITE = 999999;
+var NUM_SQUADRE = 4, PASSO = 50, PENALITA = 0.5, MAX_STORIA = 60, LIMITE = 999999;
 var COLORI = ["#ff7a59", "#5ccbf2", "#ffcb3d", "#6fd98f", "#ffa9b8", "#c9d3d6"];
 function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
 var ICONE = {
@@ -92,18 +92,27 @@ function immagine(figura, genitore, src) {
 
 /* ---------- Lettura sicura: da qualsiasi contenuto a uno stato valido ---------- */
 function nuoveSquadre() {
-  return [{ id: "s1", nome: "Squadra 1", punti: 0, colore: 0 }, { id: "s2", nome: "Squadra 2", punti: 0, colore: 1 }];
+  var r = [];
+  for (var i = 0; i < NUM_SQUADRE; i++) r.push({ id: "s" + (i + 1), nome: "Squadra " + (i + 1), punti: 0, colore: i });
+  return r;
 }
 function pulisciSquadra(t) {
   if (!oggetto(t) || typeof t.id !== "string" || !/^s\d{1,9}$/.test(t.id)) return null;
   return { id: t.id, nome: typeof t.nome === "string" ? t.nome.slice(0, 24) : "", punti: numero(t.punti) ? limita(t.punti) : 0, colore: COLORI[t.colore] ? +t.colore : 0 };
 }
+/* Le squadre sono sempre quattro: di un salvataggio vecchio restano le prime quattro,
+   quelle che mancano si aggiungono con un colore (e un avatar) non ancora usato. */
 function pulisciSquadre(lista) {
   var visti = {}, r = (Array.isArray(lista) ? lista : []).map(pulisciSquadra).filter(function (t) {
     if (!t || visti[t.id]) return false;
     visti[t.id] = true; return true;
-  }).slice(0, MAX_SQUADRE);
-  nuoveSquadre().forEach(function (t) { if (r.length < MIN_SQUADRE && !visti[t.id]) r.push(t); });
+  }).slice(0, NUM_SQUADRE);
+  nuoveSquadre().forEach(function (t) {
+    if (r.length >= NUM_SQUADRE || visti[t.id]) return;
+    var usati = r.map(function (x) { return x.colore; });
+    while (usati.indexOf(t.colore) >= 0) t.colore = (t.colore + 1) % COLORI.length;
+    r.push(t);
+  });
   return r;
 }
 function pulisciUsate(u) {
@@ -130,7 +139,6 @@ function voceValida(v) {
   switch (v.tipo) {
     case "esito": return typeof v.gioco === "string" && typeof v.cella === "string" && typeof v.squadra === "string";
     case "punti": return typeof v.squadra === "string" && numero(v.delta);
-    case "rimuovi": return !!pulisciSquadra(v.dati) && numero(v.posto);
     case "rimetti": return typeof v.gioco === "string" && oggetto(v.celle);
     case "reset": return Array.isArray(v.squadre) && oggetto(v.giochi);
   }
@@ -138,9 +146,7 @@ function voceValida(v) {
 }
 function pulisciStato(s) {
   s = oggetto(s) ? s : {};
-  var squadre = pulisciSquadre(s.squadre), id = numero(s.prossimoId) ? Math.floor(s.prossimoId) : 3;
-  squadre.forEach(function (t) { id = Math.max(id, +t.id.slice(1) + 1); });
-  return { versione: 1, prossimoId: Math.max(3, id), squadre: squadre, storia: (Array.isArray(s.storia) ? s.storia : []).filter(voceValida).slice(-MAX_STORIA) };
+  return { versione: 1, squadre: pulisciSquadre(s.squadre), storia: (Array.isArray(s.storia) ? s.storia : []).filter(voceValida).slice(-MAX_STORIA) };
 }
 
 /* ---------- Salvataggio ---------- */
@@ -224,16 +230,8 @@ function assegna(nome, cella, idSquadra, giusta, delta, ripristina) {
   fatto();
   return true;
 }
-/* Punti dati o tolti da un esito. Se la squadra è stata tolta, si aggiorna la copia
-   tenuta da «rimuovi», così annullando torna con il punteggio giusto. */
-function accredita(id, delta) {
-  var t = squadra(id);
-  for (var i = stato.storia.length - 1; !t && i >= 0; i--) {
-    var v = stato.storia[i];
-    if (v.tipo === "rimuovi" && v.dati.id === id) t = v.dati;
-  }
-  cambia(t, delta);
-}
+/* Punti dati o tolti da un esito. */
+function accredita(id, delta) { cambia(squadra(id), delta); }
 function togliEsito(nome, cella, idSquadra) {
   var u = gioco(nome).usate[cella], e = u && u.esiti[idSquadra];
   if (!e) return;
@@ -288,13 +286,6 @@ function annulla() {
     avvisa("Punti della domanda annullati");
   }
   else if (v.tipo === "punti") { cambia(squadra(v.squadra), -v.delta); avvisa("Modifica al punteggio annullata"); }
-  else if (v.tipo === "rimuovi") {
-    /* Al completo non può tornare: la voce si scarta, per non bloccare le azioni precedenti. */
-    if (stato.squadre.length >= MAX_SQUADRE) {
-      avvisa(nomeDi(v.dati) + " non può tornare: ci sono già " + MAX_SQUADRE + " squadre." + (stato.storia.length ? " Premi ancora per annullare l'azione precedente." : ""));
-    }
-    else { stato.squadre.splice(v.posto, 0, pulisciSquadra(v.dati)); avvisa("Squadra ripristinata"); }
-  }
   else if (v.tipo === "rimetti") {
     var g = gioco(v.gioco), celle = pulisciUsate(v.celle);
     Object.keys(celle).forEach(function (c) {
@@ -339,16 +330,6 @@ function cartaSquadra(t) {
   nome.addEventListener("change", function () { nome.value = io().nome = nomeDi(io()); fatto(); });
   nome.addEventListener("keydown", function (e) { if (e.key === "Enter") nome.blur(); });
   su.append(faccia, nome);
-  if (stato.squadre.length > MIN_SQUADRE) su.appendChild(bottone("tondo via", ICONE.no, "Togli la squadra", function () {
-    var posto = stato.squadre.indexOf(squadra(id));
-    if (posto < 0 || stato.squadre.length <= MIN_SQUADRE) return;
-    var via = stato.squadre.splice(posto, 1)[0];
-    ricorda({ tipo: "rimuovi", posto: posto, dati: via });
-    fatto(true);
-    avvisa(nomeDi(via) + " è fuori. Per rimediare premi «Annulla ultima».");
-    $("annulla").focus();
-  }));
-
   var punti = el("input", "punti"), inizio = t.punti;
   punti.type = "number"; punti.step = "any"; punti.value = t.punti; punti.dataset.id = id;
   punti.setAttribute("aria-label", "Punteggio della squadra"); punti.title = "Clicca per scrivere il punteggio";
@@ -380,20 +361,6 @@ function cartaSquadra(t) {
 function disegnaSquadre() {
   var box = $("squadre"); box.textContent = "";
   stato.squadre.forEach(function (t) { box.appendChild(cartaSquadra(t)); });
-  if (stato.squadre.length >= MAX_SQUADRE) return;
-  var piu = el("button", "btn scuro aggiungi"); piu.type = "button"; piu.id = "aggiungi";
-  piu.innerHTML = ICONE.piu; piu.appendChild(el("span", "", "Aggiungi squadra"));
-  piu.addEventListener("click", function () {
-    if (stato.squadre.length >= MAX_SQUADRE) return;
-    var n = 1, nomi = stato.squadre.map(nomeDi);
-    var colore = COLORI.findIndex(function (_, i) { return !stato.squadre.some(function (t) { return t.colore === i; }); });
-    while (nomi.indexOf("Squadra " + n) >= 0) n++;
-    var t = { id: "s" + stato.prossimoId++, nome: "Squadra " + n, punti: 0, colore: Math.max(0, colore) };
-    stato.squadre.push(t);
-    fatto(true);
-    var campo = document.querySelector('.nome[data-id="' + t.id + '"]'); campo.focus(); campo.select();
-  });
-  box.appendChild(piu);
 }
 
 /* ---------- Finestre e avvisi ---------- */

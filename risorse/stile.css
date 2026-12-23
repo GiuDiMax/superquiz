@@ -73,8 +73,6 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
 .tondo{flex:none;width:44px;height:44px;padding:0;border-radius:12px;background:var(--sabbia);color:var(--inchiostro);display:grid;place-items:center;transition:transform .14s,background .14s}
 .tondo:hover{background:#dfca95;transform:scale(1.05)}
 .tondo:active{transform:scale(.92)}
-.tondo.via{background:transparent;width:32px}
-.tondo.via:hover{background:var(--sabbia)}
 .punti{flex:1;min-width:0;width:100%;height:48px;padding:0;text-align:center;border:2px solid transparent;border-radius:12px;background:transparent;
   font:400 clamp(28px,2.7vw,46px)/1 var(--titoli);-moz-appearance:textfield;appearance:textfield}
 .punti::-webkit-inner-spin-button,.punti::-webkit-outer-spin-button{-webkit-appearance:none;appearance:none;margin:0}
@@ -87,7 +85,6 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
   .riga:first-child{gap:3px}
   .nome{font-size:16px;padding:0 3px}
 }
-.aggiungi{flex:none;flex-direction:column;width:clamp(96px,8vw,150px);border-radius:18px;font-size:16px;line-height:1.15;padding:8px}
 
 /* Finestre */
 dialog{border:0;padding:0;margin:auto;color:var(--inchiostro);background:var(--panna);border-radius:28px;max-width:none;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);
@@ -136,9 +133,7 @@ dialog.esce::backdrop{opacity:0;transition:opacity .18s}
   .riga,.riga:first-child{gap:2px}
   .squadra .avatar{width:24px;height:24px}
   .squadra .nome{font-size:16px;padding:0 2px}
-  .tondo.via{width:28px}
   .punti{font-size:26px}
-  .aggiungi{background:var(--fondo-2)!important}
   #avviso{bottom:140px}
 }
 @media (prefers-reduced-motion:reduce){
