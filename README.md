@@ -35,3 +35,5 @@ Squadre e punteggi restano salvati nel browser; per ricominciare usa **Reset**.
 - Pubblica con Wrangler da questa cartella, così viene inclusa `functions/`. Il caricamento trascinando i file nel pannello web **non** attiva la password.
 - Cambiando la password, tutti devono accedere di nuovo. L'accesso dura circa 30 giorni.
 - Prima di pubblicare controlla che nella cartella non ci siano file privati.
+
+Dati e locandine dei film: TMDB (questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB). Voti: IMDb. Oscar: Wikidata e Wikipedia.
