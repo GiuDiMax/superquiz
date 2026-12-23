@@ -15,6 +15,11 @@ Aggiornato al 23 dicembre 2026.
 Le password **non sono scritte in nessun file**: stanno solo nei segreti del progetto Cloudflare Pages
 (`QUIZ_PASSWORD` e `ADMIN_PASSWORD`).
 
+## Il modulo di iscrizione
+
+Chiede nome, telefono, cena (mangia, cosa porta, intolleranze) e gli ospiti (fino a +4, con nome e preferenza di squadra).
+Annuncia i giochi a squadre e la gara di barzellette (fuori dal sito, senza punteggio automatico).
+
 ## I giochi
 
 Quattro squadre fisse, con nomi modificabili: Le Volpi Scintillanti, I Polpi al Torrone, I Leoni Renna, I Gufi del Panettone.

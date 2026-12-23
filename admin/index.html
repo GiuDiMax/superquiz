@@ -33,8 +33,7 @@ th,td{padding:8px 5px;text-align:left;border-bottom:1px solid #d8c69a;vertical-a
 th button{display:block;width:100%;min-height:44px;background:none;padding:0;text-align:left;font-weight:800;font-size:14px}
 th[aria-sort=ascending] button::after{content:" ▲"}
 th[aria-sort=descending] button::after{content:" ▼"}
-td.voto{text-align:center;font:400 21px/1 var(--titoli)}
-td.sino{font-weight:800}
+td.sino,td.numero{font-weight:800}
 td.chi{font-weight:800}
 td.chi,td.testo{overflow-wrap:anywhere}
 td a{color:inherit;font-weight:800;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
@@ -59,10 +58,8 @@ dialog p{font-size:18px;line-height:1.4;overflow-wrap:anywhere}
   tr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;background:#fff;border-radius:16px;padding:10px;margin-bottom:10px}
   td{display:block;border:0;padding:0;min-width:0;grid-column:1/-1}
   td.chi{font-size:20px}
-  td.voto{grid-column:span 2;background:var(--sabbia);border-radius:10px;padding:6px 0}
-  td.voto::before{content:attr(data-breve);display:block;font:800 11px/1.4 var(--testo)}
-  td.sino{grid-column:span 5}
-  td.sino::before,td.testo::before{content:attr(data-breve) ": ";font-weight:500}
+  td.sino,td.numero{grid-column:span 5}
+  td.sino::before,td.numero::before,td.testo::before{content:attr(data-breve) ": ";font-weight:500}
   td.testo:empty{display:none}
   td.data{font-size:14px}
   .elimina{width:100%}

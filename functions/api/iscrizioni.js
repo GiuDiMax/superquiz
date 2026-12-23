@@ -6,8 +6,8 @@
 
 const CORPO_MASSIMO = 4096; // byte
 const ISCRITTI_MASSIMI = 500; // freno contro chi volesse riempire il database
-const CATEGORIE = ["film", "musica", "letteratura", "italia", "cultura_generale"];
-// Con chi vuole giocare il +1. Le stesse sigle stanno nel modulo, nel pannello e nello schema.
+const OSPITI_MASSIMI = 4;
+// Con chi vuole giocare gli ospiti. Le stesse sigle stanno nel modulo, nel pannello e nello schema.
 const SQUADRE_PIU_UNO = ["obbligo_con", "meglio_con", "indifferente", "meglio_contro"];
 
 function risposta(stato, dati, altre) {
@@ -93,8 +93,6 @@ export async function onRequest({ request, env }) {
   if (!nome) return rifiuta("Scrivi il tuo nome (da 2 a 60 caratteri).");
   const telefono = pulisciTelefono(dati.telefono);
   if (!telefono) return rifiuta("Controlla il numero di telefono.");
-  const voti = CATEGORIE.map((c) => dati[c]);
-  if (!voti.every((v) => Number.isInteger(v) && v >= 1 && v <= 4)) return rifiuta("Scegli un voto da 1 a 4 per ogni categoria.");
   // Il modulo di prima, rimasto aperto su qualche telefono, non ha le domande sulla cena.
   if (dati.mangia === undefined && dati.porta === undefined) {
     return rifiuta("Il modulo è cambiato: ricarica la pagina e rispondi anche alle domande sulla cena.");
@@ -105,30 +103,31 @@ export async function onRequest({ request, env }) {
   if (cosaPorta === null) return rifiuta("In \"Cosa porti?\" scrivi al massimo 100 caratteri.");
   const necessita = pulisciTesto(dati.necessita, 300);
   if (necessita === null) return rifiuta("Nelle intolleranze e necessità scrivi al massimo 300 caratteri.");
-  if (dati.piu_uno === undefined) return rifiuta("Il modulo è cambiato: ricarica la pagina e rispondi anche alla domanda sul +1.");
-  if (typeof dati.piu_uno !== "boolean") return rifiuta("Dicci se porti un +1.");
-  // Senza +1 nome e preferenza si azzerano, qualunque cosa arrivi.
-  const nomePiuUno = dati.piu_uno ? pulisciNome(dati.piu_uno_nome) : "";
-  if (nomePiuUno === null) return rifiuta("Scrivi il nome del tuo +1 (da 2 a 60 caratteri).");
-  const squadraPiuUno = dati.piu_uno ? dati.piu_uno_squadra : "";
-  if (dati.piu_uno && !SQUADRE_PIU_UNO.includes(squadraPiuUno)) return rifiuta("Scegli dove vuoi il tuo +1: in squadra con te o contro.");
+  if (dati.ospiti === undefined) return rifiuta("Il modulo è cambiato: ricarica la pagina e dicci se porti qualcuno.");
+  if (!Array.isArray(dati.ospiti) || dati.ospiti.length > OSPITI_MASSIMI) return rifiuta("Puoi portare al massimo 4 ospiti.");
+  // I nomi finiscono in una sola colonna separati da ", ": le virgole dentro un nome si tolgono.
+  const ospiti = dati.ospiti.map((n) => pulisciNome(typeof n === "string" ? n.replace(/,/g, " ") : n));
+  if (ospiti.includes(null)) return rifiuta("Scrivi il nome di ogni ospite (da 2 a 60 caratteri).");
+  // Senza ospiti la preferenza si azzera, qualunque cosa arrivi.
+  const squadraOspiti = ospiti.length ? dati.piu_uno_squadra : "";
+  if (ospiti.length && !SQUADRE_PIU_UNO.includes(squadraOspiti)) return rifiuta("Scegli dove vuoi i tuoi ospiti: in squadra con te o contro.");
   if (dati.consenso !== true) return rifiuta("Per iscriverti serve il consenso al trattamento dei dati.");
 
+  // Le colonne dei voti (film ... cultura_generale) non si chiedono più: restano nella tabella, riempite con 1.
   try {
     // Stesso numero = aggiorna. Un numero nuovo entra solo se c'è ancora posto.
     const esito = await env.DB.prepare(
       `INSERT INTO iscrizioni (telefono, nome, film, musica, letteratura, italia, cultura_generale, consenso,
                                mangia, porta, cosa_porta, necessita, piu_uno, piu_uno_nome, piu_uno_squadra)
-       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, 1, ?9, ?10, ?11, ?12, ?13, ?14, ?15
-       WHERE (SELECT COUNT(*) FROM iscrizioni) < ?8 OR EXISTS (SELECT 1 FROM iscrizioni WHERE telefono = ?1)
+       SELECT ?1, ?2, 1, 1, 1, 1, 1, 1, ?4, ?5, ?6, ?7, ?8, ?9, ?10
+       WHERE (SELECT COUNT(*) FROM iscrizioni) < ?3 OR EXISTS (SELECT 1 FROM iscrizioni WHERE telefono = ?1)
        ON CONFLICT (telefono) DO UPDATE SET
-         nome = excluded.nome, film = excluded.film, musica = excluded.musica, letteratura = excluded.letteratura,
-         italia = excluded.italia, cultura_generale = excluded.cultura_generale, consenso = 1,
+         nome = excluded.nome, consenso = 1,
          mangia = excluded.mangia, porta = excluded.porta, cosa_porta = excluded.cosa_porta, necessita = excluded.necessita,
          piu_uno = excluded.piu_uno, piu_uno_nome = excluded.piu_uno_nome, piu_uno_squadra = excluded.piu_uno_squadra,
          aggiornata_il = datetime('now')`
-    ).bind(telefono, nome, ...voti, ISCRITTI_MASSIMI, Number(dati.mangia), Number(dati.porta), cosaPorta, necessita,
-      Number(dati.piu_uno), nomePiuUno, squadraPiuUno).run();
+    ).bind(telefono, nome, ISCRITTI_MASSIMI, Number(dati.mangia), Number(dati.porta), cosaPorta, necessita,
+      Number(ospiti.length > 0), ospiti.join(", "), squadraOspiti).run();
     if (!esito.meta.changes) return rifiuta("Le iscrizioni sono al completo: scrivi all'organizzatore.", 503);
   } catch (errore) {
     console.error("iscrizioni:", errore && errore.message);

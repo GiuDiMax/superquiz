@@ -40,17 +40,21 @@ h1{font-size:clamp(34px,11vw,54px);margin:8px 0 10px;text-wrap:balance}
 header p{font-size:19px;font-weight:700;line-height:1.35}
 .serata{margin-top:14px;background:var(--panna);color:var(--inchiostro);border:4px dashed #d8372a;border-radius:20px;padding:12px 14px;text-align:center}
 .serata p{font-size:16px;font-weight:700;line-height:1.35;margin-top:4px}
+.serata .come{margin-top:10px;padding-top:10px;border-top:2px dashed #d8c69a}
+.serata strong{font-weight:800;color:#a52a1b}
 .serata .quando{font:400 25px/1.2 var(--titoli);color:#a52a1b;margin:0;text-wrap:balance}
 .serata .quando strong{font-weight:400}
 #fatto .serata{margin-bottom:14px;background:#fff}
 #fatto .serata p{margin-bottom:0;background:none}
 .voti.sino{grid-template-columns:repeat(2,minmax(0,1fr))}
 .voti.sino span{font-size:25px}
+.voti.ospiti{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.voti.ospiti span{font-size:25px}
 .cena .tessera{--sfondo:#f6e7c2}
 .cena .nota{clear:both;font-size:15px;font-weight:700;line-height:1.35;margin-bottom:10px}
 .cena .campo{margin:14px 0 0}
 #dettagli-piuuno{margin:0}
-/* Le quattro scelte sul +1: una sotto l'altra, ciascuna su una riga */
+/* Le quattro scelte sugli ospiti: una sotto l'altra, ciascuna su una riga */
 .voti.elenco{grid-template-columns:minmax(0,1fr)}
 .voti.elenco span{min-height:48px;padding:4px 2px;text-align:center;font:800 clamp(13px,4vw,18px)/1.25 var(--testo)}
 textarea{width:100%;min-height:96px;border:2px solid #8a774c;border-radius:14px;background:#fff;color:var(--inchiostro);padding:10px 14px;font:inherit;font-size:19px;resize:vertical}
@@ -74,11 +78,6 @@ h2{font:400 28px/1.15 var(--titoli);margin:26px 0 4px}
 fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
 .tessera{background:var(--sfondo);border-radius:20px;padding:10px 10px 14px;box-shadow:inset 0 -6px 0 rgba(16,39,46,.18),inset 0 3px 0 rgba(255,255,255,.45)}
 legend{float:left;width:100%;display:flex;align-items:center;gap:10px;font:400 23px/1.1 var(--titoli);padding:0;margin-bottom:8px}
-legend img{width:56px;height:56px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 3px rgba(16,39,46,.3))}
-legend .nome-categoria{flex:1;min-width:0}
-legend .parola{font:800 14px/1 var(--testo);background:var(--panna);border-radius:999px;padding:6px 10px}
-legend .parola:empty{display:none}
-fieldset.scelto legend img{animation:evviva .6s var(--molla)}
 @keyframes evviva{40%{transform:scale(1.3) rotate(-10deg)}70%{transform:rotate(8deg)}}
 .voti{clear:both;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .voti label{position:relative;display:block}
@@ -126,6 +125,8 @@ noscript p{margin-bottom:16px;font-weight:800;text-align:center}
       <p class="quando"><strong>Sabato 26 dicembre, ore 20:30, a Capurso.</strong></p>
       <p>Il luogo preciso verrà comunicato in seguito.</p>
       <p>Per l’eventuale buffet sarà chiesta una quota di rimborso.</p>
+      <p class="come"><strong>Si gioca a squadre!</strong> Cultura, musica e cinema, qualche bomba da evitare e una super sfida finale. <strong>Premi per chi fa parte della squadra che vince!</strong></p>
+      <p><strong>E ci sarà anche una gara di barzellette:</strong> preparane una!</p>
     </div>
   </header>
 
@@ -144,10 +145,6 @@ noscript p{margin-bottom:16px;font-weight:800;text-align:center}
       <p class="aiuto" id="aiuto-telefono">Il prefisso +39 è già inserito: cambialo se il tuo numero non è italiano.</p>
     </div>
 
-    <h2 class="titoletto"><img src="risorse/img/natale-agrifoglio.webp" alt="" width="44" height="38">Quanto ti senti forte?</h2>
-    <p class="aiuto">Per ogni categoria scegli un voto: 1 = poco, 4 = fortissimo.</p>
-    <div id="categorie"></div>
-
     <div class="cena">
       <h2 class="titoletto"><img src="risorse/img/natale-agrifoglio.webp" alt="" width="44" height="38">La cena</h2>
       <fieldset><div class="tessera"><legend>Vuoi mangiare?</legend><p class="nota">Per l’eventuale buffet sarà chiesta una quota di rimborso.</p><div class="voti sino"><label><input type="radio" name="mangia" value="si" required><span>Sì</span></label><label><input type="radio" name="mangia" value="no" required><span>No</span></label></div></div></fieldset>
@@ -164,15 +161,27 @@ noscript p{margin-bottom:16px;font-weight:800;text-align:center}
     </div>
 
     <div class="cena">
-      <h2 class="titoletto"><img src="risorse/img/natale-agrifoglio.webp" alt="" width="44" height="38">Il tuo +1</h2>
-      <fieldset><div class="tessera"><legend>Porti un +1?</legend><div class="voti sino"><label><input type="radio" name="piu_uno" value="si" required><span>Sì</span></label><label><input type="radio" name="piu_uno" value="no" required><span>No</span></label></div></div></fieldset>
+      <h2 class="titoletto"><img src="risorse/img/natale-agrifoglio.webp" alt="" width="44" height="38">I tuoi ospiti</h2>
+      <fieldset><div class="tessera"><legend>Porti qualcuno?</legend><div class="voti ospiti"><label><input type="radio" name="ospiti" value="0" aria-label="Nessuno" required><span>No</span></label><label><input type="radio" name="ospiti" value="1" required><span>+1</span></label><label><input type="radio" name="ospiti" value="2" required><span>+2</span></label><label><input type="radio" name="ospiti" value="3" required><span>+3</span></label><label><input type="radio" name="ospiti" value="4" required><span>+4</span></label></div></div></fieldset>
       <fieldset id="dettagli-piuuno" hidden disabled>
-        <div class="campo">
-          <label for="piu_uno_nome">Nome del tuo +1</label>
-          <input id="piu_uno_nome" name="piu_uno_nome" type="text" autocomplete="off" autocapitalize="words" minlength="2" maxlength="60" aria-describedby="aiuto-piuuno" required>
-          <p class="aiuto" id="aiuto-piuuno">Può anche iscriversi per conto suo.</p>
+        <div class="campo ospite" hidden>
+          <label for="ospite1">Nome del primo ospite</label>
+          <input id="ospite1" name="ospite1" type="text" autocomplete="off" autocapitalize="words" minlength="2" maxlength="60" required disabled>
         </div>
-        <fieldset><div class="tessera"><legend>Il tuo +1 lo vuoi…</legend><div class="voti elenco"><label><input type="radio" name="piu_uno_squadra" value="obbligo_con" required><span>Obbligatoriamente in squadra con me</span></label><label><input type="radio" name="piu_uno_squadra" value="meglio_con" required><span>Preferibilmente in squadra con me</span></label><label><input type="radio" name="piu_uno_squadra" value="indifferente" required><span>Indifferente</span></label><label><input type="radio" name="piu_uno_squadra" value="meglio_contro" required><span>Preferibilmente contro di me</span></label></div></div></fieldset>
+        <div class="campo ospite" hidden>
+          <label for="ospite2">Nome del secondo ospite</label>
+          <input id="ospite2" name="ospite2" type="text" autocomplete="off" autocapitalize="words" minlength="2" maxlength="60" required disabled>
+        </div>
+        <div class="campo ospite" hidden>
+          <label for="ospite3">Nome del terzo ospite</label>
+          <input id="ospite3" name="ospite3" type="text" autocomplete="off" autocapitalize="words" minlength="2" maxlength="60" required disabled>
+        </div>
+        <div class="campo ospite" hidden>
+          <label for="ospite4">Nome del quarto ospite</label>
+          <input id="ospite4" name="ospite4" type="text" autocomplete="off" autocapitalize="words" minlength="2" maxlength="60" required disabled>
+        </div>
+        <p class="aiuto">Possono anche iscriversi per conto loro.</p>
+        <fieldset><div class="tessera"><legend>I tuoi ospiti li vuoi…</legend><div class="voti elenco"><label><input type="radio" name="piu_uno_squadra" value="obbligo_con" required><span>Obbligatoriamente in squadra con me</span></label><label><input type="radio" name="piu_uno_squadra" value="meglio_con" required><span>Preferibilmente in squadra con me</span></label><label><input type="radio" name="piu_uno_squadra" value="indifferente" required><span>Indifferente</span></label><label><input type="radio" name="piu_uno_squadra" value="meglio_contro" required><span>Preferibilmente contro di me</span></label></div></div></fieldset>
       </fieldset>
     </div>
 
@@ -181,7 +190,7 @@ noscript p{margin-bottom:16px;font-weight:800;text-align:center}
     </div>
 
     <div class="privacy">
-      <p><strong>Privacy.</strong> Nome, numero di telefono, voti e, se porti un +1, il suo nome e la tua preferenza di squadra sono usati solo dall'organizzatore per formare le squadre della serata. Le indicazioni alimentari (se mangi, cosa porti, intolleranze, allergie o altre necessità) servono solo a organizzare la cena. Dopo la serata viene tutto cancellato.</p>
+      <p><strong>Privacy.</strong> Nome, numero di telefono e, se porti ospiti, i loro nomi e la tua preferenza di squadra sono usati solo dall'organizzatore per formare le squadre della serata. Le indicazioni alimentari (se mangi, cosa porti, intolleranze, allergie o altre necessità) servono solo a organizzare la cena. Dopo la serata viene tutto cancellato.</p>
       <label><input name="consenso" type="checkbox" required><span>Acconsento all'uso dei miei dati, comprese le eventuali indicazioni su intolleranze o allergie, per formare le squadre e organizzare la cena.</span></label>
     </div>
 
@@ -207,40 +216,26 @@ noscript p{margin-bottom:16px;font-weight:800;text-align:center}
 <script>
 (function () {
 "use strict";
-var categorie = [
-  ["film", "Film", "film", "#ffc43d"], ["musica", "Musica", "musica", "#6fd98f"], ["letteratura", "Letteratura", "letteratura", "#ff9a80"],
-  ["italia", "Italia", "italia", "#5cc8e8"], ["cultura_generale", "Cultura generale", "cultura", "#c9b6f5"]
-];
-var parole = ["poco", "abbastanza", "molto", "fortissimo"];
 var $ = function (id) { return document.getElementById(id); };
 var etichetta = $("invia").querySelector("span");
 var modulo = $("modulo"), errore = $("errore"), invia = $("invia"), telefono = $("telefono");
 
-categorie.forEach(function (c) {
-  var gruppo = document.createElement("fieldset");
-  gruppo.innerHTML = '<div class="tessera"><legend><img src="risorse/img/' + c[2] + '.webp" alt="" width="56" height="56"><span class="nome-categoria">' + c[1] + '</span><span class="parola" aria-hidden="true"></span></legend><div class="voti">' +
-    parole.map(function (p, i) {
-      var v = i + 1;
-      return '<label><input type="radio" name="' + c[0] + '" value="' + v + '" aria-label="' + v + ", " + p + '" required><span aria-hidden="true">' + v + "</span></label>";
-    }).join("") + "</div></div>";
-  gruppo.style.setProperty("--sfondo", c[3]);
-  gruppo.addEventListener("change", function (e) {
-    gruppo.querySelector(".parola").textContent = parole[e.target.value - 1];
-    gruppo.classList.remove("scelto"); void gruppo.offsetWidth; gruppo.classList.add("scelto");
+/* Un campo nome per ogni ospite (visibile e obbligatorio), poi la preferenza di squadra. */
+function mostraOspiti(n) {
+  document.querySelectorAll(".ospite").forEach(function (campo, i) {
+    campo.hidden = i >= n;
+    campo.querySelector("input").disabled = i >= n;
   });
-  $("categorie").appendChild(gruppo);
-});
-
-/* Nome e preferenza del +1: visibili (e obbligatori) solo se si risponde Sì. */
-function mostraPiuUno(si) { $("dettagli-piuuno").hidden = $("dettagli-piuuno").disabled = !si; }
+  $("dettagli-piuuno").hidden = $("dettagli-piuuno").disabled = !n;
+}
 modulo.addEventListener("change", function (e) {
   if (e.target.name === "porta") $("campo-cosa").hidden = e.target.value !== "si";
-  if (e.target.name === "piu_uno") mostraPiuUno(e.target.value === "si");
+  if (e.target.name === "ospiti") mostraOspiti(Number(e.target.value));
 });
 /* Dopo "indietro" il browser può ricordare la scelta: il campo deve seguirla. */
 window.addEventListener("pageshow", function () {
   $("campo-cosa").hidden = modulo.elements.porta.value !== "si";
-  mostraPiuUno(modulo.elements.piu_uno.value === "si");
+  mostraOspiti(Number(modulo.elements.ospiti.value));
 });
 
 function controllaTelefono() {
@@ -270,14 +265,13 @@ modulo.addEventListener("submit", function (e) {
   e.preventDefault();
   var f = modulo.elements;
   var dati = { nome: f.nome.value, telefono: f.telefono.value, consenso: f.consenso.checked, renna_extra: f.renna_extra.value };
-  categorie.forEach(function (c) { dati[c[0]] = Number(f[c[0]].value); });
   dati.mangia = f.mangia.value === "si";
   dati.porta = f.porta.value === "si";
   dati.cosa_porta = dati.porta ? f.cosa_porta.value : "";
   dati.necessita = f.necessita.value;
-  dati.piu_uno = f.piu_uno.value === "si";
-  dati.piu_uno_nome = dati.piu_uno ? f.piu_uno_nome.value : "";
-  dati.piu_uno_squadra = dati.piu_uno ? f.piu_uno_squadra.value : "";
+  dati.ospiti = [];
+  for (var n = 1; n <= Number(f.ospiti.value); n++) dati.ospiti.push(f["ospite" + n].value);
+  dati.piu_uno_squadra = dati.ospiti.length ? f.piu_uno_squadra.value : "";
   errore.textContent = "";
   invia.disabled = true;
   etichetta.textContent = "Invio in corso…";

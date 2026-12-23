@@ -25,7 +25,7 @@ export async function onRequest({ request, env }) {
   try {
     if (metodo === "GET") {
       const { results } = await env.DB.prepare(
-        `SELECT telefono, nome, film, musica, letteratura, italia, cultura_generale,
+        `SELECT telefono, nome,
                 mangia, porta, cosa_porta, necessita,
                 piu_uno, piu_uno_nome, piu_uno_squadra, creata_il, aggiornata_il
          FROM iscrizioni ORDER BY creata_il, rowid`).all();

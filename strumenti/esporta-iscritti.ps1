@@ -8,7 +8,7 @@ $radice = Split-Path -Parent $PSScriptRoot
 $cartella = Join-Path $radice 'privato'
 $file = Join-Path $cartella 'iscritti.csv'
 
-$colonne = 'nome', 'telefono', 'film', 'musica', 'letteratura', 'italia', 'cultura_generale', 'mangia', 'porta', 'cosa_porta', 'necessita', 'piu_uno', 'piu_uno_nome', 'piu_uno_squadra', 'creata_il', 'aggiornata_il'
+$colonne = 'nome', 'telefono', 'mangia', 'porta', 'cosa_porta', 'necessita', 'piu_uno', 'piu_uno_nome', 'piu_uno_squadra', 'creata_il', 'aggiornata_il'
 $query = 'SELECT ' + ($colonne -join ', ') + ' FROM iscrizioni ORDER BY nome COLLATE NOCASE'
 
 $codificaPrima = [Console]::OutputEncoding

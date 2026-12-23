@@ -5,12 +5,10 @@ var API = "/admin/api/iscrizioni";
 // [campo, intestazione, tipo, etichetta breve per il telefono]
 var colonne = [
   ["nome", "Nome", "chi"], ["telefono", "Telefono", "tel"],
-  ["film", "Film", "voto", "Film"], ["musica", "Musica", "voto", "Mus."], ["letteratura", "Letteratura", "voto", "Lett."],
-  ["italia", "Italia", "voto", "Italia"], ["cultura_generale", "Cultura gen.", "voto", "Cult."],
   ["mangia", "Mangia", "sino", "Mangia"], ["porta", "Porta", "sino", "Porta"],
   ["cosa_porta", "Cosa porta", "testo", "Cosa porta"], ["necessita", "Intolleranze e necessità", "testo", "Necessità"],
-  ["piu_uno", "Porta un +1", "sino", "Porta un +1"], ["piu_uno_nome", "Nome del +1", "testo", "Nome +1"],
-  ["piu_uno_squadra", "Il +1 lo vuole", "testo", "Il +1"],
+  ["ospiti", "Ospiti", "numero", "Ospiti"], ["piu_uno_nome", "Nomi degli ospiti", "testo", "Nomi ospiti"],
+  ["piu_uno_squadra", "Gli ospiti li vuole", "testo", "Squadra ospiti"],
   ["creata_il", "Data", "data"]
 ];
 var squadre = {
@@ -39,6 +37,7 @@ function leggibile(i, c) {
   var v = i[c[0]];
   if (c[2] === "sino") return v === 1 ? "Sì" : v === 0 ? "No" : "—";
   if (c[2] === "data") return data(v);
+  if (c[2] === "numero") return v === null ? "—" : String(v);
   if (c[0] === "piu_uno_squadra") return squadre[v] || "";
   return v === null || v === undefined ? "" : String(v);
 }
@@ -53,10 +52,10 @@ function ordinate() {
 
 function riepiloga() {
   function conta(prova) { return elenco.filter(prova).length; }
-  var piuUno = conta(function (i) { return i.piu_uno === 1; });
+  var ospiti = elenco.reduce(function (s, i) { return s + (i.ospiti || 0); }, 0);
   var voci = [
-    ["Portano un +1", piuUno],
-    ["Persone in tutto", elenco.length + piuUno],
+    ["Ospiti", ospiti],
+    ["Persone in tutto", elenco.length + ospiti],
     ["Mangiano", conta(function (i) { return i.mangia === 1; })],
     ["Non mangiano", conta(function (i) { return i.mangia === 0; })],
     ["Portano qualcosa", conta(function (i) { return i.porta === 1; })],
@@ -117,6 +116,8 @@ function carica(nota) {
   avvisa("Caricamento…");
   return chiama().then(function (esito) {
     elenco = esito.iscrizioni;
+    // Il numero di ospiti si ricava dai nomi (separati da ", "); null = iscritto prima della domanda.
+    elenco.forEach(function (i) { i.ospiti = i.piu_uno === 1 ? i.piu_uno_nome.split(", ").length : i.piu_uno === 0 ? 0 : null; });
     mostra();
     avvisa(nota || (elenco.length ? "" : "Ancora nessuna iscrizione."));
   }).catch(function (e) { avvisa(e.message, true); });
@@ -161,7 +162,7 @@ $("csv").addEventListener("click", function () {
     righe.push(colonne.map(function (c) {
       // Il numero inizia con "+": la tabulazione davanti lo lascia testo, senza apostrofo in vista.
       if (c[2] === "tel" && /^\+\d+$/.test(i.telefono)) return '"\t' + i.telefono + '"';
-      return cella(c[2] === "sino" && i[c[0]] === null ? "" : leggibile(i, c));
+      return cella((c[2] === "sino" || c[2] === "numero") && i[c[0]] === null ? "" : leggibile(i, c));
     }).join(";"));
   });
   var a = crea("a");
