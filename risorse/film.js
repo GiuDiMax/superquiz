@@ -3,6 +3,7 @@
 
    Dati veri, raccolti il 2026-12-23:
      titolo, genere, incasso, durata, anno, locandine   TMDB
+              (locandina inglese se il titolo italiano è uguale a quello inglese)
      voto     IMDb (file pubblico title.ratings)
      oscar    Wikidata, controllati con l'elenco di Wikipedia dei film premiati
    Incassi e voti cambiano nel tempo: le risposte valgono a quella data.

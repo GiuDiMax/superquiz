@@ -36,8 +36,8 @@
 .film:focus-visible{z-index:1;box-shadow:0 0 0 8px var(--inchiostro)}
 .film[aria-disabled=true]{cursor:default}
 /* Locandina intera, sempre 2:3: la misura segue lo spazio nella carta (cq = carta), la cornice sta fuori */
-.poster{position:relative;width:min(46cqw,66.666cqh);aspect-ratio:2/3;align-self:center;background:var(--inchiostro);box-shadow:0 0 0 4px var(--inchiostro)}
-.poster svg,.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;stroke:none}
+.poster{position:relative;width:min(46cqw,66.666cqh);aspect-ratio:2/3;align-self:center;border-radius:clamp(10px,1.1vw,20px);background:var(--inchiostro);box-shadow:0 0 0 4px var(--inchiostro)}
+.poster svg,.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:inherit;stroke:none}
 .poster svg{background:var(--cat)}
 .poster svg.specchio{transform:scaleX(-1)}
 .dati{display:flex;flex-direction:column;gap:clamp(4px,1vh,12px);min-width:0;min-height:0;padding-block:clamp(2px,.6vw,10px)}
@@ -81,12 +81,14 @@
 
 @media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
 @media (max-width:760px){
+  #trofeo{display:none}
+  h1{font-size:clamp(20px,6vw,34px)}
   #sfida{grid-template-rows:auto auto auto;align-content:start}
   .testa{flex-direction:column;align-items:stretch}
   .turno{max-width:none;justify-content:space-between}
   .film{container-type:inline-size;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);border-radius:18px;gap:12px;padding:12px}
-  .poster{width:min(100cqw,12vh);justify-self:center}
-  .oppure{top:calc(12px + .75*min(50vw - 36px,12vh))}
+  .poster{width:min(100cqw,14vh);justify-self:center}
+  .oppure{top:calc(12px + .75*min(50vw - 36px,14vh))}
   .valore{min-height:78px;padding:6px 8px;font-size:clamp(23px,6.6vw,40px)}
   .piede{flex-direction:column;align-items:stretch}
   .comandi .btn{flex:1;padding-inline:10px}
