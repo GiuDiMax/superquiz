@@ -40,19 +40,6 @@ window.SUPERQUIZ_DATI.tabellone = {
       ]
     },
     {
-      id: "cultura",
-      nome: "Cultura generale",
-      immagine: "risorse/img/cultura.webp",
-      colore: "#5ccbf2",
-      domande: [
-        { punti: 100, domanda: "Domanda di prova – Cultura generale da 100", risposta: "Risposta di prova – Cultura generale da 100" },
-        { punti: 200, domanda: "Domanda di prova – Cultura generale da 200", risposta: "Risposta di prova – Cultura generale da 200" },
-        { punti: 300, domanda: "Domanda di prova – Cultura generale da 300", risposta: "Risposta di prova – Cultura generale da 300" },
-        { punti: 400, domanda: "Domanda di prova – Cultura generale da 400", risposta: "Risposta di prova – Cultura generale da 400" },
-        { punti: 500, domanda: "Domanda di prova – Cultura generale da 500", risposta: "Risposta di prova – Cultura generale da 500" }
-      ]
-    },
-    {
       id: "letteratura",
       nome: "Letteratura",
       immagine: "risorse/img/letteratura.webp",
@@ -76,6 +63,19 @@ window.SUPERQUIZ_DATI.tabellone = {
         { punti: 300, domanda: "Domanda di prova – Italia da 300", risposta: "Risposta di prova – Italia da 300" },
         { punti: 400, domanda: "Domanda di prova – Italia da 400", risposta: "Risposta di prova – Italia da 400" },
         { punti: 500, domanda: "Domanda di prova – Italia da 500", risposta: "Risposta di prova – Italia da 500" }
+      ]
+    },
+    {
+      id: "cultura",
+      nome: "Cultura generale",
+      immagine: "risorse/img/cultura.webp",
+      colore: "#5ccbf2",
+      domande: [
+        { punti: 100, domanda: "Domanda di prova – Cultura generale da 100", risposta: "Risposta di prova – Cultura generale da 100" },
+        { punti: 200, domanda: "Domanda di prova – Cultura generale da 200", risposta: "Risposta di prova – Cultura generale da 200" },
+        { punti: 300, domanda: "Domanda di prova – Cultura generale da 300", risposta: "Risposta di prova – Cultura generale da 300" },
+        { punti: 400, domanda: "Domanda di prova – Cultura generale da 400", risposta: "Risposta di prova – Cultura generale da 400" },
+        { punti: 500, domanda: "Domanda di prova – Cultura generale da 500", risposta: "Risposta di prova – Cultura generale da 500" }
       ]
     }
   ]
