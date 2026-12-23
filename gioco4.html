@@ -215,7 +215,7 @@ function preparaCanzoni() {
 }
 function leggiTracce(d) {
   return (d.tracce || []).filter(function (x) { return x && x.file; }).map(function (x) {
-    return { nome: x.nome || "Strumento", src: indirizzo(d.cartella || "", x.file), facoltativa: !!x.facoltativa };
+    return { nome: x.nome || "Strumento", src: indirizzo(d.cartella || "", x.file), chiave: (d.cartella || "") + x.file, facoltativa: !!x.facoltativa };
   });
 }
 /* Strumenti entrati che contano: quelli con il file rotto non tolgono punti. */
@@ -299,10 +299,14 @@ function aggiorna() {
 }
 
 /* ---------- Lettore ----------
-   Tutte le tracce suonano insieme fin dall'inizio, ma quelle non ancora entrate sono mute:
-   così uno strumento aggiunto è già a tempo. Un controllo periodico corregge gli sfasamenti. */
-var L = null;                 // { id, tracce: [{ a, stato, muta, sola, accesa, cerca }], vuole, corre, pos, tutto, dal }
-var orologio = null;
+   Multitraccia: ogni strumento viene decodificato prima di poter premere «Ascolta» e tutti
+   partono con lo stesso orologio, nello stesso istante (Web Audio). Aggiungere, mettere
+   muto o solo cambia soltanto i volumi; pausa e ripresa fermano e ricreano tutto insieme.
+   Riserva (e brani con un file solo): normali <audio>, riallineati ogni tanto. */
+var L = null;                 // { id, modo: "carica" | "web" | "audio", semplice, tracce, vuole, corre, pos, inizio, durata, pronti, tutto, dal }
+                              // tracce: [{ stato, muta, sola, accesa, buffer, salto, volume, nodo   (web)   a, cerca   (audio) }]
+var orologio = null, ctx = null;
+function contesto() { return ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)()); }
 function rotta(id, i) { return !!L && L.id === id && L.tracce[i].stato === "errore"; }
 /* Entrata: deve essere pronta per suonare, anche se messa a tacere. */
 function entrata(i) {
@@ -319,35 +323,148 @@ function guida() { return L.tracce.find(function (t, i) { return t.stato !== "er
 
 function creaLettore(id) {
   fermaTutto();
-  var io = L = { id: id, vuole: false, corre: false, pos: 0, tutto: false, dal: 0, tracce: [] };
-  io.tracce = canzoni[id].tracce.map(function (x) {
-    var t = { a: new Audio(), stato: "", muta: false, sola: false, accesa: false, cerca: 0 };
-    t.a.preload = "auto"; t.a.muted = true;
-    t.a.addEventListener("error", function () { if (L === io) { t.stato = "errore"; disegna(); } });
-    t.a.src = x.src;
-    return t;
-  });
+  var c = canzoni[id];
+  L = { id: id, modo: "carica", semplice: false, vuole: false, corre: false, pos: 0, inizio: 0, durata: 0, pronti: 0, tutto: false, dal: 0,
+    tracce: c.tracce.map(function () { return { stato: "", muta: false, sola: false, accesa: false, cerca: 0 }; }) };
+  if (c.multi && c.tracce.length && (window.AudioContext || window.webkitAudioContext)) caricaWeb(L, c.tracce);
+  else { L.semplice = c.multi && c.tracce.length > 0; usaAudio(L, c.tracce); }
   orologio = setInterval(controlla, 200);
 }
+
+/* --- Caricamento per Web Audio --- */
+/* I byte di un file: da http con fetch; da doppio clic la pagina non può leggere gli mp3,
+   quindi usa la copia .mp3.js creata da strumenti/prepara-tracce. */
+function leggiByte(x) {
+  if (location.protocol !== "file:" || /^https?:/i.test(x.src)) return fetch(x.src).then(function (r) {
+    if (!r.ok) throw new Error("file non trovato");
+    return r.arrayBuffer();
+  });
+  return new Promise(function (ok, no) {
+    var s = el("script");
+    s.onload = function () {
+      var tutti = window.SUPERQUIZ_AUDIO || {}, testo = tutti[x.chiave]; delete tutti[x.chiave]; s.remove();
+      if (!testo) { no(new Error("copia non valida")); return; }
+      try {
+        var b = atob(testo), v = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) v[i] = b.charCodeAt(i);
+        ok(v.buffer);
+      } catch (e) { no(e); }
+    };
+    s.onerror = function () { s.remove(); no(new Error("manca la copia .mp3.js")); };
+    s.src = x.src + ".js"; document.head.appendChild(s);
+  });
+}
+/* Gli mp3 iniziano con 1105 campioni di silenzio tecnico. Il browser li toglie solo se il file
+   li dichiara (etichetta Info/Xing con LAME o Lavc): agli altri vanno tolti qui, altrimenti
+   quello strumento suona 25 millesimi in ritardo (succede col Basso di Yes I Know My Way). */
+function silenzioIniziale(byte) {
+  var v = new Uint8Array(byte), o = 0;
+  if (v[0] === 73 && v[1] === 68 && v[2] === 51) o = 10 + ((v[6] & 127) << 21 | (v[7] & 127) << 14 | (v[8] & 127) << 7 | v[9] & 127);
+  if (v[o] !== 255 || (v[o + 1] & 0xE6) !== 0xE2) return 0;                         // non è un mp3
+  var frequenza = [44100, 48000, 32000][v[o + 2] >> 2 & 3] || 44100;
+  var testa = String.fromCharCode.apply(null, v.subarray(o, o + 200));
+  return /(Info|Xing)[\s\S]*(LAME|Lavc|Lavf)/.test(testa) ? 0 : 1105 / frequenza;
+}
+function caricaWeb(io, elenco) {
+  var prossimo = 0;
+  function uno() {
+    var i = prossimo++;
+    if (L !== io || i >= elenco.length) return Promise.resolve();
+    var t = io.tracce[i];
+    return leggiByte(elenco[i]).then(function (byte) {
+      if (L !== io) return null;
+      t.salto = silenzioIniziale(byte);
+      return contesto().decodeAudioData(byte);
+    }).then(function (b) { t.buffer = b; }).catch(function () { t.stato = "errore"; }).then(function () {
+      io.pronti++;
+      if (L === io) disegnaLettore();
+      return uno();
+    });
+  }
+  Promise.all([uno(), uno(), uno()]).then(function () {
+    if (L !== io) return;
+    if (!sane().length) {                              // niente da fare: si prova con i normali <audio>
+      io.tracce.forEach(function (t) { t.stato = ""; });
+      io.semplice = true; usaAudio(io, elenco);
+    } else {
+      sane().forEach(function (t) {
+        t.volume = ctx.createGain(); t.volume.gain.value = 0; t.volume.connect(ctx.destination);
+        io.durata = Math.max(io.durata, t.buffer.duration - t.salto);
+      });
+      io.modo = "web";
+    }
+    disegna();
+  });
+}
+function usaAudio(io, elenco) {
+  io.modo = "audio";
+  io.tracce.forEach(function (t, i) {
+    t.a = new Audio(); t.a.preload = "auto"; t.a.muted = true;
+    t.a.addEventListener("error", function () { if (L === io) { t.stato = "errore"; disegna(); } });
+    t.a.src = elenco[i].src;
+  });
+}
+
+/* --- Comandi, uguali nei due modi --- */
 function fermaTutto() {
   clearInterval(orologio); orologio = null;
   if (!L) return;
-  var v = L; L = null;
-  v.tracce.forEach(function (t) { t.a.pause(); t.a.removeAttribute("src"); t.a.load(); });
+  zittisci();
+  L.tracce.forEach(function (t) {
+    if (t.a) { t.a.removeAttribute("src"); t.a.load(); }
+    if (t.volume) t.volume.disconnect();
+    t.buffer = null;
+  });
+  L = null;
 }
-function zittisci() { L.tracce.forEach(function (t) { t.a.pause(); t.a.playbackRate = 1; }); L.corre = false; }
-function volumi() { L.tracce.forEach(function (t, i) { t.a.muted = !udibile(i); }); }
+function zittisci() {
+  L.tracce.forEach(function (t) {
+    if (t.nodo) { t.nodo.stop(); t.nodo.disconnect(); t.nodo = null; }
+    if (t.a) { t.a.pause(); t.a.playbackRate = 1; }
+  });
+  L.corre = false;
+}
+function volumi() {
+  L.tracce.forEach(function (t, i) {
+    if (t.volume) { t.volume.gain.cancelScheduledValues(ctx.currentTime); t.volume.gain.setTargetAtTime(udibile(i) ? 1 : 0, ctx.currentTime, .01); }
+    if (t.a) t.a.muted = !udibile(i);
+  });
+}
+function posizione() {
+  if (L.corre) L.pos = L.modo === "web" ? Math.max(L.pos, Math.min(L.durata, ctx.currentTime - L.inizio)) : guida().a.currentTime;
+  return L.pos;
+}
 function pausa() {
   if (!L) return;
-  var m = guida();
-  if (m && L.corre) L.pos = m.a.currentTime;
+  if (guida()) posizione();
   L.vuole = false; zittisci(); disegnaLettore();
 }
 function suona() {
-  if (!L || !sane().length) return;
-  L.vuole = true; L.dal = performance.now(); controlla();
+  if (!L || L.modo === "carica" || !sane().length) return;
+  if (L.corre) return;
+  L.vuole = true; L.dal = performance.now();
+  if (L.modo === "web") {
+    ctx.resume();
+    volumi();
+    var quando = ctx.currentTime + .1;                 // un solo istante di partenza per tutti
+    sane().forEach(function (t) {
+      t.nodo = ctx.createBufferSource(); t.nodo.buffer = t.buffer; t.nodo.connect(t.volume);
+      t.nodo.start(quando, L.pos + t.salto);
+    });
+    L.inizio = quando - L.pos; L.corre = true;
+  }
+  controlla();
 }
-function daCapo() { if (L) { zittisci(); L.pos = 0; suona(); } }
+function daCapo() { if (L && L.modo !== "carica") { zittisci(); L.pos = 0; suona(); } }
+function controlla() {
+  if (!L) return;
+  if (L.vuole && L.modo === "web") {
+    if (posizione() >= L.durata) { L.vuole = false; L.pos = 0; zittisci(); }
+  } else if (L.vuole) controllaAudio();
+  disegnaLettore();
+}
+
+/* --- Solo per i normali <audio>: partenza insieme e correzione degli sfasamenti --- */
 function parti(t) {
   var io = L, p = t.a.play();
   if (p) p.catch(function (e) {
@@ -356,40 +473,31 @@ function parti(t) {
   });
 }
 function pronta(t) { return !t.a.seeking && (t.a.readyState >= 3 || t.a.ended); }
-function controlla() {
-  if (!L) return;
-  var m = guida();
-  if (L.vuole && !m) { L.vuole = false; zittisci(); }
-  if (L.vuole) {
-    volumi();
-    var servono = L.tracce.filter(function (t, i) { return t.stato !== "errore" && entrata(i); }), ora = performance.now();
-    if (!servono.length) servono = [m];
-    if (!L.corre) {
-      /* Allinea tutte le tracce, poi parte appena quelle entrate sono pronte
-         (per le altre aspetta al massimo 2 secondi: si agganciano dopo, in silenzio). */
-      sane().forEach(function (t) { if (t.a.readyState > 0 && !t.a.seeking && Math.abs(t.a.currentTime - L.pos) > .03) t.a.currentTime = L.pos; });
-      if (servono.every(pronta) && (sane().every(pronta) || ora - L.dal > 2000)) {
-        L.corre = true;
-        sane().filter(pronta).forEach(parti);
-      }
-    } else if (m.a.ended) {
-      L.vuole = false; L.pos = 0; zittisci();
-    } else if (!servono.every(pronta)) {
-      L.pos = m.a.currentTime; zittisci();          // manca un pezzo: si fermano tutte e si riparte insieme
-    } else {
-      L.pos = m.a.currentTime;
-      sane().forEach(function (t) {
-        if (t === m) { if (t.a.paused) parti(t); return; }
-        if (t.a.ended || !pronta(t)) return;
-        var d = t.a.currentTime - m.a.currentTime;
-        if (Math.abs(d) > .25) {
-          if (ora - t.cerca > 1500) { t.cerca = ora; t.a.playbackRate = 1; t.a.currentTime = m.a.currentTime; }
-        } else t.a.playbackRate = Math.abs(d) > .015 ? 1 - Math.max(-.04, Math.min(.04, d * .5)) : 1;
-        if (t.a.paused) parti(t);
-      });
-    }
+function controllaAudio() {
+  var m = guida(), ora = performance.now();
+  if (!m) { L.vuole = false; zittisci(); return; }
+  volumi();
+  var servono = L.tracce.filter(function (t, i) { return t.stato !== "errore" && entrata(i); });
+  if (!servono.length) servono = [m];
+  if (!L.corre) {
+    sane().forEach(function (t) { if (t.a.readyState > 0 && !t.a.seeking && Math.abs(t.a.currentTime - L.pos) > .03) t.a.currentTime = L.pos; });
+    if (servono.every(pronta) && (sane().every(pronta) || ora - L.dal > 2000)) { L.corre = true; sane().filter(pronta).forEach(parti); }
+  } else if (m.a.ended) {
+    L.vuole = false; L.pos = 0; zittisci();
+  } else if (!servono.every(pronta)) {
+    posizione(); zittisci();                           // manca un pezzo: si fermano tutte e si riparte insieme
+  } else {
+    posizione();
+    sane().forEach(function (t) {
+      if (t === m) { if (t.a.paused) parti(t); return; }
+      if (t.a.ended || !pronta(t)) return;
+      var d = t.a.currentTime - m.a.currentTime;
+      if (Math.abs(d) > .25) {
+        if (ora - t.cerca > 1500) { t.cerca = ora; t.a.playbackRate = 1; t.a.currentTime = m.a.currentTime; }
+      } else t.a.playbackRate = Math.abs(d) > .015 ? 1 - Math.max(-.04, Math.min(.04, d * .5)) : 1;
+      if (t.a.paused) parti(t);
+    });
   }
-  disegnaLettore();
 }
 function prossima() {
   var u = gioco().usate[mostrata];
@@ -398,25 +506,27 @@ function prossima() {
 function disegnaLettore() {
   var u = mostrata && gioco().usate[mostrata];
   if (!L || !u) return;
-  var m = guida(), testo = "", agg = $("aggiungi-str"), fine = risolta(u);
+  var m = guida(), carica = L.modo === "carica", testo = "", agg = $("aggiungi-str"), fine = risolta(u);
   if (!L.tracce.length) testo = "Audio mancante: aggiungilo in risorse/canzoni.js. Intanto la canzone si può cantare!";
   else if (!m) testo = "Audio mancante: controlla la connessione, oppure i file indicati in risorse/canzoni.js.";
+  else if (carica) testo = "Preparo gli strumenti: " + L.pronti + " di " + L.tracce.length + "…";
   else if (L.vuole && !L.corre) testo = "Carico l'audio…";
+  else if (L.semplice) testo = "Riproduzione semplice: gli strumenti potrebbero non andare perfettamente a tempo." + (location.protocol === "file:" ? " Per rimediare fai doppio clic su strumenti/prepara-tracce.bat e ricarica la pagina." : "");
   if ($("audio-stato").textContent !== testo) $("audio-stato").textContent = testo;
   $("audio-stato").hidden = !testo;
   popup.classList.toggle("suona", L.corre);
   $("play").hidden = $("dacapo").hidden = $("avanzamento").parentNode.hidden = !m;
   $("play").textContent = L.vuole ? "Pausa" : L.pos > .1 ? "Riprendi" : "Ascolta";
-  $("avanzamento").style.width = m && m.a.duration ? Math.min(100, L.pos / m.a.duration * 100) + "%" : "0";
+  $("play").disabled = $("dacapo").disabled = agg.disabled = carica;
+  var durata = L.modo === "web" ? L.durata : m && m.a ? m.a.duration : 0;
+  $("avanzamento").style.width = (carica ? L.pronti / (L.tracce.length || 1) : durata ? Math.min(1, L.pos / durata) : 0) * 100 + "%";
   agg.hidden = !canzoni[mostrata].multi || !m || prossima() < 0 || (fine && L.tutto);
   agg.textContent = fine ? "Suona tutto" : "Aggiungi strumento";
 }
 /* Il segnale della prenotazione: due note, senza bisogno di file. */
-var ctx = null;
 function campanello() {
   try {
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    ctx.resume();
+    contesto().resume();
     [[620, 0], [930, .13]].forEach(function (n) {
       var o = ctx.createOscillator(), v = ctx.createGain(), t = ctx.currentTime + n[1];
       o.type = "square"; o.frequency.value = n[0];

@@ -18,6 +18,8 @@
                   tracce    uno strumento per riga, NELL'ORDINE IN CUI ENTRANO.
                             facoltativa: true = non entra da sola e non toglie punti
                   I file devono durare uguale e partire dallo stesso istante.
+                  Se sono sul computer, dopo averli aggiunti o cambiati fai doppio clic
+                  su strumenti/prepara-tracce.bat: serve per aprire il gioco con doppio clic.
 
    Se manca l'audio la canzone si può giocare lo stesso (la canta il conduttore!).
    Se cambi canzoni o regole a partita iniziata, premi poi Reset nel gioco.
