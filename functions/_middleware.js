@@ -133,7 +133,15 @@ function scappa(s) {
 }
 
 // Pagina autonoma: stile.css è protetto, quindi i colori del sito sono ripetuti qui.
-function paginaAccesso(vai, errore, { titolo = "Accesso", invito = "Inserisci la password per giocare.", azione = ACCESSO } = {}) {
+// Anteprima del link (WhatsApp e social): la stessa immagine di /iscrizioni.
+const SITO = "https://superquiz.giudimax.top";
+const ANTEPRIMA = [
+  ["og:type", "website"], ["og:locale", "it_IT"], ["og:url", SITO + "/"], ["og:title", "Christmas Superquiz"],
+  ["og:description", "Sabato 26 dicembre · ore 20:30 · Capurso"], ["og:image", SITO + "/risorse/img/anteprima-iscrizioni.jpg?v=2"],
+  ["og:image:width", "1200"], ["og:image:height", "630"], ["twitter:card", "summary_large_image"],
+].map(([nome, valore]) => `<meta property="${nome}" content="${valore}">`).join("\n");
+
+function paginaAccesso(vai, errore, { titolo = "Accesso", invito = "Inserisci la password per giocare.", azione = ACCESSO, stato = 401 } = {}) {
   const html = `<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -142,6 +150,7 @@ function paginaAccesso(vai, errore, { titolo = "Accesso", invito = "Inserisci la
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b4351">
 <title>Christmas Superquiz · ${titolo}</title>
+${azione === ACCESSO ? ANTEPRIMA : ""}
 <link rel="icon" type="image/png" href="/risorse/img/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <style>
@@ -195,7 +204,7 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(4,28,35,.55)}
 </body>
 </html>`;
   return new Response(html, {
-    status: 401,
+    status: stato,
     headers: {
       ...protetto,
       "Content-Type": "text/html; charset=utf-8",
@@ -296,7 +305,8 @@ export async function onRequest(context) {
 
   if (!(await cookieValido(request, segreto))) {
     if (request.method !== "GET" && request.method !== "HEAD") return testo("Accesso richiesto.", 401);
-    return paginaAccesso(url.pathname === ACCESSO ? "/" : url.pathname + url.search, false);
+    // La pagina iniziale risponde 200, altrimenti WhatsApp non mostra l'anteprima del link.
+    return paginaAccesso(url.pathname === ACCESSO ? "/" : url.pathname + url.search, false, { stato: url.pathname === "/" ? 200 : 401 });
   }
 
   if (url.pathname === ACCESSO) return Response.redirect(url.origin + "/", 303);
