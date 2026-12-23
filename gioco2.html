@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brani Spotify – Superquiz</title>
+<title>Jingle Bomb! – Superquiz</title>
 <meta name="theme-color" content="#0b4351">
 <!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -147,7 +147,7 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
 <header>
   <a class="btn scuro" href="gioco.html" aria-label="Torna alla home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg><span>Home</span></a>
   <div id="trofeo" aria-hidden="true"></div>
-  <h1>Brani Spotify</h1>
+  <h1>Jingle Bomb!</h1>
   <p id="stato"></p>
   <div class="azioni">
     <button class="btn scuro" id="annulla" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Annulla ultima</span></button>
@@ -427,7 +427,7 @@ function gira(id) {
     }, SQ.calmo.matches ? 0 : 620);
     return;
   }
-  mostra(id);
+  mostra(id, false, true);
 }
 /* Dà i punti della carta senza ridisegnare. "campi" è ciò che torna se si annulla. */
 function dai(id, squadra, campi) {
@@ -476,7 +476,7 @@ function fermaAscolto() {
   $("ascolto").textContent = "";
 }
 /* Anteprima dal file "audio"; se manca, lettore di Spotify con "spotifyId". */
-function disegnaAscolto(b) {
+function disegnaAscolto(b, suona) {
   fermaAscolto();
   var box = $("ascolto"), codice = codiceSpotify(b.spotifyId);
   if (b.audio) {
@@ -497,6 +497,7 @@ function disegnaAscolto(b) {
     a.addEventListener("error", guasto);
     a.src = b.audio;
     adegua(); barra.setAttribute("aria-hidden", "true"); barra.appendChild(pieno); riga.append(tasto, barra); box.appendChild(riga);
+    if (suona) tasto.click();                                                      // al clic sulla carta parte da sola
     return;
   }
   if (!codice || navigator.onLine === false) {
@@ -521,7 +522,7 @@ function disegnaScelta(id) {
     return b;
   }));
 }
-function mostra(id, nuova) {
+function mostra(id, nuova, clic) {
   var g = gioco(), u = g.usate[id], b = brani[id], n = g.ordine.indexOf(id);
   if (!u || popup.open) return;
   g.aperta = { id: id, mostra: true }; mostrata = id;
@@ -542,7 +543,7 @@ function mostra(id, nuova) {
     var ordigno = el("img", "scoppio"); ordigno.alt = ""; ordigno.onerror = function () { ordigno.remove(); };
     ordigno.src = "risorse/img/bomba.webp"; $("p-figura").appendChild(ordigno);
   }
-  disegnaAscolto(b);
+  disegnaAscolto(b, nuova || clic);
   disegnaScelta(id);
   blocca();
   SQ.apri(popup, $("p-titolo"));
@@ -633,10 +634,10 @@ var errore = preparaBrani();
 if (errore) {
   $("turno").hidden = true; $("carte").hidden = true;
   document.querySelector("main").appendChild(el("p", "errore", errore));
-  SQ.avvia({ gioco: G, titolo: "i brani" });
+  SQ.avvia({ gioco: G, titolo: "Jingle Bomb" });
 } else {
   caricaCopertine(); disegnaCarte();
-  SQ.avvia({ gioco: G, titolo: "i brani", cambio: cambio,
+  SQ.avvia({ gioco: G, titolo: "Jingle Bomb", cambio: cambio,
     iniziale: function () { return { ordine: mescola(), turno: null, ultima: null, rimessa: null }; } });
   if (gioco().aperta) mostra(gioco().aperta.id);
   /* Le carte già girate compaiono girate: l'animazione vale solo da qui in poi. */

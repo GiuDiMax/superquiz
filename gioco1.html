@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Il tabellone – Christmas Superquiz</title>
+<title>La Tombolona del Sapere – Christmas Superquiz</title>
 <meta name="theme-color" content="#0b4351">
 <!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <link rel="stylesheet" href="risorse/stile.css">
 <style>
 /* Tabellone */
-#tabellone{display:grid;grid-template-columns:repeat(var(--colonne,5),minmax(0,1fr));gap:var(--gap);min-height:0}
+#gioco{display:flex;flex-direction:column;gap:var(--gap);min-height:0}
+#gioco .turno{align-self:center;max-width:100%}
+#tabellone{flex:1;display:grid;grid-template-columns:repeat(var(--colonne,5),minmax(0,1fr));gap:var(--gap);min-height:0}
 .colonna{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.75fr) repeat(var(--righe,5),minmax(0,1fr));gap:var(--gap);min-height:0}
 .cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;min-width:0;overflow:hidden;
   color:var(--inchiostro);text-align:center;background:var(--panna);border-radius:18px;padding:6px;border-bottom:8px solid var(--cat)}
@@ -32,6 +34,14 @@
 .segni i{display:grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--sq);color:var(--inchiostro)}
 .segni svg{width:.95em;height:.95em;stroke-width:4}
 .errore{grid-column:1/-1;align-self:center;justify-self:center;max-width:680px;background:var(--panna);color:var(--inchiostro);padding:28px;border-radius:20px;font-size:21px;line-height:1.5}
+
+/* Squadra di turno: nella testata, nel popup e nel pannello delle squadre */
+.turno{display:flex;align-items:center;gap:16px;min-width:0;background:var(--panna);color:var(--inchiostro);border-left:14px solid var(--sq,var(--sabbia));border-radius:16px;min-height:64px;padding:12px 28px 12px 22px}
+.turno:has(.btn){padding-right:12px}
+.turno p{flex:1;min-width:0;font-weight:700;font-size:clamp(20px,1.7vw,30px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.turno b{font-weight:800}
+.turno .btn{flex:none;min-height:44px;padding:6px 14px;box-shadow:none;font-size:clamp(16px,1vw,18px)}
+.squadra.di-turno{outline:5px solid var(--giallo);outline-offset:-1px}
 
 /* Popup della domanda */
 #popup{width:min(1280px,calc(100vw - 24px))}
@@ -55,15 +65,12 @@
 #risposta{display:flex;align-items:center;background:var(--buio);color:var(--giallo);border-radius:16px;padding:10px 22px;box-shadow:none;
   font-weight:800;font-size:clamp(21px,2.2vw,38px);line-height:1.2;outline:0;overflow-wrap:anywhere;white-space:pre-line;animation:gira-carta .5s var(--molla)}
 @keyframes gira-carta{from{transform:perspective(900px) rotateX(-90deg)}}
-#esiti{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-#esiti.due{grid-template-columns:repeat(2,minmax(0,1fr))}
-.esito{display:grid;grid-template-columns:minmax(0,1fr) auto auto 44px;align-items:center;gap:8px;background:#f6e7c2;border-left:10px solid var(--sq);border-radius:14px;padding:7px 8px 9px 12px}
-.esito b{display:block;min-width:0;font-weight:800;font-size:clamp(17px,1.3vw,23px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.esito .p{font-size:17px;font-weight:700;white-space:nowrap}
-#esiti.due .esito{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
-#esiti.due .esito>div{grid-column:1/-1;display:flex;align-items:center;gap:10px;justify-content:space-between;min-width:0}
-.esito .btn{padding:6px 14px;min-height:44px;font-size:clamp(16px,1.05vw,19px)}
-.esito .btn.scelto{opacity:1;filter:none;outline:4px solid var(--inchiostro);outline-offset:-4px}
+#esiti{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.voto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.voto .btn{min-height:clamp(56px,9vh,84px);font-size:clamp(20px,1.7vw,30px)}
+#esiti .turno{background:#f6e7c2}
+#esiti .turno p{white-space:normal;overflow-wrap:anywhere}
+
 .piede{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #chiudi{min-width:150px}
 .coriandolo{position:fixed;left:0;top:0;width:13px;height:20px;border-radius:3px;pointer-events:none;z-index:5}
@@ -87,6 +94,9 @@
   .esito{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
   .esito>div{grid-column:1/-1;display:flex;align-items:center;gap:10px;justify-content:space-between;min-width:0}
   .piede .btn{flex:1}
+  #gioco .turno{align-self:stretch}
+  .turno{flex-wrap:wrap}
+  .turno p{flex-basis:140px}
 }
 </style>
 </head>
@@ -96,7 +106,7 @@
 <header>
   <a class="btn scuro" href="gioco.html" aria-label="Torna alla home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg><span>Home</span></a>
   <div id="trofeo" aria-hidden="true"></div>
-  <h1>Il tabellone</h1>
+  <h1>La Tombolona del Sapere</h1>
   <p id="stato"></p>
   <div class="azioni">
     <button class="btn scuro" id="annulla" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Annulla ultima</span></button>
@@ -104,7 +114,13 @@
   </div>
 </header>
 
-<main id="tabellone" aria-label="Tabellone delle domande"></main>
+<main id="gioco">
+  <div class="turno" id="turno">
+    <p id="di-turno" role="status"></p>
+    <button class="btn" id="cambia" type="button">Cambia squadra</button>
+  </div>
+  <div id="tabellone" role="group" aria-label="Tabellone delle domande"></div>
+</main>
 <section id="squadre" aria-label="Squadre e punteggi"></section>
 
 <dialog id="popup" aria-labelledby="p-categoria p-valore" aria-describedby="p-domanda">
@@ -142,6 +158,34 @@ var mostrata = null;          // id della domanda nel popup
 var popup = $("popup");
 function gioco() { return SQ.gioco(G); }
 
+/* ---------- Turno ----------
+   Si gioca a giro, dalla prima squadra: sceglie la casella e risponde solo chi è di turno,
+   poi tocca alla successiva. Nel gioco: turno (id squadra), ultima (ultima casella valutata,
+   per restituire il turno se la si corregge) e rimessa (per «Annulla ultima»). */
+function trova(id) { return SQ.squadre().find(function (t) { return t.id === id; }); }
+function diTurno() { return trova(gioco().turno) || SQ.squadre()[0]; }
+function dopo(t) { var s = SQ.squadre(); return s[(s.indexOf(t) + 1) % s.length]; }
+/* Chi risponde nel popup: di norma la squadra di turno; correggendo una domanda vecchia, chi l'aveva avuta. */
+function chiRisponde(id) { return trova(gioco().usate[id].ripasso) || diTurno(); }
+function riquadro(box, t, testo, punti) {
+  box.style.setProperty("--sq", COLORI[t.colore]);
+  box.textContent = testo;
+  box.appendChild(el("b", "", SQ.nomeDi(t)));
+  if (punti) box.appendChild(document.createTextNode(punti));
+}
+function disegnaTurno() {
+  var ids = Object.keys(celle), g = gioco(), t = diTurno();
+  var finito = ids.every(function (id) { return g.usate[id] && Object.keys(g.usate[id].esiti).length; });
+  $("turno").hidden = finito;
+  $("turno").style.setProperty("--sq", COLORI[t.colore]);
+  riquadro($("di-turno"), t, "Tocca a ");
+  document.querySelectorAll("#squadre .squadra").forEach(function (c) {
+    var si = !finito && c.querySelector(".punti").dataset.id === t.id;
+    c.classList.toggle("di-turno", si);
+    if (si) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
+  });
+}
+
 /* ---------- Tabellone ---------- */
 function disegnaTabellone() {
   var tab = $("tabellone");
@@ -169,7 +213,12 @@ function disegnaTabellone() {
   });
 }
 function aggiorna() {
-  var ids = Object.keys(celle), rimaste = 0, usate = gioco().usate, squadre = SQ.squadre();
+  var g = gioco(), r = g.rimessa;
+  /* Annullato un «Rimetti in gioco»: torna anche il turno di allora. */
+  if (r && g.usate[r.id] && Object.keys(g.usate[r.id].esiti).length) {
+    g.turno = r.turno; g.ultima = r.id; g.rimessa = null; SQ.salva();
+  }
+  var ids = Object.keys(celle), rimaste = 0, usate = g.usate, squadre = SQ.squadre();
   ids.forEach(function (id) {
     var c = celle[id], u = usate[id], segni = c.bottone.querySelector(".segni");
     if (!u) rimaste++;
@@ -187,9 +236,10 @@ function aggiorna() {
   if (!rimaste) {
     var max = Math.max.apply(null, squadre.map(function (t) { return t.punti; }));
     var primi = squadre.filter(function (t) { return t.punti === max; }).map(SQ.nomeDi);
-    testo = "Tabellone finito: " + (primi.length === 1 ? "in testa " + primi[0] : "parità tra " + primi.slice(0, -1).join(", ") + " e " + primi[primi.length - 1]);
+    testo = "Tombolona finita: " + (primi.length === 1 ? "in testa " + primi[0] : "parità tra " + primi.slice(0, -1).join(", ") + " e " + primi[primi.length - 1]);
   }
   $("stato").textContent = ids.length ? testo : "";
+  if (ids.length) disegnaTurno(); else $("turno").hidden = true;
 }
 
 /* ---------- Popup ----------
@@ -225,38 +275,68 @@ function apriDomanda(id, mostra) {
   SQ.apri(popup, $("p-categoria"));
   aggiorna();
 }
+/* Prima dell'esito: chi risponde e i due pulsanti. Dopo: il risultato, con la correzione. */
 function disegnaEsiti(id) {
-  var box = $("esiti"), v = celle[id].d.punti, squadre = SQ.squadre(); box.textContent = "";
-  box.classList.toggle("due", squadre.length > 3);
-  squadre.forEach(function (t) {
-    var riga = el("div", "esito"), chi = el("div"), p = el("span", "p"), nome = SQ.nomeDi(t);
-    riga.setAttribute("role", "group"); riga.setAttribute("aria-label", nome); riga.style.setProperty("--sq", COLORI[t.colore]);
-    chi.append(el("b", "", nome), p);
-    function tasto(giusta) {
-      var testo = giusta ? "Giusta" : "Sbagliata", delta = SQ.conSegno(SQ.variazione(v, giusta));
-      var b = SQ.bottone("btn " + (giusta ? "ok" : "no"), giusta ? ICONE.si : ICONE.no, testo + ", " + nome + ", " + delta + " punti", function () {
-        if (bloccato() || !SQ.assegna(G, id, t.id, giusta, SQ.variazione(v, giusta))) return;
-        blocca(); rinfresca();
-        if (giusta) coriandoli(b); else scuoti();
-      });
-      b.appendChild(el("span", "", testo));
-      return b;
-    }
-    var si = tasto(true), no = tasto(false);
-    var via = SQ.bottone("tondo", ICONE.indietro, "Annulla il punteggio di " + nome, function () {
-      if (bloccato()) return;
-      SQ.correggi(G, id, t.id); blocca(); rinfresca(); si.focus();
+  var box = $("esiti"), v = celle[id].d.punti, u = gioco().usate[id]; box.textContent = "";
+  var risposto = SQ.squadre().filter(function (t) { return u.esiti[t.id]; });
+  function riga(t, testo, punti, tasto) {
+    var r = el("div", "turno"), p = el("p");
+    riquadro(p, t, testo, punti); r.style.setProperty("--sq", COLORI[t.colore]);
+    r.append(p, tasto); box.appendChild(r);
+  }
+  function tastino(testo, azione) {
+    var b = el("button", "btn", testo); b.type = "button";
+    b.addEventListener("click", function () { if (!bloccato()) azione(); });
+    return b;
+  }
+  if (risposto.length) {                 // più d'una solo nelle partite salvate prima dei turni
+    risposto.forEach(function (t) {
+      riga(t, "Ha risposto ", ": " + SQ.conSegno(u.esiti[t.id].delta) + " punti", tastino("Correggi", function () { correggi(id, t); }));
     });
-    function rinfresca() {
-      var u = gioco().usate[id], e = u && u.esiti[t.id];
-      p.textContent = SQ.leggibile(t.punti) + " punti" + (e ? " (" + SQ.conSegno(e.delta) + ")" : "");
-      si.setAttribute("aria-disabled", !!e); no.setAttribute("aria-disabled", !!e);
-      si.classList.toggle("scelto", !!e && e.giusta); no.classList.toggle("scelto", !!e && !e.giusta);
-      via.style.visibility = e ? "" : "hidden";
-    }
-    rinfresca();
-    riga.append(chi, si, no, via); box.appendChild(riga);
+    return;
+  }
+  var chi = chiRisponde(id), voto = el("div", "voto");
+  var cambia = tastino("Cambia squadra", function () { cambiaSquadra(id); blocca(); box.querySelector(".turno .btn").focus(); });
+  riga(chi, "Risponde ", "", cambia);
+  [true, false].forEach(function (giusta) {
+    var testo = giusta ? "Giusta" : "Sbagliata", delta = SQ.conSegno(SQ.variazione(v, giusta));
+    var b = SQ.bottone("btn " + (giusta ? "ok" : "no"), giusta ? ICONE.si : ICONE.no, testo + ", " + SQ.nomeDi(chi) + ", " + delta + " punti", function () {
+      if (!bloccato()) valuta(id, giusta, b);
+    });
+    b.appendChild(el("span", "", testo + " " + delta));
+    voto.appendChild(b);
   });
+  box.appendChild(voto);
+}
+/* L'esito passa il turno, anche se la risposta è sbagliata. */
+function valuta(id, giusta, da) {
+  var g = gioco(), u = g.usate[id], vecchia = !!trova(u.ripasso), t = chiRisponde(id), prima = null;
+  var delta = SQ.variazione(celle[id].d.punti, giusta);
+  if (!vecchia) {
+    prima = { turno: t.id, ultima: g.ultima, rimessa: null };      // ciò che torna con «Annulla ultima»
+    g.turno = dopo(t).id; g.ultima = id; g.rimessa = null;
+  }
+  if (!SQ.assegna(G, id, t.id, giusta, delta, prima)) return;
+  blocca();
+  if (giusta) coriandoli(da); else scuoti();
+  disegnaEsiti(id); $("chiudi").focus({ preventScroll: true });
+}
+/* Toglie l'esito. Se è l'ultima valutata il turno torna a quella squadra; se è una domanda
+   vecchia il turno resta dov'è e si rivaluta solo quella. */
+function correggi(id, t) {
+  var g = gioco();
+  if (g.ultima === id) { g.turno = t.id; g.ultima = null; }
+  else g.usate[id].ripasso = t.id;
+  SQ.correggi(G, id, t.id); blocca(); disegnaEsiti(id);
+  $("esiti").querySelector("button").focus({ preventScroll: true });
+}
+/* Il conduttore passa a mano alla squadra successiva. */
+function cambiaSquadra(id) {
+  var g = gioco(), u = id && g.usate[id];
+  if (u && trova(u.ripasso)) u.ripasso = dopo(trova(u.ripasso)).id;
+  else g.turno = dopo(diTurno()).id;
+  SQ.salva(); aggiorna();
+  if (id) disegnaEsiti(id);
 }
 function scuoti() { popup.classList.remove("scossa"); void popup.offsetWidth; popup.classList.add("scossa"); }
 /* A scossa finita la classe resta: toglierla farebbe ripartire l'animazione d'ingresso. */
@@ -275,6 +355,7 @@ function coriandoli(da) {
 }
 
 SQ.preparaFinestra(popup);
+$("cambia").addEventListener("click", function () { cambiaSquadra(); });
 $("mostra").addEventListener("click", function () {
   if (bloccato() || !gioco().aperta) return;
   gioco().aperta.mostra = true; SQ.salva();
@@ -283,6 +364,11 @@ $("mostra").addEventListener("click", function () {
 $("chiudi").addEventListener("click", function () { if (!bloccato()) SQ.chiudi(popup); });
 $("rimetti").addEventListener("click", function () {
   if (bloccato()) return;
+  var g = gioco(), esito = Object.keys(g.usate[mostrata].esiti)[0];
+  if (esito && g.ultima === mostrata) {          // era l'ultima giocata: il turno torna indietro
+    g.rimessa = { id: mostrata, turno: diTurno().id };
+    g.turno = esito; g.ultima = null;
+  }
   SQ.rimetti(G, [mostrata]); SQ.chiudi(popup);
   SQ.avvisa("Domanda di nuovo in gioco, punti restituiti");
 });
@@ -311,7 +397,8 @@ function cambio(esterna) {
 /* ---------- Avvio ---------- */
 disegnaTabellone();
 if (gioco().aperta && !celle[gioco().aperta.id]) gioco().aperta = null;
-SQ.avvia({ gioco: G, titolo: "il tabellone", cambio: cambio });
+SQ.avvia({ gioco: G, titolo: "la Tombolona", cambio: cambio,
+  iniziale: function () { return { turno: null, ultima: null, rimessa: null }; } });
 if (gioco().aperta) apriDomanda(gioco().aperta.id, gioco().aperta.mostra);
 })();
 </script>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Indovina il brano – Superquiz</title>
+<title>La Sarabanda sotto l’Albero – Superquiz</title>
 <meta name="theme-color" content="#0b4351">
 <!-- Font da internet, se c'è la connessione; altrimenti si usano quelli del computer. -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -130,7 +130,7 @@
 <header>
   <a class="btn scuro" href="gioco.html" aria-label="Torna alla home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg><span>Home</span></a>
   <div id="trofeo" aria-hidden="true"></div>
-  <h1>Indovina il brano</h1>
+  <h1>La Sarabanda sotto l’Albero</h1>
   <p id="stato"></p>
   <div class="azioni">
     <button class="btn scuro" id="annulla" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Annulla ultima</span></button>
@@ -172,7 +172,7 @@
 <script>
 (function () {
 "use strict";
-var SQ = window.Superquiz, el = SQ.el, ICONE = SQ.ICONE, COLORI = SQ.COLORI, G = "sarabanda", TITOLO = "«Indovina il brano»";
+var SQ = window.Superquiz, el = SQ.el, ICONE = SQ.ICONE, COLORI = SQ.COLORI, G = "sarabanda", TITOLO = "«La Sarabanda sotto l’Albero»";
 var $ = function (id) { return document.getElementById(id); };
 var dati = (window.SUPERQUIZ_DATI || {})[G] || {}, regole = dati.regole || {};
 var CATEGORIE = [

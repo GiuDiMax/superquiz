@@ -1,12 +1,79 @@
 /* Accesso con password per tutto il sito (Cloudflare Pages Functions).
    La password sta solo nel segreto QUIZ_PASSWORD: mai scriverla nei file.
    Il cookie contiene la scadenza firmata (HMAC), non la password:
-   cambiando la password decadono tutti gli accessi. */
+   cambiando la password decadono tutti gli accessi.
+
+   /admin è una zona a parte, con il suo segreto ADMIN_PASSWORD e il suo cookie:
+   la password del quiz non la apre. Senza ADMIN_PASSWORD resta chiusa. */
 
 const COOKIE = "__Host-superquiz";
 const DURATA = 30 * 24 * 60 * 60; // secondi
 const ACCESSO = "/accedi";
 const codifica = new TextEncoder();
+
+const COOKIE_ADMIN = "__Host-superquiz-admin";
+const DURATA_ADMIN = 12 * 60 * 60; // secondi
+const ADMIN = "/admin/";
+const ACCESSO_ADMIN = "/admin/accedi";
+const USCITA_ADMIN = "/admin/esci";
+
+// Iscrizioni: le SOLE cose aperte senza password. Confronto esatto sul percorso,
+// quindi varianti (maiuscole, %xx, barra finale...) restano protette.
+// Non aggiungere cartelle intere: in risorse/ ci sono le soluzioni.
+const API_ISCRIZIONI = "/api/iscrizioni";
+const FILE_PUBBLICI = new Set([
+  "/iscrizioni",
+  "/iscrizioni.html", // Pages reindirizza a /iscrizioni
+  "/risorse/stile.css",
+  "/risorse/img/trofeo.webp",
+  "/risorse/img/natale-agrifoglio.webp",
+  "/risorse/img/film.webp",
+  "/risorse/img/musica.webp",
+  "/risorse/img/letteratura.webp",
+  "/risorse/img/italia.webp",
+  "/risorse/img/cultura.webp",
+  "/risorse/img/avatar-1.webp",
+  "/risorse/img/avatar-2.webp",
+  "/risorse/img/avatar-3.webp",
+  "/risorse/img/avatar-4.webp",
+  "/risorse/img/avatar-5.webp",
+  "/risorse/img/natale-albero.webp",
+  "/risorse/img/natale-pupazzo.webp",
+  "/risorse/img/natale-regali.webp",
+  "/risorse/img/coriandoli.webp",
+]);
+
+function pubblico(metodo, percorso) {
+  if (metodo === "POST") return percorso === API_ISCRIZIONI;
+  return (metodo === "GET" || metodo === "HEAD") && FILE_PUBBLICI.has(percorso);
+}
+
+// privato/ contiene l'elenco degli iscritti: mai servito, neppure se pubblicato per errore.
+function riservato(percorso) {
+  let p = percorso;
+  try { p = decodeURIComponent(p); } catch { /* codifica non valida: si controlla com'è */ }
+  return /^\/+privato(\/|$)/i.test(p.replace(/\\/g, "/"));
+}
+
+// Vero se il percorso porta in admin/, comunque sia scritto (maiuscole, %xx, barre doppie,
+// "..", barre rovesciate): nel dubbio si chiede la password di amministrazione.
+function zonaAdmin(percorso) {
+  let p = percorso;
+  for (let giro = 0; giro < 4; giro++) {
+    const pezzi = [];
+    for (let pezzo of p.replace(/\\/g, "/").toLowerCase().split("/")) {
+      if (pezzo === "..") { pezzi.pop(); continue; }
+      pezzo = pezzo.replace(/[\u0000-\u0020.]+$/, "");
+      if (pezzo) pezzi.push(pezzo);
+    }
+    const primo = p.replace(/\\/g, "/").toLowerCase().split("/").find(Boolean);
+    if (pezzi[0] === "admin" || primo === "admin") return true;
+    const chiaro = p.replace(/%([0-9a-f]{2})/gi, (_, x) => String.fromCharCode(parseInt(x, 16)));
+    if (chiaro === p) return false;
+    p = chiaro;
+  }
+  return true; // codificato troppe volte per essere in buona fede
+}
 
 async function firma(segreto, testo) {
   const chiave = await crypto.subtle.importKey(
@@ -26,14 +93,14 @@ async function passwordGiusta(data, segreto) {
   return uguali(await firma(segreto, "password:" + data), await firma(segreto, "password:" + segreto));
 }
 
-async function cookieValido(request, segreto) {
+async function cookieValido(request, segreto, atteso = COOKIE, uso = "sessione:") {
   const intestazione = request.headers.get("Cookie") || "";
   for (const pezzo of intestazione.split(";")) {
     const [nome, valore = ""] = pezzo.trim().split("=");
-    if (nome !== COOKIE) continue;
+    if (nome !== atteso) continue;
     const [scadenza, mac = ""] = valore.split(".");
     if (!/^\d+$/.test(scadenza)) continue;
-    if (!uguali(mac, await firma(segreto, "sessione:" + scadenza))) continue;
+    if (!uguali(mac, await firma(segreto, uso + scadenza))) continue;
     if (Number(scadenza) > Date.now() / 1000) return true;
   }
   return false;
@@ -62,7 +129,7 @@ function scappa(s) {
 }
 
 // Pagina autonoma: stile.css è protetto, quindi i colori del sito sono ripetuti qui.
-function paginaAccesso(vai, errore) {
+function paginaAccesso(vai, errore, { titolo = "Accesso", invito = "Inserisci la password per giocare.", azione = ACCESSO } = {}) {
   const html = `<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -70,7 +137,7 @@ function paginaAccesso(vai, errore) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b4351">
-<title>Christmas Superquiz · Accesso</title>
+<title>Christmas Superquiz · ${titolo}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -108,8 +175,8 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(4,28,35,.55)}
     <g fill="#d8372a" stroke="#10272e" stroke-width="3"><circle cx="46" cy="44" r="8"/><circle cx="64" cy="44" r="8"/><circle cx="55" cy="32" r="8"/></g>
   </svg>
   <h1>Christmas Superquiz</h1>
-  ${errore ? '<p class="errore" id="messaggio" role="alert">Password sbagliata, riprova.</p>' : '<p id="messaggio">Inserisci la password per giocare.</p>'}
-  <form method="post" action="${ACCESSO}">
+  ${errore ? '<p class="errore" id="messaggio" role="alert">Password sbagliata, riprova.</p>' : '<p id="messaggio">' + invito + "</p>"}
+  <form method="post" action="${azione}">
     <input type="hidden" name="vai" value="${scappa(vai)}">
     <label for="password">Password</label>
     <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="messaggio" required autofocus>
@@ -129,12 +196,74 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(4,28,35,.55)}
   });
 }
 
+const LOGIN_ADMIN = { titolo: "Amministrazione", invito: "Area riservata all’organizzatore.", azione: ACCESSO_ADMIN };
+
+function reindirizza(dove, cookie) {
+  return new Response(null, { status: 303, headers: { ...protetto, Location: dove, "Set-Cookie": cookie } });
+}
+
+const cookieAdmin = (valore, durata) =>
+  `${COOKIE_ADMIN}=${valore}; Path=/; Max-Age=${durata}; HttpOnly; Secure; SameSite=Strict`;
+
+// Tutto ciò che sta sotto /admin passa di qui e solo di qui.
+async function amministrazione({ request, env, next }, url) {
+  const segreto = env.ADMIN_PASSWORD;
+  // Uguale a quella del quiz (che conoscono i giocatori) vale come non impostata.
+  if (!segreto || segreto === env.QUIZ_PASSWORD) return testo("Area riservata chiusa: accesso non configurato.", 503);
+  if (url.pathname.includes("/.")) return testo("Non trovato.", 404);
+
+  const lettura = request.method === "GET" || request.method === "HEAD";
+  const origine = request.headers.get("Origin");
+  if (!lettura && origine && origine !== url.origin) return testo("Richiesta non consentita.", 403);
+
+  if (url.pathname === ACCESSO_ADMIN && request.method === "POST") {
+    let modulo;
+    try { modulo = await request.formData(); } catch { return testo("Richiesta non valida.", 400); }
+    const password = modulo.get("password");
+    if (typeof password !== "string" || !(await passwordGiusta(password, segreto))) {
+      await new Promise((fatto) => setTimeout(fatto, 1000)); // rallenta chi prova a indovinare
+      return paginaAccesso(ADMIN, true, LOGIN_ADMIN);
+    }
+    const scadenza = String(Math.floor(Date.now() / 1000) + DURATA_ADMIN);
+    const valore = scadenza + "." + (await firma(segreto, "sessione-admin:" + scadenza));
+    return reindirizza(ADMIN, cookieAdmin(valore, DURATA_ADMIN));
+  }
+  if (url.pathname === USCITA_ADMIN && request.method === "POST") return reindirizza(ADMIN, cookieAdmin("", 0));
+
+  if (!(await cookieValido(request, segreto, COOKIE_ADMIN, "sessione-admin:"))) {
+    // Le API e i file non mostrano la pagina di accesso: rispondono solo 401.
+    const pagina = lettura && /^\/admin(\/|\/index(\.html)?|\/accedi)?$/.test(url.pathname);
+    return pagina ? paginaAccesso(ADMIN, false, LOGIN_ADMIN) : testo("Accesso richiesto.", 401);
+  }
+  if (url.pathname === "/admin" || url.pathname === ACCESSO_ADMIN) return Response.redirect(url.origin + ADMIN, 303);
+
+  const origineRisposta = await next();
+  const risposta = new Response(origineRisposta.body, origineRisposta);
+  risposta.headers.set("Cache-Control", "no-store, no-transform");
+  risposta.headers.set("X-Robots-Tag", "noindex, nofollow");
+  risposta.headers.set("X-Content-Type-Options", "nosniff");
+  risposta.headers.set("Referrer-Policy", "same-origin");
+  risposta.headers.set("Content-Security-Policy", "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; " +
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+  return risposta;
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
+  const url = new URL(request.url);
+  if (riservato(url.pathname)) return testo("Non trovato.", 404);
+  if (zonaAdmin(url.pathname)) return amministrazione(context, url);
+
   const segreto = env.QUIZ_PASSWORD;
   if (!segreto) return testo("Sito non disponibile: accesso non configurato.", 503);
 
-  const url = new URL(request.url);
+  if (pubblico(request.method, url.pathname)) {
+    const aperta = await next();
+    const copia = new Response(aperta.body, aperta);
+    copia.headers.set("X-Robots-Tag", "noindex, nofollow");
+    copia.headers.set("X-Content-Type-Options", "nosniff");
+    return copia;
+  }
 
   if (url.pathname === ACCESSO && request.method === "POST") {
     let modulo;

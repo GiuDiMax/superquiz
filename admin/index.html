@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Amministrazione · Christmas Superquiz</title>
+<meta name="theme-color" content="#0b4351">
+<link rel="icon" href="/risorse/img/trofeo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="/risorse/stile.css">
+<style>
+body{display:block;padding:44px 12px 40px}
+.pagina{width:min(1280px,100%);margin:0 auto}
+header{flex-wrap:wrap;justify-content:space-between;margin-bottom:16px}
+h1{font-size:clamp(30px,8vw,48px)}
+.barra{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.barra .btn{min-height:56px}
+.scheda{background:var(--panna);color:var(--inchiostro);border-radius:24px;padding:16px 12px 20px;box-shadow:0 24px 60px rgba(3,24,30,.55)}
+.testa{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h2{font:400 28px/1.15 var(--titoli)}
+.riepilogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px}
+.riepilogo div{display:flex;flex-direction:column-reverse;background:var(--sabbia);border-radius:14px;padding:8px 10px;text-align:center}
+.riepilogo dt{font-size:14px;font-weight:800;line-height:1.25}
+.riepilogo dd{font:400 32px/1.1 var(--titoli)}
+#messaggio{font-weight:800;margin-bottom:10px}
+#messaggio:empty{display:none}
+#messaggio.errore{color:var(--no)}
+.tabella{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:8px 5px;text-align:left;border-bottom:1px solid #d8c69a;vertical-align:middle}
+th button{display:block;width:100%;min-height:44px;background:none;padding:0;text-align:left;font-weight:800;font-size:14px}
+th[aria-sort=ascending] button::after{content:" ▲"}
+th[aria-sort=descending] button::after{content:" ▼"}
+td.voto{text-align:center;font:400 21px/1 var(--titoli)}
+td.sino{font-weight:800}
+td.chi{font-weight:800}
+td.chi,td.testo{overflow-wrap:anywhere}
+td a{color:inherit;font-weight:800;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.elimina{min-height:44px;font-size:15px;padding:6px 12px}
+.ordina{display:none}
+.ordina select{min-height:48px;border:2px solid #8a774c;border-radius:12px;background:#fff;color:var(--inchiostro);padding:0 8px;font-size:17px;max-width:100%;flex:1;min-width:0}
+.fondo-pagina{margin-top:20px;text-align:center}
+dialog{width:min(440px,calc(100vw - 24px));padding:22px 18px}
+dialog h2{margin-bottom:10px}
+dialog p{font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+@media (min-width:1101px){
+  td.chi{min-width:110px}
+  td.testo{min-width:110px}
+}
+@media (max-width:1100px){
+  header .btn span{position:static;width:auto;height:auto;clip-path:none}
+  .barra .btn{flex:1 1 100%}
+  .ordina{display:flex;width:100%;gap:8px;align-items:center;font-weight:800}
+  .ordina .btn{min-height:48px}
+  table,tbody{display:block}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;background:#fff;border-radius:16px;padding:10px;margin-bottom:10px}
+  td{display:block;border:0;padding:0;min-width:0;grid-column:1/-1}
+  td.chi{font-size:20px}
+  td.voto{grid-column:span 2;background:var(--sabbia);border-radius:10px;padding:6px 0}
+  td.voto::before{content:attr(data-breve);display:block;font:800 11px/1.4 var(--testo)}
+  td.sino{grid-column:span 5}
+  td.sino::before,td.testo::before{content:attr(data-breve) ": ";font-weight:500}
+  td.testo:empty{display:none}
+  td.data{font-size:14px}
+  .elimina{width:100%}
+}
+</style>
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+<div class="raggi" aria-hidden="true"></div>
+<div class="natale" aria-hidden="true"><i class="neve"></i><i class="neve lenta"></i><i class="luci"></i></div>
+
+<main class="pagina">
+  <header>
+    <h1>Amministrazione</h1>
+    <form method="post" action="/admin/esci"><button class="btn scuro" type="submit">Esci</button></form>
+  </header>
+
+  <div class="barra">
+    <a class="btn giallo" id="pdf" href="/admin/soluzioni.pdf" download="soluzioni.pdf">Scarica le soluzioni (PDF)</a>
+    <button class="btn" id="csv" type="button" disabled>Scarica CSV</button>
+    <button class="btn" id="aggiorna" type="button">Aggiorna elenco</button>
+  </div>
+
+  <section class="scheda" aria-labelledby="titolo-elenco">
+    <div class="testa">
+      <h2 id="titolo-elenco">Iscrizioni: <span id="totale">…</span></h2>
+      <div class="ordina">
+        <label for="colonna">Ordina</label>
+        <select id="colonna"></select>
+        <button class="btn" id="verso" type="button" aria-label="Inverti l'ordine">↑↓</button>
+      </div>
+    </div>
+    <dl class="riepilogo" id="riepilogo"></dl>
+    <p id="messaggio" role="status"></p>
+    <div class="tabella">
+      <table>
+        <thead><tr id="intestazioni"></tr></thead>
+        <tbody id="righe"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="fondo-pagina"><button class="btn no" id="tutte" type="button" disabled>Cancella tutte</button></p>
+</main>
+
+<dialog id="domanda" aria-labelledby="domanda-titolo">
+  <h2 id="domanda-titolo"></h2>
+  <p id="domanda-testo"></p>
+  <form method="dialog" class="scelte">
+    <button class="btn" value="">Annulla</button>
+    <button class="btn no" id="domanda-si" value="si"></button>
+  </form>
+</dialog>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
    SALVATAGGIO (localStorage)
      superquiz.squadre        squadre, punteggi totali, ultime azioni
+     superquiz.nuvola         a che punto è il salvataggio online (risorse/nuvola.js,
+                              caricato da avvia(): porta tutto su un database)
      superquiz.gioco.<nome>   stato di un singolo gioco. Contiene sempre:
         usate   { idCella: { esiti: { idSquadra: { giusta, delta } }, ...campi tuoi } }
         aperta  null oppure { id, mostra, ...campi tuoi }: il popup aperto
@@ -91,14 +93,20 @@ function immagine(figura, genitore, src) {
 }
 
 /* ---------- Lettura sicura: da qualsiasi contenuto a uno stato valido ---------- */
+/* Nomi di partenza, nello stesso ordine degli avatar (volpe, polpo, leone renna, gufo):
+   si cambiano cliccandoci sopra nel pannello squadre. */
+var NOMI = ["Le Volpi Scintillanti", "I Polpi al Torrone", "I Leoni Renna", "I Gufi del Panettone"];
+function nomeBase(t) { return NOMI[t.colore] || "Squadra " + String(t.id).slice(1); }
 function nuoveSquadre() {
   var r = [];
-  for (var i = 0; i < NUM_SQUADRE; i++) r.push({ id: "s" + (i + 1), nome: "Squadra " + (i + 1), punti: 0, colore: i });
+  for (var i = 0; i < NUM_SQUADRE; i++) r.push({ id: "s" + (i + 1), nome: NOMI[i], punti: 0, colore: i });
   return r;
 }
 function pulisciSquadra(t) {
   if (!oggetto(t) || typeof t.id !== "string" || !/^s\d{1,9}$/.test(t.id)) return null;
-  return { id: t.id, nome: typeof t.nome === "string" ? t.nome.slice(0, 24) : "", punti: numero(t.punti) ? limita(t.punti) : 0, colore: COLORI[t.colore] ? +t.colore : 0 };
+  var r = { id: t.id, nome: typeof t.nome === "string" ? t.nome.slice(0, 24) : "", punti: numero(t.punti) ? limita(t.punti) : 0, colore: COLORI[t.colore] ? +t.colore : 0 };
+  if (/^Squadra \d+$/.test(r.nome)) r.nome = nomeBase(r);
+  return r;
 }
 /* Le squadre sono sempre quattro: di un salvataggio vecchio restano le prime quattro,
    quelle che mancano si aggiungono con un colore (e un avatar) non ancora usato. */
@@ -161,7 +169,7 @@ function leggi(chiave) {
 function scrivi(chiave, valore) {
   var testo = JSON.stringify(valore);
   if (testo === noto[chiave]) return;
-  try { localStorage.setItem(chiave, testo); noto[chiave] = testo; }
+  try { localStorage.setItem(chiave, testo); noto[chiave] = testo; segnaModifica(); }
   catch (e) {
     if (!soloMemoria || !scrivi.avvisato) { scrivi.avvisato = true; avvisa("Attenzione: il browser non permette di salvare. Non ricaricare la pagina."); }
     soloMemoria = true;
@@ -204,7 +212,55 @@ function sincronizza() {
   Object.keys(giochi).forEach(function (n) {
     if (cambiato(PREFISSO + n)) { giochi[n] = completa(n, pulisciGioco(leggi(PREFISSO + n))); diverso = true; }
   });
-  if (diverso) { disegnaSquadre(); notifica(true); }
+  if (diverso) { quieto = Date.now() + 1000; disegnaSquadre(); notifica(true); }
+}
+
+/* ---------- Salvataggio online: la parte che serve a risorse/nuvola.js ----------
+   Contano solo le modifiche fatte da chi gioca: quello che la pagina scrive da sola
+   all'apertura, o mentre ridisegna dati arrivati da fuori, non va mai mandato online
+   (così un dispositivo nuovo non copre la sessione salvata con lo stato iniziale). */
+var META = "superquiz.nuvola", toccato = false, quieto = 0;
+["pointerdown", "keydown", "click", "input", "change"].forEach(function (tipo) {
+  window.addEventListener(tipo, function () { toccato = true; quieto = 0; }, true);
+});
+function leggiMeta() {
+  var m = null;
+  try { m = JSON.parse(localStorage.getItem(META)); } catch (e) { /* si riparte da zero */ }
+  return oggetto(m) ? m : { rev: 0, sporco: false, n: 0, quando: 0 };
+}
+function scriviMeta(m) { try { localStorage.setItem(META, JSON.stringify(m)); } catch (e) { soloMemoria = true; } }
+function segnaModifica() {
+  if (!toccato || Date.now() < quieto) return;
+  var m = leggiMeta();
+  m.sporco = true; m.n = (m.n || 0) + 1; m.quando = Date.now();
+  scriviMeta(m);
+  window.dispatchEvent(new Event("superquiz:modifica"));
+}
+/* Tutto ciò che è salvato: { chiave: valore }. */
+function chiavi() {
+  var r = {};
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k !== CHIAVE && k.indexOf(PREFISSO) !== 0) continue;
+      try { var v = JSON.parse(localStorage.getItem(k)); if (oggetto(v)) r[k] = v; } catch (e) { /* illeggibile: si salta */ }
+    }
+  } catch (e) { soloMemoria = true; }
+  return r;
+}
+/* Sostituisce il salvataggio con quello arrivato da fuori e ridisegna. Un gioco che là
+   non c'è resta com'è se non è ancora cominciato (conserva il suo ordine di partenza). */
+function applica(nuovo) {
+  var qui = chiavi();
+  try {
+    Object.keys(qui).forEach(function (k) {
+      if (!nuovo[k] && (qui[k].aperta || Object.keys(qui[k].usate || {}).length)) localStorage.removeItem(k);
+    });
+    Object.keys(nuovo).forEach(function (k) {
+      if (k === CHIAVE || k.indexOf(PREFISSO) === 0) localStorage.setItem(k, JSON.stringify(nuovo[k]));
+    });
+  } catch (e) { soloMemoria = true; }
+  sincronizza();
 }
 function notifica(esterna) {
   aggiornaPunti();
@@ -215,7 +271,7 @@ function fatto(ridisegna) { salva(); if (ridisegna) disegnaSquadre(); notifica(f
 
 /* ---------- Regole ---------- */
 function squadra(id) { return stato.squadre.find(function (t) { return t.id === id; }); }
-function nomeDi(t) { return t.nome.trim() || "Squadra " + t.id.slice(1); }
+function nomeDi(t) { return t.nome.trim() || nomeBase(t); }
 function cambia(t, delta) { if (t) t.punti = limita(t.punti + delta); }
 function ricorda(v) { stato.storia.push(v); if (stato.storia.length > MAX_STORIA) stato.storia.shift(); }
 function variazione(valore, giusta) { return giusta ? valore : -Math.round(valore * PENALITA); }
@@ -465,6 +521,7 @@ function avvia(opz) {
   disegnaSquadre();
   fatto();
   window.addEventListener("storage", sincronizza);
+  document.body.appendChild(el("script")).src = "risorse/nuvola.js";
   window.addEventListener("pageshow", sincronizza);
   window.addEventListener("focus", sincronizza);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) sincronizza(); });
@@ -474,7 +531,8 @@ return {
   avvia: avvia, gioco: gioco, squadre: function () { return stato.squadre; }, nomeDi: nomeDi, salva: salva,
   assegna: assegna, correggi: correggi, rimetti: rimetti, variazione: variazione,
   apri: apri, chiudi: chiudi, preparaFinestra: preparaFinestra, avvisa: avvisa,
-  el: el, bottone: bottone, immagine: immagine, conSegno: conSegno, leggibile: leggibile,
-  COLORI: COLORI, ICONE: ICONE, calmo: calmo
+  nomeBase: nomeBase, el: el, bottone: bottone, immagine: immagine, conSegno: conSegno, leggibile: leggibile,
+  COLORI: COLORI, ICONE: ICONE, calmo: calmo,
+  nuvola: { meta: leggiMeta, scriviMeta: scriviMeta, chiavi: chiavi, applica: applica, disponibile: function () { return !soloMemoria; } }
 };
 })();

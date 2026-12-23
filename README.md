@@ -1,6 +1,6 @@
 # Christmas Superquiz
 
-Quiz a squadre per feste: quattro giochi, punteggi in comune.
+Quiz a squadre per feste: cinque giochi (l’ultimo è Il Cenone dei Campioni, tra le due squadre in testa), punteggi in comune.
 
 ## Aprire in locale
 
@@ -18,10 +18,11 @@ Apri il file con un editor di testo (anche Blocco note), salva e ricarica la pag
 
 | File | Contenuto |
 |---|---|
-| `risorse/domande.js` | Il tabellone |
-| `risorse/brani.js` | Brani Spotify |
-| `risorse/film.js` | Quale dei due? |
-| `risorse/canzoni.js` | Indovina il brano |
+| `risorse/domande.js` | La Tombolona del Sapere |
+| `risorse/brani.js` | Jingle Bomb! |
+| `risorse/film.js` | Pandoro o Panettone? |
+| `risorse/canzoni.js` | La Sarabanda sotto l’Albero |
+| `risorse/finale-canzoni.js`, `risorse/finale-film.js` | Il Cenone dei Campioni (le regole del punteggio sono in cima a `gioco5.html`) |
 
 - Cambia solo ciò che sta tra virgolette; dentro un testo le virgolette si scrivono `\"`.
 - Non cambiare gli `id`: servono a ricordare le caselle già giocate.
@@ -35,5 +36,12 @@ Squadre e punteggi restano salvati nel browser; per ricominciare usa **Reset**.
 - Pubblica con Wrangler da questa cartella, così viene inclusa `functions/`. Il caricamento trascinando i file nel pannello web **non** attiva la password.
 - Cambiando la password, tutti devono accedere di nuovo. L'accesso dura circa 30 giorni.
 - Prima di pubblicare controlla che nella cartella non ci siano file privati.
+
+## Pannello /admin
+
+Elenco delle iscrizioni (con CSV e cancellazione) e PDF delle soluzioni (`admin/soluzioni.pdf`).
+Ha una password propria, il segreto `ADMIN_PASSWORD`, diversa da quella del quiz: se manca (o è uguale) il pannello resta chiuso.
+La tabella già creata va aggiornata una volta, prima di pubblicare: `npx wrangler d1 execute superquiz --remote --file strumenti/migrazione-iscrizioni-2.sql`.
+Dopo la serata usa **Cancella tutte**, come promesso nella nota privacy.
 
 Dati e locandine dei film: TMDB (questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB). Voti: IMDb. Oscar: Wikidata e Wikipedia.

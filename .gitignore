@@ -9,6 +9,8 @@ secrets*
 
 # Strumenti
 .wrangler/
+# Elenco iscritti (dati personali)
+privato/
 node_modules/
 .claude/
 
@@ -26,3 +28,4 @@ desktop.ini
 # Audio di M-Live: resta solo sul PC
 risorse/audio/domenica-bestiale.mp3
 risorse/audio/yes-i-know-my-way/
+risorse/audio/finale/

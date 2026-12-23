@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Iscriviti · Christmas Superquiz</title>
+<meta name="theme-color" content="#0b4351">
+<!-- Pagina pubblica: i file che usa vanno elencati in functions/_middleware.js. -->
+<link rel="icon" href="risorse/img/trofeo.webp">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="risorse/stile.css">
+<style>
+body{display:block;padding:44px 14px 40px;overflow-x:clip}
+.pagina{width:min(520px,100%);margin:0 auto}
+header{display:block;text-align:center;margin-bottom:6px}
+.cima{display:flex;justify-content:center;align-items:flex-end;gap:14px}
+.cima img{height:auto;filter:drop-shadow(0 8px 8px rgba(3,24,30,.4))}
+.cima .lato{width:72px;animation:ondeggia 4.8s ease-in-out infinite}
+.cima .lato:last-child{animation-delay:-2.4s}
+.cima .coppa{width:112px;animation:dondola 5s ease-in-out infinite}
+h1{font-size:clamp(34px,11vw,54px);margin:8px 0 10px;text-wrap:balance}
+header p{font-size:19px;font-weight:700;line-height:1.35}
+.serata{margin-top:14px;background:var(--panna);color:var(--inchiostro);border:4px dashed #d8372a;border-radius:20px;padding:12px 14px;text-align:center}
+.serata p{font-size:16px;font-weight:700;line-height:1.35;margin-top:4px}
+.serata .quando{font:400 25px/1.2 var(--titoli);color:#a52a1b;margin:0;text-wrap:balance}
+.serata .quando strong{font-weight:400}
+#fatto .serata{margin-bottom:14px;background:#fff}
+#fatto .serata p{margin-bottom:0;background:none}
+.voti.sino{grid-template-columns:repeat(2,minmax(0,1fr))}
+.voti.sino span{font-size:25px}
+.cena .tessera{--sfondo:#f6e7c2}
+.cena .nota{clear:both;font-size:15px;font-weight:700;line-height:1.35;margin-bottom:10px}
+.cena .campo{margin:14px 0 0}
+textarea{width:100%;min-height:96px;border:2px solid #8a774c;border-radius:14px;background:#fff;color:var(--inchiostro);padding:10px 14px;font:inherit;font-size:19px;resize:vertical}
+/* Le mascotte spuntano dal bordo della scheda */
+.mascotte{display:flex;justify-content:space-around;align-items:flex-end;position:relative;z-index:1;margin:14px 4px -14px;pointer-events:none}
+.mascotte img{width:18%;max-width:80px;height:auto;animation:saltella 3s ease-in-out infinite;filter:drop-shadow(0 5px 4px rgba(3,24,30,.35))}
+.mascotte img:nth-child(2){animation-delay:-2.4s}.mascotte img:nth-child(3){animation-delay:-1.8s}
+.mascotte img:nth-child(4){animation-delay:-1.2s}.mascotte img:nth-child(5){animation-delay:-.6s}
+@keyframes saltella{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-10px) rotate(-5deg)}88%{transform:translateY(0) rotate(3deg)}}
+.scheda{position:relative;background:var(--panna);color:var(--inchiostro);border-radius:26px;padding:34px 14px 26px;box-shadow:0 24px 60px rgba(3,24,30,.55)}
+/* Nastro di zucchero in cima alla scheda */
+.scheda::before{content:"";position:absolute;inset:0 0 auto;height:16px;border-radius:26px 26px 0 0;
+  background:repeating-linear-gradient(-45deg,#d8372a 0 14px,#fff 14px 28px)}
+.campo{margin-bottom:18px}
+.campo label{display:block;font-weight:800;font-size:19px;margin-bottom:6px}
+.campo input{width:100%;min-height:56px;border:2px solid #8a774c;border-radius:14px;background:#fff;color:var(--inchiostro);padding:0 14px;font-size:20px}
+.aiuto{font-size:15px;line-height:1.35;margin-top:6px}
+h2{font:400 28px/1.15 var(--titoli);margin:26px 0 4px}
+.titoletto{display:flex;align-items:center;gap:10px}
+.titoletto img{width:44px;height:auto;flex:none}
+fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
+.tessera{background:var(--sfondo);border-radius:20px;padding:10px 10px 14px;box-shadow:inset 0 -6px 0 rgba(16,39,46,.18),inset 0 3px 0 rgba(255,255,255,.45)}
+legend{float:left;width:100%;display:flex;align-items:center;gap:10px;font:400 23px/1.1 var(--titoli);padding:0;margin-bottom:8px}
+legend img{width:56px;height:56px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 3px rgba(16,39,46,.3))}
+legend .nome-categoria{flex:1;min-width:0}
+legend .parola{font:800 14px/1 var(--testo);background:var(--panna);border-radius:999px;padding:6px 10px}
+legend .parola:empty{display:none}
+fieldset.scelto legend img{animation:evviva .6s var(--molla)}
+@keyframes evviva{40%{transform:scale(1.3) rotate(-10deg)}70%{transform:rotate(8deg)}}
+.voti{clear:both;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.voti label{position:relative;display:block}
+.voti input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.voti span{display:grid;place-items:center;min-height:58px;border-radius:16px;border:3px solid transparent;background:var(--panna);
+  font:400 30px/1 var(--titoli);pointer-events:none;box-shadow:0 4px 0 rgba(4,28,35,.3);transition:transform .14s,background .14s}
+.voti input:checked+span{background:var(--inchiostro);color:var(--giallo);border-color:#fff;transform:translateY(-3px) scale(1.04);box-shadow:0 7px 0 rgba(4,28,35,.35)}
+.voti input:focus-visible+span{outline:4px solid var(--inchiostro);outline-offset:2px}
+.privacy{margin-top:24px;background:#f6e7c2;border-radius:16px;padding:14px}
+.privacy p{font-size:15px;line-height:1.45}
+.privacy label{display:flex;align-items:flex-start;gap:12px;margin-top:12px;font-weight:800;line-height:1.35;min-height:44px;cursor:pointer}
+.privacy input{width:28px;height:28px;flex:none;accent-color:var(--ok)}
+.invia{width:100%;min-height:68px;margin-top:22px;font:400 28px/1 var(--titoli);border-radius:18px;position:relative;overflow:hidden}
+.invia img{width:36px;height:auto}
+.invia::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-100%);animation:luccica 4.5s ease-in-out 1s infinite}
+@keyframes luccica{45%,100%{transform:translateX(100%)}}
+#errore{margin-top:16px;color:var(--no);font-weight:800;text-align:center}
+#errore:empty{display:none}
+.trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#fatto{text-align:center;padding:34px 16px 30px;margin-top:20px;animation:arriva .55s var(--molla);background:var(--panna)}
+#fatto .regali{width:250px;height:250px;object-fit:contain;padding:44px 50px 38px;background:url("risorse/img/coriandoli.webp") center/contain no-repeat;animation:evviva 1.4s var(--molla) 2}
+#fatto h2{font-size:52px;color:#b8301f;margin:8px 0 12px;outline:0;text-shadow:0 3px 0 #fff}
+#fatto p{font-size:19px;line-height:1.45;margin-bottom:12px;background:rgba(255,245,222,.9);border-radius:12px}
+#fatto .festa{margin:8px 0 14px}
+#fatto .btn{margin-top:8px;min-height:56px}
+.coriandolo{position:fixed;top:-20px;width:10px;height:16px;z-index:5;pointer-events:none;animation:cade linear forwards}
+@keyframes cade{to{transform:translate3d(var(--dx),110vh,0) rotate(720deg)}}
+noscript p{margin-bottom:16px;font-weight:800;text-align:center}
+</style>
+</head>
+<body>
+<div class="raggi" aria-hidden="true"></div>
+<div class="natale" aria-hidden="true"><i class="neve"></i><i class="neve lenta"></i><i class="luci"></i></div>
+
+<main class="pagina">
+  <header>
+    <div class="cima" aria-hidden="true">
+      <img class="lato" src="risorse/img/natale-albero.webp" alt="" width="72" height="104">
+      <img class="coppa" src="risorse/img/trofeo.webp" alt="" width="112" height="114">
+      <img class="lato" src="risorse/img/natale-pupazzo.webp" alt="" width="72" height="94">
+    </div>
+    <h1>Christmas Superquiz</h1>
+    <p id="intro">Iscriviti alla serata: bastano pochi secondi.</p>
+    <div class="serata" id="serata">
+      <p class="quando"><strong>Sabato 26 dicembre, ore 20:30, a Capurso.</strong></p>
+      <p>Il luogo preciso verrà comunicato in seguito.</p>
+      <p>Per l’eventuale buffet sarà chiesta una quota di rimborso.</p>
+    </div>
+  </header>
+
+  <noscript><p>Per inviare l'iscrizione devi attivare JavaScript.</p></noscript>
+
+  <div class="mascotte" id="mascotte" aria-hidden="true"><img src="risorse/img/avatar-1.webp" alt="" width="80" height="100"><img src="risorse/img/avatar-2.webp" alt="" width="80" height="100"><img src="risorse/img/avatar-3.webp" alt="" width="80" height="100"><img src="risorse/img/avatar-4.webp" alt="" width="80" height="100"><img src="risorse/img/avatar-5.webp" alt="" width="80" height="100"></div>
+
+  <form class="scheda" id="modulo">
+    <div class="campo">
+      <label for="nome">Il tuo nome</label>
+      <input id="nome" name="nome" type="text" autocomplete="name" autocapitalize="words" minlength="2" maxlength="60" required>
+    </div>
+    <div class="campo">
+      <label for="telefono">Numero di telefono</label>
+      <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" value="+39 " aria-describedby="aiuto-telefono" required>
+      <p class="aiuto" id="aiuto-telefono">Il prefisso +39 è già inserito: cambialo se il tuo numero non è italiano.</p>
+    </div>
+
+    <h2 class="titoletto"><img src="risorse/img/natale-agrifoglio.webp" alt="" width="44" height="38">Quanto ti senti forte?</h2>
+    <p class="aiuto">Per ogni categoria scegli un voto: 1 = poco, 4 = fortissimo.</p>
+    <div id="categorie"></div>
+
+    <div class="cena">
+      <h2 class="titoletto"><img src="risorse/img/natale-agrifoglio.webp" alt="" width="44" height="38">La cena</h2>
+      <fieldset><div class="tessera"><legend>Vuoi mangiare?</legend><p class="nota">Per l’eventuale buffet sarà chiesta una quota di rimborso.</p><div class="voti sino"><label><input type="radio" name="mangia" value="si" required><span>Sì</span></label><label><input type="radio" name="mangia" value="no" required><span>No</span></label></div></div></fieldset>
+      <fieldset><div class="tessera"><legend>Porterai qualcosa da casa?</legend><div class="voti sino"><label><input type="radio" name="porta" value="si" required><span>Sì</span></label><label><input type="radio" name="porta" value="no" required><span>No</span></label></div></div></fieldset>
+      <div class="campo" id="campo-cosa" hidden>
+        <label for="cosa_porta">Cosa porti?</label>
+        <input id="cosa_porta" name="cosa_porta" type="text" maxlength="100" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="necessita">Intolleranze, allergie o altre necessità</label>
+        <textarea id="necessita" name="necessita" maxlength="300" rows="3" aria-describedby="aiuto-necessita"></textarea>
+        <p class="aiuto" id="aiuto-necessita">Facoltativo.</p>
+      </div>
+    </div>
+
+    <div class="trappola" aria-hidden="true">
+      <label>Lascia vuoto questo campo <input name="renna_extra" type="text" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <div class="privacy">
+      <p><strong>Privacy.</strong> Nome, numero di telefono e voti sono usati solo dall'organizzatore per formare le squadre della serata. Le indicazioni alimentari (se mangi, cosa porti, intolleranze, allergie o altre necessità) servono solo a organizzare la cena. Dopo la serata viene tutto cancellato.</p>
+      <label><input name="consenso" type="checkbox" required><span>Acconsento all'uso dei miei dati, comprese le eventuali indicazioni su intolleranze o allergie, per formare le squadre e organizzare la cena.</span></label>
+    </div>
+
+    <p id="errore" role="alert"></p>
+    <button class="btn giallo invia" id="invia" type="submit"><img src="risorse/img/natale-regali.webp" alt="" width="36" height="47"><span>Iscrivimi</span></button>
+  </form>
+
+  <section class="scheda" id="fatto" aria-labelledby="fatto-titolo" hidden>
+    <img class="regali" src="risorse/img/natale-regali.webp" alt="" width="130" height="168">
+    <h2 id="fatto-titolo" tabindex="-1">Ci sei!</h2>
+    <p id="fatto-testo"></p>
+    <div class="serata">
+      <p class="quando"><strong>Sabato 26 dicembre, ore 20:30, a Capurso.</strong></p>
+      <p>Il luogo preciso verrà comunicato in seguito.</p>
+      <p>Per l’eventuale buffet sarà chiesta una quota di rimborso.</p>
+    </div>
+    <div class="mascotte festa" aria-hidden="true"><img src="risorse/img/avatar-1.webp" alt="" width="80" height="100"><img src="risorse/img/avatar-2.webp" alt="" width="80" height="100"><img src="risorse/img/avatar-3.webp" alt="" width="80" height="100"><img src="risorse/img/avatar-4.webp" alt="" width="80" height="100"><img src="risorse/img/avatar-5.webp" alt="" width="80" height="100"></div>
+    <p>Hai sbagliato qualcosa? Invia di nuovo con lo stesso numero: l'iscrizione viene aggiornata.</p>
+    <button class="btn" id="modifica" type="button">Modifica le risposte</button>
+  </section>
+</main>
+
+<script>
+(function () {
+"use strict";
+var categorie = [
+  ["film", "Film", "film", "#ffc43d"], ["musica", "Musica", "musica", "#6fd98f"], ["letteratura", "Letteratura", "letteratura", "#ff9a80"],
+  ["italia", "Italia", "italia", "#5cc8e8"], ["cultura_generale", "Cultura generale", "cultura", "#c9b6f5"]
+];
+var parole = ["poco", "abbastanza", "molto", "fortissimo"];
+var $ = function (id) { return document.getElementById(id); };
+var etichetta = $("invia").querySelector("span");
+var modulo = $("modulo"), errore = $("errore"), invia = $("invia"), telefono = $("telefono");
+
+categorie.forEach(function (c) {
+  var gruppo = document.createElement("fieldset");
+  gruppo.innerHTML = '<div class="tessera"><legend><img src="risorse/img/' + c[2] + '.webp" alt="" width="56" height="56"><span class="nome-categoria">' + c[1] + '</span><span class="parola" aria-hidden="true"></span></legend><div class="voti">' +
+    parole.map(function (p, i) {
+      var v = i + 1;
+      return '<label><input type="radio" name="' + c[0] + '" value="' + v + '" aria-label="' + v + ", " + p + '" required><span aria-hidden="true">' + v + "</span></label>";
+    }).join("") + "</div></div>";
+  gruppo.style.setProperty("--sfondo", c[3]);
+  gruppo.addEventListener("change", function (e) {
+    gruppo.querySelector(".parola").textContent = parole[e.target.value - 1];
+    gruppo.classList.remove("scelto"); void gruppo.offsetWidth; gruppo.classList.add("scelto");
+  });
+  $("categorie").appendChild(gruppo);
+});
+
+modulo.addEventListener("change", function (e) {
+  if (e.target.name === "porta") $("campo-cosa").hidden = e.target.value !== "si";
+});
+/* Dopo "indietro" il browser può ricordare la scelta: il campo deve seguirla. */
+window.addEventListener("pageshow", function () { $("campo-cosa").hidden = modulo.elements.porta.value !== "si"; });
+
+function controllaTelefono() {
+  var cifre = telefono.value.replace(/\D/g, "").replace(/^(00)?39/, "");
+  telefono.setCustomValidity(cifre.length < 6 ? "Scrivi il tuo numero di telefono dopo il prefisso." :
+    /[^\d\s+().\/-]/.test(telefono.value) ? "Nel numero usa solo cifre e spazi." : "");
+}
+telefono.addEventListener("input", controllaTelefono);
+controllaTelefono();
+
+/* Pioggia di coriandoli, solo per chi non ha chiesto meno animazioni. */
+function festeggia() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var colori = ["#e5402c", "#ffcb3d", "#43b566", "#5ccbf2", "#fff"];
+  for (var i = 0; i < 60; i++) {
+    var p = document.createElement("i");
+    p.className = "coriandolo";
+    p.setAttribute("aria-hidden", "true");
+    p.style.cssText = "left:" + Math.random() * 96 + "%;background:" + colori[i % colori.length] + ";--dx:" + (Math.random() * 80 - 40) +
+      "px;animation-duration:" + (2 + Math.random() * 2) + "s;animation-delay:" + Math.random() * .8 + "s";
+    p.addEventListener("animationend", function () { this.remove(); });
+    document.body.appendChild(p);
+  }
+}
+
+modulo.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = modulo.elements;
+  var dati = { nome: f.nome.value, telefono: f.telefono.value, consenso: f.consenso.checked, renna_extra: f.renna_extra.value };
+  categorie.forEach(function (c) { dati[c[0]] = Number(f[c[0]].value); });
+  dati.mangia = f.mangia.value === "si";
+  dati.porta = f.porta.value === "si";
+  dati.cosa_porta = dati.porta ? f.cosa_porta.value : "";
+  dati.necessita = f.necessita.value;
+  errore.textContent = "";
+  invia.disabled = true;
+  etichetta.textContent = "Invio in corso…";
+
+  var stop = new AbortController(), tempo = setTimeout(function () { stop.abort(); }, 15000);
+  fetch("/api/iscrizioni", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dati), signal: stop.signal })
+    .then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (esito) {
+        if (!r.ok || !esito.ok) { errore.textContent = esito.errore || "Invio non riuscito. Riprova tra poco."; return; }
+        $("fatto-testo").textContent = "Grazie " + dati.nome.trim() + ", la tua iscrizione è arrivata. Ci vediamo alla serata!";
+        modulo.hidden = true; $("intro").hidden = true; $("serata").hidden = true; $("mascotte").hidden = true; $("fatto").hidden = false;
+        festeggia();
+        window.scrollTo(0, 0);
+        $("fatto-titolo").focus({ preventScroll: true });
+      });
+    })
+    .catch(function () { errore.textContent = "Connessione assente o troppo lenta. Riprova."; })
+    .then(function () { clearTimeout(tempo); invia.disabled = false; etichetta.textContent = "Iscrivimi"; });
+});
+
+$("modifica").addEventListener("click", function () {
+  $("fatto").hidden = true; modulo.hidden = false; $("intro").hidden = false; $("serata").hidden = false; $("mascotte").hidden = false;
+  $("nome").focus();
+});
+})();
+</script>
+</body>
+</html>

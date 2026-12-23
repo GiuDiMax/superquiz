@@ -9,31 +9,47 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <link rel="stylesheet" href="risorse/stile.css">
 <style>
-#giochi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.3vw,24px);min-height:0}
-.gioco{border-radius:28px;min-width:0;min-height:0;display:flex;flex-direction:column;padding:clamp(16px,2.2vw,40px)}
+#giochi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr)) minmax(0,.56fr);gap:clamp(10px,1.3vw,24px);min-height:0}
+/* Scheda: numero, testi (con lo stato a pillola) e figura, tutti centrati in verticale.
+   Sotto resta sempre più spazio: la scheda ha un'ombra interna di 12px. */
+.gioco{border-radius:28px;min-width:0;min-height:0}
 .gioco h2{font:400 clamp(20px,min(2.4vw,4.6vh),56px)/1.05 var(--titoli);text-wrap:balance}
-.gioco p{font-size:clamp(14px,min(1.4vw,2.6vh),25px);line-height:1.3;font-weight:700}
-a.gioco{position:relative;overflow:hidden;background:var(--sfondo);color:var(--inchiostro);text-decoration:none;display:grid;grid-template-columns:auto minmax(0,1fr) 36%;grid-template-rows:auto auto minmax(min-content,1fr);gap:6px clamp(10px,1.4vw,26px);
+.gioco p{font-size:clamp(14px,min(1.4vw,2.4vh),25px);line-height:1.25;font-weight:700}
+a.gioco{position:relative;overflow:hidden;background:var(--sfondo);color:var(--inchiostro);text-decoration:none;display:grid;grid-template-columns:auto minmax(0,1fr) 30%;grid-template-rows:minmax(0,1fr);align-items:center;gap:0 clamp(12px,1.5vw,28px);
+  padding:clamp(10px,2vh,32px) clamp(16px,1.8vw,36px) clamp(22px,3vh,42px);
   box-shadow:inset 0 -12px 0 rgba(16,39,46,.2),inset 0 4px 0 rgba(255,255,255,.45);animation:arriva .55s var(--molla) backwards;transition:transform .2s var(--molla),filter .2s}
 a.gioco:nth-child(2){animation-delay:.08s}a.gioco:nth-child(3){animation-delay:.16s}a.gioco:nth-child(4){animation-delay:.24s}
 a.gioco:hover{transform:translateY(-4px);filter:brightness(1.04)}
 a.gioco:active{transform:scale(.985)}
-.gioco>.figura{grid-column:3;grid-row:1/4;position:relative;min-width:0;min-height:0}
+.testi{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(3px,1vh,12px)}
+.gioco>.figura{grid-column:3;grid-row:1;align-self:stretch;position:relative;min-width:0;min-height:0}
 .gioco>.figura img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:dondola 5s ease-in-out infinite;filter:drop-shadow(0 8px 7px rgba(16,39,46,.28))}
-.gioco h2,.gioco>p{grid-column:2;min-width:0}
-.gioco h2{padding-top:.25em}
-.gioco.senza h2,.gioco.senza>p{grid-column:2/-1}
-.fondo{grid-column:1/3;align-self:end;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.numero{grid-column:1;grid-row:1/3;align-self:center;height:clamp(64px,8vw,150px);width:auto;
+.gioco.senza{grid-template-columns:auto minmax(0,1fr)}
+.fondo p{background:var(--panna);color:var(--inchiostro);border-radius:999px;padding:3px 14px}
+.numero{grid-column:1;grid-row:1;height:clamp(56px,min(7vw,15vh),150px);width:auto;
   filter:drop-shadow(0 8px 6px rgba(16,39,46,.35));animation:numero 3.6s ease-in-out infinite;animation-delay:var(--r)}
-@keyframes numero{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-7px) rotate(7deg) scale(1.07)}}
+@keyframes numero{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-5px) rotate(7deg) scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.numero{animation:none}}
+/* Quinto gioco: scheda larga e bassa sotto le altre quattro */
+a.gioco.finale{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) auto minmax(0,22%);padding-top:6px;padding-bottom:20px;color:var(--panna);animation-delay:.32s}
+a.gioco.finale::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,224,138,.32) 50%,transparent 60%);transform:translateX(-100%);animation:luccica 4.5s ease-in-out 1s infinite}
+@keyframes luccica{45%,100%{transform:translateX(100%)}}
+.finale .numero{height:clamp(44px,min(7vw,8vh),120px)}
+.finale .testi{gap:0}
+.finale h2{color:var(--giallo);text-shadow:0 3px 0 rgba(16,39,46,.5)}
+.finale>.fondo{grid-column:3;grid-row:1}
+a.gioco.finale>.figura{grid-column:4}
+a.gioco.finale.senza{grid-template-columns:auto minmax(0,1fr) auto}
+@media (prefers-reduced-motion:reduce){a.gioco.finale::after{display:none}}
 @media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
 @media (max-width:760px){
   #giochi{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
-  a.gioco{grid-template-rows:auto auto auto}
-  a.gioco{grid-template-columns:auto minmax(0,1fr) 34%;padding-top:26px}
-  .gioco>.figura{height:140px;align-self:center}
+  a.gioco{grid-template-columns:auto minmax(0,1fr) 30%;grid-template-rows:auto;padding-top:22px}
+  .gioco>.figura{height:120px;align-self:center}
+  a.gioco.finale{grid-template-columns:auto minmax(0,1fr) 30%;grid-template-rows:auto auto;padding-top:14px}
+  .finale .testi h2{font-size:24px}
+  .finale>.fondo{grid-column:1/3;grid-row:2;justify-self:start;margin-top:8px}
+  a.gioco.finale>.figura{grid-column:3;grid-row:1/3}
   h1{font-size:clamp(24px,7.6vw,40px)}
   #stato{flex:1 1 150px;order:0}
 }
@@ -56,30 +72,47 @@ a.gioco:active{transform:scale(.985)}
   <a class="gioco" href="gioco1.html" style="--sfondo:#ffc43d" aria-labelledby="g1-titolo" aria-describedby="g1-stato">
     <div class="figura" data-img="risorse/img/gioco1.webp" aria-hidden="true"></div>
     <img class="numero" src="risorse/img/numero-1.webp" alt="" style="--r:-1s">
-    <h2 id="g1-titolo">Il tabellone</h2>
-    <p>Cinque categorie, domande da 100 a 500 punti.</p>
-    <div class="fondo"><p id="g1-stato"></p></div>
+    <div class="testi">
+      <h2 id="g1-titolo">La Tombolona del Sapere</h2>
+      <p>Cinque categorie, domande da 100 a 500 punti.</p>
+      <div class="fondo"><p id="g1-stato"></p></div>
+    </div>
   </a>
   <a class="gioco" href="gioco2.html" style="--sfondo:#6fd98f" aria-labelledby="g2-titolo" aria-describedby="g2-stato">
     <div class="figura" data-img="risorse/img/gioco2.webp" aria-hidden="true"></div>
     <img class="numero" src="risorse/img/numero-2.webp" alt="" style="--r:-2s">
-    <h2 id="g2-titolo">Brani Spotify</h2>
-    <p>Scova i brani meno ascoltati, ma evita le bombe.</p>
-    <div class="fondo"><p id="g2-stato"></p></div>
+    <div class="testi">
+      <h2 id="g2-titolo">Jingle Bomb!</h2>
+      <p>Scova i brani meno ascoltati, ma evita le bombe.</p>
+      <div class="fondo"><p id="g2-stato"></p></div>
+    </div>
   </a>
   <a class="gioco" href="gioco3.html" style="--sfondo:#ff7a59" aria-labelledby="g3-titolo" aria-describedby="g3-stato">
     <div class="figura" data-img="risorse/img/gioco3.webp" aria-hidden="true"></div>
     <img class="numero" src="risorse/img/numero-3.webp" alt="" style="--r:-3s">
-    <h2 id="g3-titolo">Quale dei due?</h2>
-    <p>Due film a confronto: scegli quello giusto.</p>
-    <div class="fondo"><p id="g3-stato"></p></div>
+    <div class="testi">
+      <h2 id="g3-titolo">Pandoro o Panettone?</h2>
+      <p>Due film a confronto: scegli quello giusto.</p>
+      <div class="fondo"><p id="g3-stato"></p></div>
+    </div>
   </a>
   <a class="gioco" href="gioco4.html" style="--sfondo:#5cc8e8" aria-labelledby="g4-titolo" aria-describedby="g4-stato">
     <div class="figura" data-img="risorse/img/gioco4.webp" aria-hidden="true"></div>
     <img class="numero" src="risorse/img/numero-4.webp" alt="" style="--r:-4s">
-    <h2 id="g4-titolo">Indovina il brano</h2>
-    <p>Dalla MIDI e dalla multitraccia, a chi si prenota.</p>
-    <div class="fondo"><p id="g4-stato"></p></div>
+    <div class="testi">
+      <h2 id="g4-titolo">La Sarabanda sotto l’Albero</h2>
+      <p>Dalla MIDI e dalla multitraccia, a chi si prenota.</p>
+      <div class="fondo"><p id="g4-stato"></p></div>
+    </div>
+  </a>
+  <a class="gioco finale" href="gioco5.html" style="--sfondo:linear-gradient(100deg,#8e1f18,#c23526 55%,#9c241b)" aria-labelledby="g5-titolo" aria-describedby="g5-stato">
+    <div class="figura" data-img="risorse/img/gioco5.webp" aria-hidden="true"></div>
+    <img class="numero" src="risorse/img/numero-5.webp" alt="" style="--r:-5s" onerror="this.style.visibility='hidden'">
+    <div class="testi">
+      <h2 id="g5-titolo">Il Cenone dei Campioni</h2>
+      <p>Le due squadre migliori, canzoni e film a prenotazione.</p>
+    </div>
+    <div class="fondo"><p id="g5-stato"></p></div>
   </a>
 </main>
 <section id="squadre" aria-label="Squadre e punteggi"></section>
@@ -101,14 +134,22 @@ var elenco = [
   { n: 1, nome: "tabellone", totale: celle.length, cosa: ["domanda", "domande"] },
   { n: 2, nome: "brani", totale: 25, cosa: ["brano", "brani"] },
   { n: 3, nome: "film", totale: 20, cosa: ["sfida", "sfide"] },
-  { n: 4, nome: "sarabanda", totale: 10, cosa: ["canzone", "canzoni"] }
+  { n: 4, nome: "sarabanda", totale: 10, cosa: ["canzone", "canzoni"] },
+  { n: 5, nome: "finale", totale: 10, cosa: ["manche", "manche"] }
 ];
 function aggiorna() {
   elenco.forEach(function (g) {
     var fatte = Object.keys(SQ.gioco(g.nome).usate);
     if (g.n === 1) fatte = fatte.filter(function (id) { return celle.indexOf(id) >= 0; });
+    /* Nella finale una manche conta quando è chiusa: indovinata o con la risposta mostrata. */
+    if (g.n === 5) fatte = fatte.filter(function (id) {
+      var u = SQ.gioco(g.nome).usate[id];
+      return u.svelata || Object.keys(u.esiti).some(function (s) { return u.esiti[s].giusta; });
+    });
     var finito = g.totale > 0 && fatte.length >= g.totale;
-    document.getElementById("g" + g.n + "-stato").textContent = !fatte.length ? "Da giocare" : finito ? "Completato" : fatte.length + " " + g.cosa[fatte.length === 1 ? 0 : 1] + " su " + g.totale;
+    var stato = document.getElementById("g" + g.n + "-stato");
+    stato.textContent = !fatte.length ? "" : finito ? "Completato" : fatte.length + " " + g.cosa[fatte.length === 1 ? 0 : 1] + " su " + g.totale;
+    stato.parentNode.hidden = !fatte.length;      // a gioco non iniziato niente etichetta
   });
 }
 SQ.avvia({ cambio: aggiorna });
