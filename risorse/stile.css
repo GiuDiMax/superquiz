@@ -40,6 +40,9 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(4,28,35,.55)}
 .btn:disabled,.btn[aria-disabled=true]{filter:grayscale(.7);opacity:.42;cursor:default;transform:none;box-shadow:none}
 .btn.scuro{background:var(--buio);color:var(--panna)}
+/* Nella testata restano solo le icone; il nome resta per chi usa un lettore di schermo. */
+header .btn{min-width:48px;padding:8px 13px}
+header .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .btn.giallo{background:var(--giallo)}
 .btn.ok{background:var(--ok);color:#fff}
 .btn.no{background:var(--no);color:#fff}
@@ -130,8 +133,6 @@ dialog.esce::backdrop{opacity:0;transition:opacity .18s}
   .addobbi{display:none}
   #stato{order:3;flex:1 0 100%}
   .azioni{margin-left:auto}
-  header .btn{padding:8px 13px}
-  header .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #squadre{position:sticky;bottom:0;z-index:3;overflow-x:auto;background:var(--buio);margin:0 -8px -8px;padding:8px}
   .squadra{flex:1 0 max(calc(50% - 4px),178px);padding:2px 5px 5px;gap:0}
   .riga{gap:2px}

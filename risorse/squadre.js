@@ -542,6 +542,8 @@ function avvia(opz) {
   if (opz.cambio) ascoltatori.push(opz.cambio);
   immagine($("trofeo"), document.querySelector("header"), "risorse/img/trofeo.webp");
   addobba();
+  /* Pulsanti a sola icona: il nome compare passandoci sopra col mouse. */
+  Array.prototype.forEach.call(document.querySelectorAll("header .btn"), function (b) { b.title = b.textContent.trim(); });
   $("annulla").addEventListener("click", annulla);
   preparaReset(opz);
   disegnaSquadre();

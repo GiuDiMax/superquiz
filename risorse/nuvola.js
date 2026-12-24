@@ -16,21 +16,8 @@
 var SQ = window.Superquiz, N = SQ.nuvola;
 var INDIRIZZO = "/api/sessione", OGNI = 5000, RITARDO = 700, ATTESA = 8000, IN_USO = 5 * 60 * 1000;
 
-/* ---------- Indicatore ---------- */
-var spia = SQ.el("span"), testata = document.querySelector("header");
-spia.id = "nuvola"; spia.setAttribute("role", "status");
-var stile = SQ.el("style");
-stile.textContent = "#nuvola{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:12px;font-weight:700;opacity:.75;white-space:nowrap;pointer-events:none}#nuvola[hidden]{display:none}" +
-  "#nuvola::before{content:'';width:8px;height:8px;border-radius:50%;background:#ffcb3d}#nuvola.ok::before{background:#6fd98f}";
-document.head.appendChild(stile);
-function mostra(online) {
-  var testo = online ? "Salvato online" : "";
-  spia.hidden = !online;
-  if (spia.textContent !== testo) spia.textContent = testo;
-  spia.classList.toggle("ok", online);
-}
-if (testata) testata.insertBefore(spia, testata.querySelector(".addobbi") || testata.querySelector(".azioni"));
-mostra(false);
+/* Lo stato del salvataggio non si mostra in pagina. */
+function mostra() {}
 if (location.protocol === "file:" || !window.fetch) return;
 
 /* ---------- Chi sta usando la pagina ----------
