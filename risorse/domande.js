@@ -104,7 +104,9 @@ window.SUPERQUIZ_DATI.tabellone = {
         { punti: 300,
           domanda: "Nomina almeno 5 italiani che hanno vinto un Oscar",
           risposta: "Attori: Anna Magnani, Sophia Loren, Roberto Benigni\nRegisti (anche per il film straniero): Vittorio De Sica, Federico Fellini, Elio Petri, Bernardo Bertolucci, Giuseppe Tornatore, Gabriele Salvatores, Paolo Sorrentino\nSceneggiatori: Pietro Germi, Ennio De Concini, Alfredo Giannetti\nMusica: Nino Rota, Giorgio Moroder, Nicola Piovani, Ennio Morricone, Dario Marianelli\nScenografia: Dante Ferretti, Francesca Lo Schiavo, Ferdinando Scarfiotti, Osvaldo Desideri, Bruno Cesari, Gianni Quaranta, Elio Altramura, Dario Simoni\nCostumi: Milena Canonero, Piero Gherardi, Danilo Donati, Vittorio Nino Novarese, Franca Squarciapino, Gabriella Pescucci\nFotografia: Vittorio Storaro, Pasqualino De Santis, Tony Gaudio, Mauro Fiore\nMontaggio: Gabriella Cristiani, Pietro Scalia\nTrucco ed effetti: Manlio Rocchetti, Alessandro Bertolazzi, Giorgio Gregorini, Carlo Rambaldi\nOscar onorari: Michelangelo Antonioni, Lina Wertmüller, Dino De Laurentiis, Piero Tosi\nA tua scelta: Frank Capra (nato in Italia, americano), Luciana Arrighi (italo-australiana)" },
-        { punti: 400, domanda: "Domanda di prova – Italia da 400", risposta: "Risposta di prova – Italia da 400" },
+        { punti: 400,
+          domanda: "In quale regione si trovano i 3 comuni meno popolati d’Italia?",
+          risposta: "Lombardia\nMorterone, Rocca de’ Giorgi e Pedesina" },
         { punti: 500, domanda: "Domanda di prova – Italia da 500", risposta: "Risposta di prova – Italia da 500" }
       ]
     },
