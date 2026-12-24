@@ -115,5 +115,5 @@ Nel pannello `/admin` usare **Cancella tutte** (promesso nella nota privacy del 
 
 ## Cose ancora da fare
 
-- Il gioco 1 ha ancora **domande di prova** in `risorse/domande.js`.
+- Gioco 1: Musica 100, 200, 400 e 500 sono vere; le altre 21 domande sono ancora **di prova** (`risorse/domande.js`). Una domanda può avere `immagine`, `audio` (in `risorse/audio/tabellone/`) e `remoto`.
 - Audio mai verificato a orecchio; sincronizzazione tra due dispositivi mai provata online.

@@ -6,6 +6,11 @@
    - Per usare le virgolette dentro un testo scrivi \"  (oppure « »)
    - Per andare a capo dentro un testo scrivi \n
    - Non cambiare gli "id": servono a ricordare le caselle già giocate
+
+   Oltre al testo, una domanda può avere:
+     immagine: "risorse/img/tabellone/..."   una figura grande accanto alla domanda
+     audio:    "risorse/audio/tabellone/..." un brano da ascoltare (file nella cartella)
+     remoto:   "https://..."                 un brano da internet (serve la connessione)
    ============================================================ */
 
 window.SUPERQUIZ_DATI = window.SUPERQUIZ_DATI || {};
@@ -32,11 +37,22 @@ window.SUPERQUIZ_DATI.tabellone = {
       immagine: "risorse/img/musica.webp",
       colore: "#ffcb3d",
       domande: [
-        { punti: 100, domanda: "Domanda di prova – Musica da 100", risposta: "Risposta di prova – Musica da 100" },
-        { punti: 200, domanda: "Domanda di prova – Musica da 200", risposta: "Risposta di prova – Musica da 200" },
+        { punti: 100,
+          domanda: "Chi canta questo brano?",
+          audio: "risorse/audio/tabellone/musica-100.mp3",
+          risposta: "I Righeira – «Vamos a la playa» (1983)" },
+        { punti: 200,
+          domanda: "Indovina il brano",
+          remoto: "https://download.m-live.com/samples/MID/5428.MP3",
+          risposta: "«Dolcenera» – Fabrizio De André" },
         { punti: 300, domanda: "Domanda di prova – Musica da 300", risposta: "Risposta di prova – Musica da 300" },
-        { punti: 400, domanda: "Domanda di prova – Musica da 400", risposta: "Risposta di prova – Musica da 400" },
-        { punti: 500, domanda: "Domanda di prova – Musica da 500", risposta: "Risposta di prova – Musica da 500" }
+        { punti: 400,
+          domanda: "Indovina l'artista o il brano\n\nI'm ready to go anywhere\nI'm ready for to fade\nOnto my own parade\nCast your dancing spell my way\nI promise to go under it",
+          risposta: "Bob Dylan – «Mr. Tambourine Man»" },
+        { punti: 500,
+          domanda: "Che album è?",
+          immagine: "risorse/img/tabellone/musica-500.webp",
+          risposta: "«Sindrome di Tôret» – Willie Peyote" }
       ]
     },
     {
