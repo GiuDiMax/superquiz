@@ -77,7 +77,9 @@ window.SUPERQUIZ_DATI.tabellone = {
         { punti: 300,
           domanda: "Da quale libro è tratto questo inizio?\n\n«Molti anni dopo, davanti al plotone di esecuzione, il colonnello Aureliano Buendía avrebbe ricordato quel pomeriggio remoto in cui suo padre l’aveva portato a conoscere il ghiaccio.»",
           risposta: "«Cent’anni di solitudine» – Gabriel García Márquez" },
-        { punti: 400, domanda: "Domanda di prova – Letteratura da 400", risposta: "Risposta di prova – Letteratura da 400" },
+        { punti: 400,
+          domanda: "Chi è l’amico che il futuro Conte di Montecristo trova in prigione?",
+          risposta: "L’abate Faria" },
         { punti: 500, domanda: "Domanda di prova – Letteratura da 500", risposta: "Risposta di prova – Letteratura da 500" }
       ]
     },
