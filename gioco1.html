@@ -69,6 +69,8 @@
 /* Domanda con figura: la figura prende il posto dell'illustrazione, più grande e ferma. */
 .scheda.figurata{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .figurata .arte .figura{height:min(60vh,520px)}
+/* Figura orizzontale (un fotogramma): le serve più spazio in larghezza. */
+.scheda.figurata.larga{grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
 .figurata .arte .figura img{animation:none;border-radius:16px}
 .figurata .arte h2{font-size:clamp(22px,1.8vw,30px)}
 .figurata .arte .valore{font-size:clamp(34px,3.4vw,60px)}
@@ -99,7 +101,8 @@
   .casella{border-radius:12px}
   .segni{right:3px;bottom:3px;gap:1px;font-size:10px}
   .scheda{grid-template-columns:minmax(0,1fr);min-height:0}
-  .scheda.figurata{grid-template-columns:minmax(0,1fr)}
+  .scheda.figurata,.scheda.figurata.larga{grid-template-columns:minmax(0,1fr)}
+  .figurata.larga .arte .figura{height:52vw}
   .figurata .arte{display:flex}
   .figurata .arte .figura{height:min(44vh,86vw)}
   .arte{padding:12px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 14px;text-align:left}
@@ -319,6 +322,11 @@ function apriDomanda(id, mostra) {
   disegnaEsiti(id);
   /* Il brano parte da solo al clic sulla casella, non quando il popup si riapre dopo F5. */
   if (c.d.immagine) $("p-figura").querySelector("img").alt = "Figura della domanda";
+  var scheda = popup.querySelector(".scheda"), figura = $("p-figura").querySelector("img");
+  scheda.classList.remove("larga");
+  if (c.d.immagine) figura.addEventListener("load", function () {
+    if (mostrata === id) scheda.classList.toggle("larga", figura.naturalWidth > figura.naturalHeight * 1.2);
+  });
   disegnaMedia(c.d, !mostra && !!navigator.userActivation && navigator.userActivation.isActive && !Object.keys(g.usate[id].esiti).length);
   blocca();
   SQ.apri(popup, $("p-categoria"));

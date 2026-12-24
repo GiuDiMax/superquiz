@@ -24,10 +24,21 @@ window.SUPERQUIZ_DATI.tabellone = {
       immagine: "risorse/img/film.webp",
       colore: "#ff7a59",
       domande: [
-        { punti: 100, domanda: "Domanda di prova – Film da 100", risposta: "Risposta di prova – Film da 100" },
-        { punti: 200, domanda: "Domanda di prova – Film da 200", risposta: "Risposta di prova – Film da 200" },
-        { punti: 300, domanda: "Domanda di prova – Film da 300", risposta: "Risposta di prova – Film da 300" },
-        { punti: 400, domanda: "Domanda di prova – Film da 400", risposta: "Risposta di prova – Film da 400" },
+        { punti: 100,
+          domanda: "Chi è il regista di questo film?",
+          immagine: "risorse/img/tabellone/film-100.webp",
+          risposta: "Alejandro G. Iñárritu – «Birdman» (2014)" },
+        { punti: 200,
+          domanda: "Indovina il film\n\nSulla carta i miei nemici erano vampiri,\nal cinema sono diventati quasi degli zombie.\nDi giorno giro con il mio cane in una città deserta,\ndi notte mi barrico in casa.\nChe film sono?",
+          risposta: "«Io sono leggenda» (2007)" },
+        { punti: 300,
+          domanda: "Con questo cast, che film è?",
+          immagine: "risorse/img/tabellone/film-300.webp",
+          risposta: "«La grande scommessa» (2015)\nSteve Carell, Christian Bale, Ryan Gosling, Brad Pitt" },
+        { punti: 400,
+          domanda: "Da che film è tratta questa scena?",
+          immagine: "risorse/img/tabellone/film-400.webp",
+          risposta: "«Seven» (1995)" },
         { punti: 500, domanda: "Domanda di prova – Film da 500", risposta: "Risposta di prova – Film da 500" }
       ]
     },
@@ -83,15 +94,15 @@ window.SUPERQUIZ_DATI.tabellone = {
     },
     {
       id: "cultura",
-      nome: "Cultura generale",
+      nome: "Curiosità",
       immagine: "risorse/img/cultura.webp",
       colore: "#5ccbf2",
       domande: [
-        { punti: 100, domanda: "Domanda di prova – Cultura generale da 100", risposta: "Risposta di prova – Cultura generale da 100" },
-        { punti: 200, domanda: "Domanda di prova – Cultura generale da 200", risposta: "Risposta di prova – Cultura generale da 200" },
-        { punti: 300, domanda: "Domanda di prova – Cultura generale da 300", risposta: "Risposta di prova – Cultura generale da 300" },
-        { punti: 400, domanda: "Domanda di prova – Cultura generale da 400", risposta: "Risposta di prova – Cultura generale da 400" },
-        { punti: 500, domanda: "Domanda di prova – Cultura generale da 500", risposta: "Risposta di prova – Cultura generale da 500" }
+        { punti: 100, domanda: "Domanda di prova – Curiosità da 100", risposta: "Risposta di prova – Curiosità da 100" },
+        { punti: 200, domanda: "Domanda di prova – Curiosità da 200", risposta: "Risposta di prova – Curiosità da 200" },
+        { punti: 300, domanda: "Domanda di prova – Curiosità da 300", risposta: "Risposta di prova – Curiosità da 300" },
+        { punti: 400, domanda: "Domanda di prova – Curiosità da 400", risposta: "Risposta di prova – Curiosità da 400" },
+        { punti: 500, domanda: "Domanda di prova – Curiosità da 500", risposta: "Risposta di prova – Curiosità da 500" }
       ]
     }
   ]
