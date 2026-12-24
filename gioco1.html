@@ -66,6 +66,7 @@
 #p-media:empty{display:none}
 #p-media .btn{min-height:clamp(56px,10vh,92px);min-width:240px;font-size:clamp(21px,1.9vw,32px)}
 #p-media p{font-weight:700}
+#p-media .emoji{font-weight:400;font-size:clamp(56px,min(8vw,15vh),150px);line-height:1.2;text-align:center}
 /* Domanda con figura: la figura prende il posto dell'illustrazione, più grande e ferma. */
 .scheda.figurata{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .figurata .arte .figura{height:min(60vh,520px)}
@@ -276,6 +277,7 @@ function disegnaMedia(d, suona) {
   box.closest(".scheda").classList.toggle("figurata", !!d.immagine);
   $("p-figura").setAttribute("aria-hidden", String(!d.immagine));
   $("p-domanda").classList.toggle("lunga", d.domanda.split("\n").length > 3);
+  if (d.emoji) box.appendChild(el("p", "emoji", d.emoji));
   if (!sorgenti.length) return;
   var a = brano = new Audio(), n = 0, b = el("button", "btn giallo"), nota = el("p");
   b.type = "button"; nota.hidden = true; nota.setAttribute("role", "status");

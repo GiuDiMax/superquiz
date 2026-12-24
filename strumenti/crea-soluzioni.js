@@ -78,7 +78,7 @@ function gioco1() {
   if (finte) out += `<p class="allarme"><b>Attenzione: ${finte === tutte.length ? "tutte le " + tutte.length + " domande sono ancora SEGNAPOSTO" : finte + " domande su " + tutte.length + " sono ancora SEGNAPOSTO"}.</b> Vanno scritte in <code>risorse/domande.js</code> prima della serata; poi va ricreato questo PDF.</p>`;
   cat.forEach((c) => {
     out += `<div class="gruppo"><h4 style="border-color:${h(c.colore)}">${h(c.nome)}</h4>` + c.domande.map((d) =>
-      `<div class="voce"><div class="punti">${d.punti}</div><div><div style="white-space:pre-line">${h(d.domanda)}</div><div class="risposta" style="white-space:pre-line">${h(d.risposta)}</div></div></div>`).join("") + "</div>";
+      `<div class="voce"><div class="punti">${d.punti}</div><div><div style="white-space:pre-line">${h(d.domanda + (d.emoji ? "  " + d.emoji : ""))}</div><div class="risposta" style="white-space:pre-line">${h(d.risposta)}</div></div></div>`).join("") + "</div>";
   });
   return out;
 }

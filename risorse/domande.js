@@ -11,6 +11,7 @@
      immagine: "risorse/img/tabellone/..."   una figura grande accanto alla domanda
      audio:    "risorse/audio/tabellone/..." un brano da ascoltare (file nella cartella)
      remoto:   "https://..."                 un brano da internet (serve la connessione)
+     emoji:    "🔋 ⚡ 🐸"                     emoji grandi sotto la domanda
    ============================================================ */
 
 window.SUPERQUIZ_DATI = window.SUPERQUIZ_DATI || {};
@@ -95,7 +96,10 @@ window.SUPERQUIZ_DATI.tabellone = {
       immagine: "risorse/img/italia.webp",
       colore: "#6fd98f",
       domande: [
-        { punti: 100, domanda: "Domanda di prova – Italia da 100", risposta: "Risposta di prova – Italia da 100" },
+        { punti: 100,
+          domanda: "Indovina il personaggio",
+          emoji: "🔋 ⚡ 🐸",
+          risposta: "Alessandro Volta" },
         { punti: 200, domanda: "Domanda di prova – Italia da 200", risposta: "Risposta di prova – Italia da 200" },
         { punti: 300,
           domanda: "Nomina almeno 5 italiani che hanno vinto un Oscar",

@@ -115,5 +115,5 @@ Nel pannello `/admin` usare **Cancella tutte** (promesso nella nota privacy del 
 
 ## Cose ancora da fare
 
-- Gioco 1: Musica 100–500 sono vere; Film 100–400 e Letteratura 100–400 e Italia 300 pure; le altre 11 domande sono ancora **di prova** (`risorse/domande.js`). Una domanda può avere `immagine`, `audio` (in `risorse/audio/tabellone/`) e `remoto`.
+- Gioco 1: Musica 100–500 sono vere; Film 100–400 e Letteratura 100–400 e Italia 100 e 300 pure; le altre 10 domande sono ancora **di prova** (`risorse/domande.js`). Una domanda può avere `immagine`, `audio` (in `risorse/audio/tabellone/`) e `remoto`.
 - Audio mai verificato a orecchio; sincronizzazione tra due dispositivi mai provata online.
