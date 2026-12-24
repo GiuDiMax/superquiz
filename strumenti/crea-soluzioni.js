@@ -78,7 +78,7 @@ function gioco1() {
   if (finte) out += `<p class="allarme"><b>Attenzione: ${finte === tutte.length ? "tutte le " + tutte.length + " domande sono ancora SEGNAPOSTO" : finte + " domande su " + tutte.length + " sono ancora SEGNAPOSTO"}.</b> Vanno scritte in <code>risorse/domande.js</code> prima della serata; poi va ricreato questo PDF.</p>`;
   cat.forEach((c) => {
     out += `<div class="gruppo"><h4 style="border-color:${h(c.colore)}">${h(c.nome)}</h4>` + c.domande.map((d) =>
-      `<div class="voce"><div class="punti">${d.punti}</div><div><div style="white-space:pre-line">${h(d.domanda + (d.emoji ? "  " + d.emoji : ""))}</div><div class="risposta" style="white-space:pre-line">${h(d.risposta)}</div></div></div>`).join("") + "</div>";
+      `<div class="voce"><div class="punti">${d.punti}</div><div><div style="white-space:pre-line">${h(d.domanda + (d.emoji ? "  " + d.emoji : ""))}</div>${d.immagine ? immagine(d.immagine, 560, "image/jpeg", "figura-domanda") : ""}<div class="risposta" style="white-space:pre-line">${h(d.risposta)}</div></div></div>`).join("") + "</div>";
   });
   return out;
 }
@@ -262,6 +262,7 @@ tr,.voce,.duello,.riquadro,.allarme{break-inside:avoid}
 .voce>div:last-child{min-width:0;flex:1}
 .voce .punti{flex:none;min-width:2.6em;text-align:center;background:#0b4351;color:#ffcb3d;border-radius:8px;padding:2px 4px}
 .risposta{font-weight:800;color:#14603a;font-size:14pt}
+.figura-domanda{display:block;width:auto;height:auto;max-width:90mm;max-height:52mm;border-radius:6px;margin:5px 0}
 .finta .risposta{color:#7a6a52}
 .tag{display:inline-block;font-size:10pt;font-weight:800;border-radius:999px;padding:0 9px;margin-right:5px;background:#e8e2d2}
 .tag.avviso{background:#ffcb3d}.tag.segnaposto{background:#c23526;color:#fff}
