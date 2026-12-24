@@ -72,7 +72,9 @@ window.SUPERQUIZ_DATI.tabellone = {
       immagine: "risorse/img/letteratura.webp",
       colore: "#ffa9b8",
       domande: [
-        { punti: 100, domanda: "Domanda di prova – Letteratura da 100", risposta: "Risposta di prova – Letteratura da 100" },
+        { punti: 100,
+          domanda: "Chi è l’autore de «Il grande Gatsby»?",
+          risposta: "Francis Scott Fitzgerald" },
         { punti: 200, domanda: "Domanda di prova – Letteratura da 200", risposta: "Risposta di prova – Letteratura da 200" },
         { punti: 300,
           domanda: "Da quale libro è tratto questo inizio?\n\n«Molti anni dopo, davanti al plotone di esecuzione, il colonnello Aureliano Buendía avrebbe ricordato quel pomeriggio remoto in cui suo padre l’aveva portato a conoscere il ghiaccio.»",
