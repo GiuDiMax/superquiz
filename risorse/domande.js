@@ -74,7 +74,9 @@ window.SUPERQUIZ_DATI.tabellone = {
       domande: [
         { punti: 100, domanda: "Domanda di prova – Letteratura da 100", risposta: "Risposta di prova – Letteratura da 100" },
         { punti: 200, domanda: "Domanda di prova – Letteratura da 200", risposta: "Risposta di prova – Letteratura da 200" },
-        { punti: 300, domanda: "Domanda di prova – Letteratura da 300", risposta: "Risposta di prova – Letteratura da 300" },
+        { punti: 300,
+          domanda: "Da quale libro è tratto questo inizio?\n\n«Molti anni dopo, davanti al plotone di esecuzione, il colonnello Aureliano Buendía avrebbe ricordato quel pomeriggio remoto in cui suo padre l’aveva portato a conoscere il ghiaccio.»",
+          risposta: "«Cent’anni di solitudine» – Gabriel García Márquez" },
         { punti: 400, domanda: "Domanda di prova – Letteratura da 400", risposta: "Risposta di prova – Letteratura da 400" },
         { punti: 500, domanda: "Domanda di prova – Letteratura da 500", risposta: "Risposta di prova – Letteratura da 500" }
       ]
