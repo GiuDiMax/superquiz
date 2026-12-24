@@ -280,7 +280,7 @@ function disegna() {
   $("sfida").hidden = !id; $("finale").hidden = !!id;
   if (!id) { disegnata = scoperta = null; $("stato").textContent = "Sfide finite"; disegnaFinale(); return; }
 
-  $("stato").textContent = "Sfida " + (si ? fatte : fatte + 1) + " di " + ids.length;
+  $("stato").textContent = "";
   if (id !== disegnata) { $("domanda").textContent = sfide[id].t.domanda; disegnaCarte(id); scoperta = null; }
   if (si !== scoperta) disegnaValori(id, si);
   disegnata = id; scoperta = si;

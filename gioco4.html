@@ -296,7 +296,7 @@ function aggiorna() {
       var s = el("i"); s.style.setProperty("--sq", COLORI[t.colore]); s.innerHTML = e.giusta ? ICONE.si : ICONE.no; segni.appendChild(s);
     });
   });
-  var testo = rimaste === 1 ? "Manca 1 canzone" : "Mancano " + rimaste + " canzoni";
+  var testo = "";
   if (!rimaste) {
     var max = Math.max.apply(null, squadre.map(function (t) { return t.punti; }));
     var primi = squadre.filter(function (t) { return t.punti === max; }).map(SQ.nomeDi);

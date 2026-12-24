@@ -257,7 +257,7 @@ function aggiorna() {
       segni.appendChild(s);
     });
   });
-  var testo = rimaste === 1 ? "Manca 1 domanda" : "Mancano " + rimaste + " domande";
+  var testo = "";
   if (!rimaste) {
     var max = Math.max.apply(null, squadre.map(function (t) { return t.punti; }));
     var primi = squadre.filter(function (t) { return t.punti === max; }).map(SQ.nomeDi);

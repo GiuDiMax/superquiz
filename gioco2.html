@@ -395,7 +395,7 @@ function aggiorna() {
   });
 
   var resto = daGiocare(), bombe = resto.filter(function (id) { return brani[id].bomba; }).length;
-  var testo = (resto.length === 1 ? "Resta 1 brano" : "Restano " + resto.length + " brani") + ", " + (bombe === 1 ? "1 bomba" : bombe ? bombe + " bombe" : "nessuna bomba");
+  var testo = "Meno ascolti, più punti. " + (bombe === 1 ? "Resta 1 bomba" : bombe ? "Restano " + bombe + " bombe" : "Niente più bombe");
   if (resto.length === QUANTE) testo = "Meno ascolti, più punti. Attenti: i " + bombe + " meno ascoltati sono bombe";
   if (resto.length === bombe) {
     var max = Math.max.apply(null, squadre.map(function (t) { return t.punti; }));
