@@ -117,8 +117,8 @@ window.SUPERQUIZ_DATI.tabellone = {
           domanda: "Chi era il Presidente del Consiglio italiano nel 1999?",
           risposta: "Massimo D’Alema" },
         { punti: 500,
-          domanda: "Qual è il lago più profondo d’Italia?",
-          risposta: "Il lago di Como (circa 425 metri)" }
+          domanda: "Nomina 3 premi Nobel italiani",
+          risposta: "Letteratura: Carducci, Deledda, Pirandello, Quasimodo, Montale, Dario Fo\nFisica: Marconi, Fermi, Segrè, Rubbia, Giacconi, Parisi\nMedicina: Golgi, Bovet, Luria, Dulbecco, Levi-Montalcini, Capecchi\nChimica: Giulio Natta\nPace: Ernesto Teodoro Moneta\nEconomia: Franco Modigliani" }
       ]
     },
     {
