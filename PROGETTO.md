@@ -29,7 +29,7 @@ I punti dei cinque giochi si sommano.
 |---|---|---|---|---|
 | 1 | La Tombolona del Sapere | `gioco1.html` | Tabellone 5 categorie × 5 punteggi (100–500), a turni; errore: −50% | `risorse/domande.js` |
 | 2 | Jingle Bomb! | `gioco2.html` | 25 brani italiani (50–150 milioni di ascolti), 5 bombe da −200; gli altri 50 + bonus 10–50 | `risorse/brani.js` |
-| 3 | Pandoro o Panettone? | `gioco3.html` | 20 sfide tra due film, 5 per squadra | `risorse/film.js` |
+| 3 | Pandoro o Panettone? | `gioco3.html` | 24 sfide, 12 di cinema e 12 di musica con anteprima, 6 per squadra | `risorse/film.js`, `risorse/musica.js` |
 | 4 | La Sarabanda sotto l’Albero | `gioco4.html` | 5 canzoni MIDI e 5 multitraccia | `risorse/canzoni.js` |
 | 5 | Il Cenone dei Campioni | `gioco6.html` | Solo le prime due squadre, a chi risponde prima: 5 canzoni con indizi e 5 fotogrammi a puzzle | `risorse/finale-canzoni.js`, `risorse/finale-film.js` |
 

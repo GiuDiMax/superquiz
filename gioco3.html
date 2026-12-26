@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="risorse/stile.css">
 <style>
 #gioco{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px;min-height:0}
-#sfida{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);min-height:0}
+#sfida{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:var(--gap);min-height:0}
 
 /* Domanda e squadra di turno */
 .testa{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-width:0}
@@ -62,6 +62,13 @@
 @keyframes vittoria{40%{transform:scale(1.035) rotate(-.8deg)}70%{transform:scale(1.01) rotate(.5deg)}}
 @keyframes scossa{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
 
+/* Brani: copertina quadrata e anteprima da ascoltare, un pulsante sotto ogni carta */
+.poster.quadrata{aspect-ratio:1;width:min(46cqw,100cqh)}
+.ascolti{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.6vw,30px)}
+.ascolti[hidden]{display:none}
+.ascolti .btn{min-height:56px;justify-content:center;text-align:center;font-size:clamp(18px,1.4vw,26px)}
+.ascolti .btn[aria-pressed=true]{background:var(--giallo);color:var(--inchiostro)}
+
 /* Esito e comandi */
 .piede{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;min-height:56px}
 #esito{min-width:0;font-weight:700;font-size:clamp(18px,1.6vw,30px);line-height:1.2;overflow-wrap:break-word}
@@ -85,7 +92,8 @@
 @media (max-width:760px){
   #trofeo{display:none}
   h1{font-size:clamp(20px,6vw,34px)}
-  #sfida{grid-template-rows:auto auto auto;align-content:start}
+  #sfida{grid-template-rows:auto auto auto auto;align-content:start}
+  .poster.quadrata{width:min(100cqw,14vh)}
   .testa{flex-direction:column;align-items:stretch}
   .turno{max-width:none;justify-content:space-between}
   .film{container-type:inline-size;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);border-radius:18px;gap:12px;padding:12px}
@@ -125,6 +133,10 @@
       <span class="oppure" aria-hidden="true">o</span>
       <button class="film" id="film-1" type="button"></button>
     </div>
+    <div class="ascolti" id="ascolti" hidden>
+      <button class="btn" id="ascolta-0" type="button" aria-pressed="false"></button>
+      <button class="btn" id="ascolta-1" type="button" aria-pressed="false"></button>
+    </div>
     <div class="piede">
       <p id="esito" role="status"></p>
       <div class="comandi" id="comandi">
@@ -143,6 +155,9 @@
 <section id="squadre" aria-label="Squadre e punteggi"></section>
 
 <script src="risorse/film.js"></script>
+<script src="risorse/musica.js"></script>
+<script src="risorse/scorta-lista.js"></script>
+<script src="risorse/scorta.js"></script>
 <script src="risorse/squadre.js"></script>
 <script>
 (function () {
@@ -160,17 +175,29 @@ var TIPI = {
     return [(h ? h + " h" : "") + (h && m ? " " : "") + (m || !h ? m + " min" : ""), n + " minuti"];
   } },
   oscar: { domanda: "Quale ha vinto più Oscar?", vince: "Ne ha vinti di più", scrivi: function (n) { return [String(n), "Oscar"]; } },
-  anno: { domanda: "Quale è uscito prima?", vince: "È uscito prima", minore: true, scrivi: function (n) { return [String(n), "anno di uscita"]; } }
+  anno: { domanda: "Quale è uscito prima?", vince: "È uscito prima", minore: true, scrivi: function (n) { return [String(n), "anno di uscita"]; } },
+  "m-durata": { campo: "durata", domanda: "Quale brano dura di più?", vince: "Dura di più", scrivi: function (n) { return [Math.floor(n / 60) + " min " + (n % 60) + " s", "durata"]; } },
+  "m-anno": { campo: "anno", domanda: "Quale brano è uscito prima?", vince: "È uscito prima", minore: true, scrivi: function (n) { return [String(n), "anno di uscita"]; } },
+  "m-ascolti": { campo: "ascolti", domanda: "Quale ha più ascolti su Spotify?", vince: "Ha più ascolti", scrivi: function (n) {
+    return n >= 1000 ? [(n / 1000).toLocaleString("it-IT", { maximumFractionDigits: 2 }), "miliardi di ascolti"] : [n.toLocaleString("it-IT"), "milioni di ascolti"];
+  } }
 };
 
 /* ---------- Dati ---------- */
-var dati = (window.SUPERQUIZ_DATI || {})[G] || {}, sfide = {};
-(Array.isArray(dati.sfide) ? dati.sfide : []).forEach(function (s) {
-  var t = TIPI[s.tipo], f = (s.film || []).map(function (c) { return (dati.film || {})[c]; });
-  if (!s.id || !t || f.length !== 2 || !f.every(function (x) { return x && typeof x[s.tipo] === "number"; })) return;
-  var a = f[0][s.tipo], b = f[1][s.tipo];
-  sfide[s.id] = { tipo: s.tipo, t: t, film: f, giusti: a === b ? [true, true] : [(a > b) !== !!t.minore, (b > a) !== !!t.minore] };
-});
+/* 12 sfide sul cinema (scelte tra quelle di film.js) e 12 sui brani (musica.js). */
+var CINEMA = ["incasso-1", "incasso-3", "incasso-4", "voto-1", "voto-3", "durata-1", "durata-2", "durata-4", "oscar-2", "oscar-4", "anno-2", "anno-3"];
+var sfide = {};
+function carica(dati, elenco, prefisso, scelte) {
+  (dati && Array.isArray(dati.sfide) ? dati.sfide : []).forEach(function (s) {
+    var tipo = prefisso + s.tipo, t = TIPI[tipo], f = (s.film || []).map(function (c) { return (dati[elenco] || {})[c]; });
+    var campo = t && (t.campo || tipo);
+    if (!s.id || !t || (scelte && scelte.indexOf(s.id) < 0) || f.length !== 2 || !f.every(function (x) { return x && typeof x[campo] === "number"; })) return;
+    var a = f[0][campo], b = f[1][campo];
+    sfide[s.id] = { tipo: tipo, t: t, campo: campo, brani: !!prefisso, film: f, giusti: a === b ? [true, true] : [(a > b) !== !!t.minore, (b > a) !== !!t.minore] };
+  });
+}
+carica((window.SUPERQUIZ_DATI || {}).film, "film", "", CINEMA);
+carica((window.SUPERQUIZ_DATI || {}).musica, "brani", "m-");
 
 /* ---------- Ordine e turni ---------- */
 function mescola(a) {
@@ -178,19 +205,27 @@ function mescola(a) {
   return a;
 }
 /* A giri: in ogni giro una sfida per tipo, così gli argomenti si alternano. */
-function nuovoOrdine() {
+function aGiri(ids) {
   var mazzi = {}, r = [];
-  mescola(Object.keys(sfide)).forEach(function (id) { var t = sfide[id].tipo; (mazzi[t] = mazzi[t] || []).push(id); });
+  mescola(ids).forEach(function (id) { var t = sfide[id].tipo; (mazzi[t] = mazzi[t] || []).push(id); });
   for (;;) {
     var giro = mescola(Object.keys(mazzi).filter(function (t) { return mazzi[t].length; }));
     if (!giro.length) return r;
     giro.forEach(function (t) { r.push(mazzi[t].pop()); });
   }
 }
-/* L'ordine salvato, adattato se nel frattempo è cambiato film.js. */
+/* Un giro di squadre (4 sfide) di cinema e uno di musica: a ognuna ne toccano metà e metà. */
+function nuovoOrdine() {
+  var c = aGiri(Object.keys(sfide).filter(function (id) { return !sfide[id].brani; }));
+  var m = aGiri(Object.keys(sfide).filter(function (id) { return sfide[id].brani; })), r = [];
+  while (c.length || m.length) r = r.concat(c.splice(0, 4), m.splice(0, 4));
+  return r;
+}
+/* L'ordine salvato, adattato se nel frattempo sono cambiate le sfide. */
 function ordine() {
-  var o = gioco().ordine;
+  var g = gioco(), o = g.ordine;
   o = (Array.isArray(o) ? o : []).filter(function (id, i) { return sfide[id] && o.indexOf(id) === i; });
+  if (o.length < Object.keys(sfide).length && !Object.keys(g.usate).length) return (g.ordine = nuovoOrdine());
   return o.concat(Object.keys(sfide).filter(function (id) { return o.indexOf(id) < 0; }));
 }
 function svelata() {                       // id della sfida con i valori in vista
@@ -231,7 +266,7 @@ var SCENE = {
   occhio: forma("M0 0h200v64q-100 64-200 0zM0 300h200v-74q-100-64-200 0z", N) + forma("M12 146q88-92 176 0-88 92-176 0z", P) + cerchio(100, 146, 41, V) + cerchio(100, 146, 20, N) + cerchio(113, 132, 8, P)
 };
 function locandina(f, i) {
-  var box = el("span", "poster"); box.setAttribute("aria-hidden", "true"); box.style.setProperty("--cat", f.colore || "#ffcb3d");
+  var box = el("span", f.audio ? "poster quadrata" : "poster"); box.setAttribute("aria-hidden", "true"); box.style.setProperty("--cat", f.colore || "#ffcb3d");
   function disegna() { box.innerHTML = '<svg class="' + (i ? "specchio" : "") + '" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice">' + (SCENE[f.scena] || SCENE.sole) + "</svg>"; }
   if (!f.immagine) { disegna(); return box; }
   var img = new Image(); img.alt = ""; img.draggable = false; img.onerror = disegna; img.src = f.immagine;
@@ -245,10 +280,36 @@ function disegnaCarte(id) {
   [0, 1].forEach(function (i) {
     var f = sfide[id].film[i], c = $("film-" + i), d = el("span", "dati");
     c.textContent = "";
-    d.append(el("span", "genere", f.genere || ""), el("span", "titolo", f.titolo), el("span", "valore"));
+    d.append(el("span", "genere", f.genere || f.artista || ""), el("span", "titolo", f.titolo), el("span", "valore"));
     c.append(locandina(f, i), d);
     c.classList.remove("entra"); void c.offsetWidth; c.classList.add("entra");
   });
+  ferma();
+  $("ascolti").hidden = !sfide[id].brani;
+}
+
+/* ---------- Anteprime ---------- */
+var suono = null, inAscolto = -1;
+function etichette() {
+  var id = disegnata || attuale();
+  [0, 1].forEach(function (i) {
+    var b = $("ascolta-" + i), si = inAscolto === i;
+    b.textContent = (si ? "■ Ferma " : "▶ Ascolta ") + (i ? "a destra" : "a sinistra");
+    b.setAttribute("aria-pressed", si);
+  });
+}
+function ferma() {
+  if (suono) { suono.pause(); suono = null; }
+  inAscolto = -1; etichette();
+}
+function ascolta(i) {
+  var id = attuale(), stesso = inAscolto === i;
+  ferma();
+  if (stesso || !id || !sfide[id].brani) return;
+  var a = suono = new Audio(Scorta.src(sfide[id].film[i].audio));
+  inAscolto = i; etichette();
+  a.onended = function () { if (suono === a) ferma(); };
+  a.play().catch(function () { if (suono === a) { ferma(); SQ.avvisa("Anteprima non disponibile"); } });
 }
 function disegnaValori(id, si) {
   var s = sfide[id], scelta = si ? gioco().usate[id].scelta : null, pari = s.giusti[0] && s.giusti[1];
@@ -261,7 +322,7 @@ function disegnaValori(id, si) {
     c.setAttribute("aria-disabled", si);
     v.textContent = "";
     if (!si) { var q = el("span", "", "?"); q.setAttribute("aria-hidden", "true"); v.appendChild(q); return; }
-    var testo = s.t.scrivi(s.film[i][s.tipo]);
+    var testo = s.t.scrivi(s.film[i][s.campo]);
     v.append(el("span", "", testo[0]), el("small", "", testo[1]));
     if (s.giusti[i]) v.appendChild(el("small", "", pari ? "Parità: valgono entrambi" : s.t.vince));
     if (i === scelta) {
@@ -278,7 +339,7 @@ function disegna() {
   if (!ids.length) return;
   var id = attuale(), si = !!svelata(), fatte = ids.filter(function (x) { return g.usate[x]; }).length;
   $("sfida").hidden = !id; $("finale").hidden = !!id;
-  if (!id) { disegnata = scoperta = null; $("stato").textContent = "Sfide finite"; disegnaFinale(); return; }
+  if (!id) { ferma(); disegnata = scoperta = null; $("stato").textContent = "Sfide finite"; disegnaFinale(); return; }
 
   $("stato").textContent = "";
   if (id !== disegnata) { $("domanda").textContent = sfide[id].t.domanda; disegnaCarte(id); scoperta = null; }
@@ -300,7 +361,7 @@ function disegna() {
     var e = u.esiti[chi], giusta = e ? e.giusta : sfide[id].giusti[u.scelta], segno = document.querySelector(".scelta span");
     if (segno) segno.textContent = "Scelto da " + nome;
     scriviSeDiverso($("esito"), "<b>" + (giusta ? "Giusto!" : "Sbagliato!") + "</b> " + (e ? sicuro(nome + ": " + SQ.conSegno(e.delta) + " punti") : ""));
-  } else scriviSeDiverso($("esito"), "Scegliete un film: " + SQ.conSegno(PUNTI) + " se è giusto, " + SQ.conSegno(SQ.variazione(PUNTI, false)) + " se è sbagliato");
+  } else scriviSeDiverso($("esito"), (sfide[id].brani ? "Scegliete un brano: " : "Scegliete un film: ") + SQ.conSegno(PUNTI) + " se è giusto, " + SQ.conSegno(SQ.variazione(PUNTI, false)) + " se è sbagliato");
 }
 function disegnaFinale() {
   var lista = SQ.squadre().slice().sort(function (a, b) { return b.punti - a.punti; }), box = $("classifica");
@@ -343,7 +404,7 @@ function mostraComandi() {
 }
 function prossima() {
   if (bloccato() || !svelata()) return;
-  passaTurno(); gioco().aperta = null;
+  ferma(); passaTurno(); gioco().aperta = null;
   blocca(); disegna(); SQ.salva();
   $(attuale() ? "domanda" : "f-titolo").focus();
 }
@@ -373,6 +434,7 @@ function coriandoli(da) {
 }
 
 [0, 1].forEach(function (i) { $("film-" + i).addEventListener("click", function () { scegli(i); }); });
+[0, 1].forEach(function (i) { $("ascolta-" + i).addEventListener("click", function () { ascolta(i); }); });
 $("prossima").addEventListener("click", prossima);
 $("correggi").addEventListener("click", correggi);
 $("cambia").addEventListener("click", function () {
@@ -387,9 +449,9 @@ document.addEventListener("keydown", function (e) {
 });
 
 /* ---------- Avvio ---------- */
-if (!Object.keys(sfide).length) $("gioco").appendChild(el("p", "errore", "Non riesco a leggere i film. Controlla che il file risorse/film.js ci sia e che non manchi una virgola o una virgoletta."));
+if (!Object.keys(sfide).length) $("gioco").appendChild(el("p", "errore", "Non riesco a leggere le sfide. Controlla che il file risorse/film.js ci sia e che non manchi una virgola o una virgoletta."));
 SQ.avvia({
-  gioco: G, titolo: "le sfide sul cinema",
+  gioco: G, titolo: "le sfide di cinema e musica",
   iniziale: function () { return { ordine: nuovoOrdine(), turno: null, posto: 0 }; },
   cambio: disegna
 });

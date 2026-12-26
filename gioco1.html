@@ -278,7 +278,7 @@ function disegnaMedia(d, suona) {
   ferma(); box.textContent = "";
   box.closest(".scheda").classList.toggle("figurata", !!d.immagine);
   $("p-figura").setAttribute("aria-hidden", String(!d.immagine));
-  $("p-domanda").classList.toggle("lunga", d.domanda.split("\n").length > 3);
+  $("p-domanda").classList.toggle("lunga", d.domanda.split("\n").length > 3 || d.domanda.length > 95);
   if (d.emoji) box.appendChild(el("p", "emoji", d.emoji));
   if (!sorgenti.length) return;
   var a = brano = new Audio(), n = 0, b = el("button", "btn giallo"), nota = el("p");

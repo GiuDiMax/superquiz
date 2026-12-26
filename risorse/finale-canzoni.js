@@ -33,7 +33,7 @@ window.FINALE.canzoni = [
     remoto: "https://download.m-live.com/samples/MID/4534.MP3" },
 
   { id: "c4", titolo: "Quelli che benpensano", artista: "Frankie hi-nrg mc", anno: 1997,
-    nazione: "Italia", album: "La morte dei miracoli", daVerificare: true,
+    nazione: "Italia", album: "La morte dei miracoli",
     audio: "risorse/audio/finale/quelli-che-benpensano.mp3",
     remoto: "https://download.m-live.com/samples/MID/14045.MP3" },
 

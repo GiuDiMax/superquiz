@@ -20,7 +20,7 @@ Apri il file con un editor di testo (anche Blocco note), salva e ricarica la pag
 |---|---|
 | `risorse/domande.js` | La Tombolona del Sapere |
 | `risorse/brani.js` | Jingle Bomb! |
-| `risorse/film.js` | Pandoro o Panettone? |
+| `risorse/film.js`, `risorse/musica.js` | Pandoro o Panettone? |
 | `risorse/canzoni.js` | La Sarabanda sotto l’Albero |
 | `risorse/finale-canzoni.js`, `risorse/finale-film.js` | Il Cenone dei Campioni (le regole del punteggio sono in cima a `gioco6.html`) |
 

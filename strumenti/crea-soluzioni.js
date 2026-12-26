@@ -18,7 +18,7 @@ const leggi = (f) => fs.readFileSync(path.join(RADICE, f), "utf8");
 /* ---------- Dati e regole, presi dai file del gioco ---------- */
 const mondo = { window: {} };
 vm.createContext(mondo);
-["domande", "brani", "film", "canzoni", "finale-canzoni", "finale-film"].forEach((n) =>
+["domande", "brani", "film", "musica", "canzoni", "finale-canzoni", "finale-film"].forEach((n) =>
   vm.runInContext(leggi("risorse/" + n + ".js"), mondo, { filename: n + ".js" }));
 const DATI = mondo.window.SUPERQUIZ_DATI;
 const FINALE = mondo.window.FINALE;
@@ -120,17 +120,21 @@ function gioco3() {
     voto: { domanda: "Quale ha il voto più alto su IMDb?", scrivi: (n) => n.toLocaleString("it-IT", { minimumFractionDigits: 1 }) + " su IMDb" },
     durata: { domanda: "Quale dura di più?", scrivi: (n) => `${Math.floor(n / 60)} h ${n % 60} min (${n} minuti)` },
     oscar: { domanda: "Quale ha vinto più Oscar?", scrivi: (n) => n + " Oscar" },
-    anno: { domanda: "Quale è uscito prima?", minore: true, scrivi: (n) => "uscito nel " + n }
+    anno: { domanda: "Quale è uscito prima?", minore: true, scrivi: (n) => "uscito nel " + n },
+    "m-durata": { campo: "durata", domanda: "Quale brano dura di più?", scrivi: (n) => `${Math.floor(n / 60)} min ${n % 60} s` },
+    "m-anno": { campo: "anno", domanda: "Quale brano è uscito prima?", minore: true, scrivi: (n) => "uscito nel " + n },
+    "m-ascolti": { campo: "ascolti", domanda: "Quale ha più ascolti su Spotify?", scrivi: (n) => num(n) + " milioni di ascolti" }
   };
-  const d = DATI.film;
-  const sfide = d.sfide.map((s) => {
-    const t = TIPI[s.tipo], f = (s.film || []).map((c) => d.film[c]);
-    if (!t || f.length !== 2 || !f.every((x) => x && typeof x[s.tipo] === "number")) return null;
-    const a = f[0][s.tipo], b = f[1][s.tipo];
-    return { tipo: s.tipo, f, giusti: a === b ? [true, true] : [(a > b) !== !!t.minore, (b > a) !== !!t.minore] };
+  const scelte = estrai("gioco3.html", /CINEMA = (\[[^\]]*\])/);
+  const leggiSfide = (d, elenco, prefisso, solo) => d.sfide.filter((s) => !solo || solo.includes(s.id)).map((s) => {
+    const tipo = prefisso + s.tipo, t = TIPI[tipo], f = (s.film || []).map((c) => d[elenco][c]), campo = t && (t.campo || tipo);
+    if (!t || f.length !== 2 || !f.every((x) => x && typeof x[campo] === "number")) return null;
+    const a = f[0][campo], b = f[1][campo];
+    return { tipo, campo, f, giusti: a === b ? [true, true] : [(a > b) !== !!t.minore, (b > a) !== !!t.minore] };
   }).filter(Boolean);
+  const sfide = leggiSfide(DATI.film, "film", "", scelte).concat(leggiSfide(DATI.musica, "brani", "m-"));
   let out = righe([
-    ["Come si gioca", `<b>A turni.</b> ${sfide.length} sfide tra due film. La squadra di turno ne sceglie uno; poi tocca alla successiva.`],
+    ["Come si gioca", `<b>A turni.</b> ${sfide.length} sfide, metà tra due film e metà tra due brani (con anteprima). La squadra di turno sceglie; poi tocca alla successiva.`],
     ["Risposta giusta", `${segno(PUNTI_FILM)} punti.`],
     ["Risposta sbagliata", `${segno(-Math.round(PUNTI_FILM * PENALITA))} punti.`],
     ["Parità", "Se i due valori sono uguali, sono giuste entrambe le risposte."],
@@ -143,7 +147,7 @@ function gioco3() {
     if (!lista.length) return;
     out += `<div class="gruppo"><h3>${TIPI[tipo].domanda}</h3>` + lista.map((s) =>
       `<div class="duello"><div class="num">${++n}</div>` + s.f.map((f, i) =>
-        `<div class="film ${s.giusti[i] ? "giusto" : ""}"><b>${s.giusti[i] ? "✔ " : ""}${h(f.titolo)}</b><span>${TIPI[tipo].scrivi(f[tipo])}</span></div>`).join("") + "</div>").join("") + "</div>";
+        `<div class="film ${s.giusti[i] ? "giusto" : ""}"><b>${s.giusti[i] ? "✔ " : ""}${h(f.titolo)}${f.artista ? " – " + h(f.artista) : ""}</b><span>${TIPI[tipo].scrivi(f[TIPI[tipo].campo || tipo])}</span></div>`).join("") + "</div>").join("") + "</div>";
   });
   return out;
 }

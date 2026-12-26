@@ -136,15 +136,16 @@ window.SUPERQUIZ_DATI.tabellone = {
           immagine: "risorse/img/tabellone/arte-200.webp",
           risposta: "«Apollo e Dafne» – Gian Lorenzo Bernini\nGalleria Borghese, Roma" },
         { punti: 300,
-          domanda: "Da quale opera è tratto questo dettaglio? Titolo e autore",
+          domanda: "Da chi è stata commissionata la Cappella Sistina?",
           immagine: "risorse/img/tabellone/arte-300.webp",
-          risposta: "«Ritratto dei coniugi Arnolfini» – Jan van Eyck\nNational Gallery, Londra" },
+          risposta: "Da papa Sisto IV\n(gli affreschi della volta li volle poi Giulio II)" },
         { punti: 400,
           domanda: "Titolo, autore e museo dove si trova?",
           immagine: "risorse/img/tabellone/arte-400.webp",
           risposta: "«Cristo velato» – Giuseppe Sanmartino\nCappella Sansevero, Napoli" },
         { punti: 500,
           domanda: "Nel suo periodo a Parigi Amedeo Modigliani ebbe una relazione con una poetessa russa: di chi si trattava?",
+          immagine: "risorse/img/tabellone/arte-500.webp",
           risposta: "Anna Achmatova" }
       ]
     }

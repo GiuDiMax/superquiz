@@ -59,13 +59,13 @@ window.SUPERQUIZ_DATI.sarabanda = {
     { titolo: "Dancing Queen", artista: "ABBA", anno: 1976,
       audio: "risorse/audio/dancing-queen.mp3",
       remoto: "https://download.m-live.com/samples/MID/1489.MP3" },
-    { titolo: "Billie Jean", artista: "Michael Jackson", anno: 1982, daVerificare: true,
+    { titolo: "Billie Jean", artista: "Michael Jackson", anno: 1983,
       audio: "risorse/audio/billie-jean.mp3",
       remoto: "https://download.m-live.com/samples/MID/7971.MP3" }
   ],
 
   multitraccia: [
-    { titolo: "Yes I Know My Way", artista: "Pino Daniele", anno: 1981, daVerificare: true,
+    { titolo: "Yes I Know My Way", artista: "Pino Daniele", anno: 1981,
       cartella: "risorse/audio/yes-i-know-my-way/",
       remoto: "https://download.m-live.com/samples/multitraccia/preview_samples/400/",
       tracce: [
