@@ -110,15 +110,15 @@ window.SUPERQUIZ_DATI.tabellone = {
           domanda: "Nomina almeno 5 italiani che hanno vinto un Oscar",
           risposta: "Attori: Anna Magnani, Sophia Loren, Roberto Benigni\nRegisti (anche per il film straniero): Vittorio De Sica, Federico Fellini, Elio Petri, Bernardo Bertolucci, Giuseppe Tornatore, Gabriele Salvatores, Paolo Sorrentino\nSceneggiatori: Pietro Germi, Ennio De Concini, Alfredo Giannetti\nMusica: Nino Rota, Giorgio Moroder, Nicola Piovani, Ennio Morricone, Dario Marianelli\nScenografia: Dante Ferretti, Francesca Lo Schiavo, Ferdinando Scarfiotti, Osvaldo Desideri, Bruno Cesari, Gianni Quaranta, Elio Altramura, Dario Simoni\nCostumi: Milena Canonero, Piero Gherardi, Danilo Donati, Vittorio Nino Novarese, Franca Squarciapino, Gabriella Pescucci\nFotografia: Vittorio Storaro, Pasqualino De Santis, Tony Gaudio, Mauro Fiore\nMontaggio: Gabriella Cristiani, Pietro Scalia\nTrucco ed effetti: Manlio Rocchetti, Alessandro Bertolazzi, Giorgio Gregorini, Carlo Rambaldi\nOscar onorari: Michelangelo Antonioni, Lina Wertmüller, Dino De Laurentiis, Piero Tosi\nA tua scelta: Frank Capra (nato in Italia, americano), Luciana Arrighi (italo-australiana)" },
         { punti: 300,
-          domanda: "Da quale regione del Nord Italia viene il frico, questo piatto tipico?",
-          immagine: "risorse/img/tabellone/italia-frico.webp",
-          risposta: "Friuli-Venezia Giulia" },
-        { punti: 400,
           domanda: "Chi era il Presidente del Consiglio italiano nel 1999?",
           risposta: "Massimo D’Alema" },
-        { punti: 500,
+        { punti: 400,
           domanda: "Nomina 3 premi Nobel italiani",
-          risposta: "Letteratura: Carducci, Deledda, Pirandello, Quasimodo, Montale, Dario Fo\nFisica: Marconi, Fermi, Segrè, Rubbia, Giacconi, Parisi\nMedicina: Golgi, Bovet, Luria, Dulbecco, Levi-Montalcini, Capecchi\nChimica: Giulio Natta\nPace: Ernesto Teodoro Moneta\nEconomia: Franco Modigliani" }
+          risposta: "Letteratura: Carducci, Deledda, Pirandello, Quasimodo, Montale, Dario Fo\nFisica: Marconi, Fermi, Segrè, Rubbia, Giacconi, Parisi\nMedicina: Golgi, Bovet, Luria, Dulbecco, Levi-Montalcini, Capecchi\nChimica: Giulio Natta\nPace: Ernesto Teodoro Moneta\nEconomia: Franco Modigliani" },
+        { punti: 500,
+          domanda: "Da quale regione del Nord Italia viene il frico, questo piatto tipico?",
+          immagine: "risorse/img/tabellone/italia-frico.webp",
+          risposta: "Friuli-Venezia Giulia" }
       ]
     },
     {
