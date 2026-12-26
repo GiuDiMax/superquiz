@@ -302,6 +302,8 @@ kbd{font:inherit;font-weight:800;border:2px solid #bfae86;border-bottom-width:4p
 <script src="risorse/finale-canzoni.js"></script>
 <script src="risorse/finale-film.js"></script>
 <script src="risorse/squadre.js"></script>
+<script src="risorse/scorta-lista.js"></script>
+<script src="risorse/scorta.js"></script>
 <script>
 (function () {
 "use strict";
@@ -601,7 +603,7 @@ function disegnaPuzzle(id, u) {
 /* ---------- Musica ----------
    L'audio gira in ciclo (può durare meno dei quattro indizi). Se il file sul computer manca si usa «remoto». */
 function creaAudio(id) {
-  var d = manche[id].d, sorgenti = [d.audio, d.remoto].filter(Boolean), a = new Audio(), n = 0;
+  var d = manche[id].d, sorgenti = [d.audio && Scorta.src(d.audio), d.remoto].filter(Boolean), a = new Audio(), n = 0;
   audio = a; audioRotto = !sorgenti.length; a.preload = "auto"; a.loop = true;
   a.addEventListener("error", function () {
     if (audio !== a) return;

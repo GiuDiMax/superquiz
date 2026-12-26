@@ -51,6 +51,7 @@ window.SUPERQUIZ_DATI.tabellone = {
       domande: [
         { punti: 100,
           domanda: "Indovina il brano",
+          audio: "risorse/audio/tabellone/musica-100.mp3",
           remoto: "https://download.m-live.com/samples/MID/5428.MP3",
           risposta: "«Dolcenera» – Fabrizio De André" },
         { punti: 200,

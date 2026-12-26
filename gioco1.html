@@ -172,6 +172,8 @@
 
 <script src="risorse/domande.js"></script>
 <script src="risorse/squadre.js"></script>
+<script src="risorse/scorta-lista.js"></script>
+<script src="risorse/scorta.js"></script>
 <script>
 (function () {
 "use strict";
@@ -272,7 +274,7 @@ function aggiorna() {
 var brano = null;
 function ferma() { if (brano) brano.pause(); brano = null; }
 function disegnaMedia(d, suona) {
-  var box = $("p-media"), sorgenti = [d.audio, d.remoto].filter(Boolean);
+  var box = $("p-media"), sorgenti = [d.audio && Scorta.src(d.audio), d.remoto].filter(Boolean);
   ferma(); box.textContent = "";
   box.closest(".scheda").classList.toggle("figurata", !!d.immagine);
   $("p-figura").setAttribute("aria-hidden", String(!d.immagine));

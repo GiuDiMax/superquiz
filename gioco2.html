@@ -198,6 +198,8 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
 
 <script src="risorse/brani.js"></script>
 <script src="risorse/squadre.js"></script>
+<script src="risorse/scorta-lista.js"></script>
+<script src="risorse/scorta.js"></script>
 <script>
 (function () {
 "use strict";
@@ -507,7 +509,7 @@ function disegnaAscolto(b, suona) {
     ["play", "pause", "ended"].forEach(function (e) { a.addEventListener(e, adegua); });
     a.addEventListener("timeupdate", function () { pieno.style.width = (a.duration ? a.currentTime / a.duration * 100 : 0) + "%"; });
     a.addEventListener("error", guasto);
-    a.src = b.audio;
+    a.src = Scorta.src(b.audio);
     adegua(); barra.setAttribute("aria-hidden", "true"); barra.appendChild(pieno); riga.append(tasto, barra); box.appendChild(riga);
     if (suona) tasto.click();                                                      // al clic sulla carta parte da sola
     return;
