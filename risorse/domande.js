@@ -132,7 +132,7 @@ window.SUPERQUIZ_DATI.tabellone = {
           immagine: "risorse/img/tabellone/arte-100.webp",
           risposta: "«Amore e Psiche» – Antonio Canova\nMuseo del Louvre, Parigi" },
         { punti: 200,
-          domanda: "Da quale opera è tratto questo dettaglio? Titolo e autore",
+          domanda: "Da quale opera è tratto questo dettaglio? Basta il titolo o l’autore",
           immagine: "risorse/img/tabellone/arte-200.webp",
           risposta: "«Apollo e Dafne» – Gian Lorenzo Bernini\nGalleria Borghese, Roma" },
         { punti: 300,
