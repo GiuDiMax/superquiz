@@ -16,23 +16,23 @@
 window.FINALE = window.FINALE || {};
 
 window.FINALE.canzoni = [
-  { id: "c1", titolo: "With or Without You", artista: "U2", anno: 1987,
-    nazione: "Irlanda", album: "The Joshua Tree",
-    audio: "risorse/audio/finale/with-or-without-you.mp3" },
+  { id: "c1", titolo: "Africa", artista: "Toto", anno: 1982,
+    nazione: "Stati Uniti", album: "Toto IV",
+    audio: "risorse/audio/finale/africa.mp3" },
 
-  { id: "c2", titolo: "Sweet Dreams (Are Made of This)", artista: "Eurythmics", anno: 1983,
-    nazione: "Regno Unito", album: "Sweet Dreams (Are Made of This)",
-    audio: "risorse/audio/finale/sweet-dreams.mp3" },
+  { id: "c2", titolo: "Don't You (Forget About Me)", artista: "Simple Minds", anno: 1985,
+    nazione: "Regno Unito", album: "The Breakfast Club",
+    audio: "risorse/audio/finale/dont-you-forget-about-me.mp3" },
 
-  { id: "c3", titolo: "La terra dei cachi", artista: "Elio e le Storie Tese", anno: 1996,
-    nazione: "Italia", album: "Eat the Phikis",
-    audio: "risorse/audio/finale/la-terra-dei-cachi.mp3" },
+  { id: "c3", titolo: "Centro di gravità permanente", artista: "Franco Battiato", anno: 1981,
+    nazione: "Italia", album: "La voce del padrone",
+    audio: "risorse/audio/finale/centro-di-gravita-permanente.mp3" },
 
-  { id: "c4", titolo: "Svalutation", artista: "Adriano Celentano", anno: 1976,
-    nazione: "Italia", album: "Svalutation",
-    audio: "risorse/audio/finale/svalutation.mp3" },
+  { id: "c4", titolo: "Splendido splendente", artista: "Rettore", anno: 1979,
+    nazione: "Italia", album: "Brivido divino",
+    audio: "risorse/audio/finale/splendido-splendente.mp3" },
 
-  { id: "c5", titolo: "Pigro", artista: "Ivan Graziani", anno: 1978,
-    nazione: "Italia", album: "Pigro",
-    audio: "risorse/audio/finale/pigro.mp3" }
+  { id: "c5", titolo: "Nuntereggae più", artista: "Rino Gaetano", anno: 1978,
+    nazione: "Italia", album: "Nuntereggae più",
+    audio: "risorse/audio/finale/nuntereggae-piu.mp3" }
 ];
