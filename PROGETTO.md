@@ -46,6 +46,7 @@ HTML, CSS e JavaScript senza build. In locale basta il doppio clic su `gioco.htm
 | `risorse/nuvola.js` | salvataggio online della sessione (si riprende da un altro dispositivo) |
 | `risorse/stile.css` | grafica comune |
 | `iscrizioni.html` | modulo di iscrizione (prima per telefono) |
+| `regole.html` | presentazione animata delle regole, su `/regole` (i punteggi sono scritti nella pagina) |
 | `admin/` | pannello e PDF delle soluzioni |
 | `functions/` | password (`_middleware.js`), API iscrizioni e sessione |
 | `strumenti/` | schema del database, PDF, esportazione iscritti, preparazione tracce |
@@ -66,7 +67,7 @@ Nel browser squadre e punteggi restano in `localStorage` (chiavi `superquiz.*`).
 
 Servono le variabili `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` (non salvarle nel progetto).
 
-Si pubblica da una **copia** della cartella che contiene: `gioco*.html`, `iscrizioni.html`, `favicon.ico`, `_headers`,
+Si pubblica da una **copia** della cartella che contiene: `gioco*.html`, `iscrizioni.html`, `regole.html`, `favicon.ico`, `_headers`,
 `functions/`, `admin/`, `risorse/`. Da `risorse/audio` vanno tenuti tutti gli mp3 (non le copie `.mp3.js` delle canzoni M-Live).
 Le canzoni M-Live (Sarabanda, finale, Dolcenera) sono nel repo privato e sul sito dietro password: **da togliere dopo la festa**
 (anche dalla storia di git). Poi, dalla copia:
