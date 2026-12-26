@@ -19,6 +19,7 @@
   border-radius:22px;padding:clamp(10px,1.4vw,26px);border-left:12px solid var(--cat)}
 .cat h2{font:400 clamp(22px,2.4vw,46px)/1.05 var(--titoli)}
 .cat p{font-weight:700;font-size:clamp(15px,1.1vw,21px);line-height:1.35}
+.cat p.bonus{font-weight:800;background:var(--giallo);border-radius:10px;padding:5px 9px}
 .casella{position:relative;min-width:0;min-height:0;padding:8px 8px 34px;border-radius:20px;background:var(--cat);color:var(--inchiostro);overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   box-shadow:inset 0 -8px 0 rgba(16,39,46,.26),inset 0 3px 0 rgba(255,255,255,.42);transition:transform .18s var(--molla),filter .18s;
@@ -270,7 +271,7 @@ function disegnaTabellone() {
     var fila = el("section", "fila"), testa = el("div", "cat"), ids = Object.keys(canzoni).filter(function (id) { return canzoni[id].cat === cat; });
     fila.setAttribute("aria-label", cat.nome); fila.style.setProperty("--cat", cat.colore); fila.style.setProperty("--quante", ids.length || 1);
     testa.append(el("h2", "", cat.nome), el("p", "", spiega[cat.chiave]),
-      el("p", "", "Bonus: cantante +" + regole.bonusArtista + ", anno +" + regole.bonusAnno + "."));
+      el("p", "bonus", "Bonus +" + regole.bonusAnno + " se indovinano l’anno, +" + regole.bonusArtista + " se indovinano l’artista."));
     fila.appendChild(testa);
     ids.forEach(function (id, i) {
       var b = el("button", "casella"); b.type = "button"; b.style.setProperty("--i", i); b.dataset.cella = id;
