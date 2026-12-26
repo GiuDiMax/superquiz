@@ -145,6 +145,11 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
   #p-elenco .scelta-sq{max-width:none}
   .piede .btn{flex:1}
 }
+/* Locandine verticali */
+.cover{aspect-ratio:2/3}
+.arte .cover{aspect-ratio:2/3;height:100%}
+.arte .figura{height:clamp(160px,48vh,460px)}
+@media (max-width:760px){.cover{aspect-ratio:auto}.arte .figura{height:150px}.arte .cover{aspect-ratio:2/3}}
 </style>
 </head>
 <body>
@@ -165,7 +170,7 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
   <div id="turno" role="group" aria-labelledby="t-titolo">
     <h2 id="t-titolo">Tocca a</h2>
   </div>
-  <div id="carte" role="group" aria-label="Carte dei brani"></div>
+  <div id="carte" role="group" aria-label="Carte dei film"></div>
 </main>
 <section id="squadre" aria-label="Squadre e punteggi"></section>
 
@@ -183,7 +188,7 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
         <p id="p-artista"></p>
       </div>
       <p class="pop"><b id="p-ascolti"></b><span id="p-posto"></span></p>
-      <div id="ascolto"></div>
+      <div id="ascolto" hidden></div>
       <div id="p-squadre" role="group" aria-labelledby="p-chi">
         <h3 id="p-chi">Punti assegnati a (tocca per correggere)</h3>
         <div id="p-elenco"></div>
@@ -204,9 +209,9 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
 <script>
 (function () {
 "use strict";
-var SQ = window.Superquiz, el = SQ.el, COLORI = SQ.COLORI, G = "brani", QUANTE = 25;
+var SQ = window.Superquiz, el = SQ.el, COLORI = SQ.COLORI, G = "filmvoti", QUANTE = 25;
 var $ = function (id) { return document.getElementById(id); };
-var dati = (window.SUPERQUIZ_DATI || {})[G] || {}, regole = dati.regole || {};
+var dati = (window.SUPERQUIZ_DATI || {}).brani || {}, regole = dati.regole || {};
 var brani = {};               // id carta ("b1") -> campi di brani.js + { punti, bomba, cover }
 var ids = [], bottoni = [];   // bottoni[posizione]
 var mostrata = null, popup = $("popup");
@@ -221,12 +226,12 @@ function preparaBrani() {
   if (lista.length !== QUANTE) return "In risorse/brani.js servono " + QUANTE + " brani: ora sono " + lista.length + ".";
   for (var i = 0; i < lista.length; i++) {
     var b = lista[i];
-    if (!b || !b.titolo || typeof b.ascolti !== "number" || !(b.ascolti >= 0)) return "In risorse/brani.js il brano numero " + (i + 1) + " non ha il titolo, oppure gli ascolti non sono un numero.";
+    if (!b || !b.titolo || typeof b.voto !== "number" || !(b.voto >= 0)) return "In risorse/brani.js il brano numero " + (i + 1) + " non ha il titolo, oppure il voto non è un numero.";
     brani["b" + (i + 1)] = Object.assign({}, b);
     ids.push("b" + (i + 1));
   }
   /* Dal più al meno ascoltato; a parità resta l'ordine del file. */
-  var classifica = ids.slice().sort(function (x, y) { return brani[y].ascolti - brani[x].ascolti || ids.indexOf(x) - ids.indexOf(y); });
+  var classifica = ids.slice().sort(function (x, y) { return brani[y].voto - brani[x].voto || ids.indexOf(x) - ids.indexOf(y); });
   var salvi = QUANTE - regole.bombe;
   classifica.forEach(function (id, r) {
     var b = brani[id];
@@ -237,7 +242,7 @@ function preparaBrani() {
   });
   return "";
 }
-function ascolti(b) { return b.ascolti.toLocaleString("it-IT") + " ascolti"; }
+function ascolti(b) { return "IMDb " + b.voto.toLocaleString("it-IT", { minimumFractionDigits: 1 }); }
 /* "50 + bonus difficoltà 30". Vuoto per le bombe, o se le regole sono cambiate a partita iniziata. */
 function dettaglio(u, b) { return !u.bomba && u.punti === b.punti ? regole.base + " + bonus difficoltà " + b.bonus : ""; }
 function mescola() {
@@ -271,7 +276,7 @@ function sistema() {
   if (o.length !== ids.length || ids.some(function (id) { return o.indexOf(id) < 0; })) g.ordine = mescola();
   Object.keys(g.usate).forEach(function (id) {
     if (!brani[id]) delete g.usate[id];
-    else if (!proprietaria(g.usate[id]) && !g.usate[id].scoperta) { delete g.usate[id]; testo = "Brano di nuovo in gioco, punti annullati"; }
+    else if (!proprietaria(g.usate[id]) && !g.usate[id].scoperta) { delete g.usate[id]; testo = "Film di nuovo in gioco, punti annullati"; }
   });
   /* Annullato un «Rimetti in gioco»: torna anche il turno di allora. */
   if (g.rimessa && g.usate[g.rimessa.id]) { g.turno = g.rimessa.turno; g.ultima = g.rimessa.id; g.rimessa = null; }
@@ -398,12 +403,12 @@ function aggiorna() {
   });
 
   var resto = daGiocare(), bombe = resto.filter(function (id) { return brani[id].bomba; }).length;
-  var testo = "Meno ascolti, più punti. " + (bombe === 1 ? "Resta 1 bomba" : bombe ? "Restano " + bombe + " bombe" : "Niente più bombe");
-  if (resto.length === QUANTE) testo = "Meno ascolti, più punti. Attenti: i " + bombe + " meno ascoltati sono bombe";
+  var testo = "Voto più basso, più punti. " + (bombe === 1 ? "Resta 1 bomba" : bombe ? "Restano " + bombe + " bombe" : "Niente più bombe");
+  if (resto.length === QUANTE) testo = "Voto più basso, più punti. Attenti: i " + bombe + " voti peggiori sono bombe";
   if (resto.length === bombe) {
     var max = Math.max.apply(null, squadre.map(function (t) { return t.punti; }));
     var primi = squadre.filter(function (t) { return t.punti === max; }).map(SQ.nomeDi);
-    testo = (bombe ? "Restano solo bombe: " : "Brani finiti: ") + (primi.length === 1 ? "in testa " + primi[0] : "parità tra " + primi.slice(0, -1).join(", ") + " e " + primi[primi.length - 1]);
+    testo = (bombe ? "Restano solo bombe: " : "Film finiti: ") + (primi.length === 1 ? "in testa " + primi[0] : "parità tra " + primi.slice(0, -1).join(", ") + " e " + primi[primi.length - 1]);
   }
   $("stato").textContent = testo;
 
@@ -553,7 +558,7 @@ function mostra(id, nuova, clic) {
   $("p-titolo").textContent = b.titolo;
   $("p-artista").textContent = b.artista || "";
   $("p-ascolti").textContent = ascolti(b);
-  $("p-posto").textContent = "su Spotify, " + (b.posto === QUANTE ? "il meno ascoltato" : b.posto === 1 ? "il più ascoltato" : b.posto + "° più ascoltato") + " dei " + QUANTE;
+  $("p-posto").textContent = (b.posto === QUANTE ? "il voto più basso" : b.posto === 1 ? "il voto più alto" : b.posto + "° per voto") + " dei " + QUANTE;
   $("p-figura").textContent = ""; $("p-figura").appendChild(copertina(id));
   if (u.bomba) {
     var ordigno = el("img", "scoppio"); ordigno.alt = ""; ordigno.onerror = function () { ordigno.remove(); };
@@ -617,7 +622,7 @@ $("chiudi").addEventListener("click", function () { if (!bloccato()) SQ.chiudi(p
 $("copri").addEventListener("click", function () {
   if (bloccato()) return;
   copri(mostrata); SQ.chiudi(popup);
-  SQ.avvisa("Brano di nuovo in gioco, punti restituiti");
+  SQ.avvisa("Film di nuovo in gioco, punti restituiti");
 });
 popup.addEventListener("close", function () {
   var id = mostrata, g = gioco();
