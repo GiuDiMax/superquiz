@@ -92,7 +92,7 @@
 
 .piede{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #chiudi{min-width:150px}
-.coriandolo{position:fixed;left:0;top:0;width:13px;height:20px;border-radius:3px;pointer-events:none;z-index:5}
+.coriandolo{position:absolute;left:0;top:0;width:13px;height:20px;border-radius:3px;pointer-events:none;z-index:5}
 
 @media (min-width:761px){body{height:100vh;height:100dvh;min-height:520px}}
 @media (min-width:761px) and (max-height:760px){
@@ -412,7 +412,7 @@ function coriandoli(da) {
   if (SQ.calmo.matches || !da.animate) return;
   var r = da.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top;
   for (var i = 0; i < 44; i++) (function (c) {
-    c.style.background = COLORI[i % 5]; popup.appendChild(c);
+    c.style.background = COLORI[i % 5]; SQ.strato(popup).appendChild(c);
     var ang = -Math.PI / 2 + (Math.random() - .5) * 2.4, f = 180 + Math.random() * 420, dx = Math.cos(ang) * f, dy = Math.sin(ang) * f, g = Math.random() * 900;
     c.animate([
       { transform: "translate(" + x + "px," + y + "px) rotate(0deg)", opacity: 1, easing: "cubic-bezier(.1,.7,.4,1)" },

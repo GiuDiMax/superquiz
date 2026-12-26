@@ -70,7 +70,7 @@ main{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
 .bomba .arte .cover{transform:rotate(-6deg);filter:grayscale(.6) brightness(.75)}
 .arte .scoppio{position:absolute;left:50%;top:50%;height:92%;width:auto;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 12px rgba(16,39,46,.5))}
 /* Effetti a schermo intero: fuori dalla scheda, così lo scossone non li sposta */
-.coriandolo,.onda,.lampo,.festa{position:fixed;left:0;top:0;pointer-events:none;z-index:5}
+.coriandolo,.onda,.lampo,.festa{position:absolute;left:0;top:0;pointer-events:none}
 .coriandolo{width:13px;height:20px;border-radius:3px}
 .onda{width:120px;height:120px;margin:-60px;border-radius:50%;border:16px solid var(--giallo)}
 .lampo{right:0;bottom:0;background:radial-gradient(circle at var(--x) var(--y),#fff 0,#ffcb3d 28%,#ff7a59 62%,transparent 100%)}
@@ -564,14 +564,14 @@ function mostra(id, nuova, clic) {
     if (u.bomba) innesca();
     setTimeout(function () {
       if (popup.open && mostrata === id && !popup.classList.contains("esce")) { if (u.bomba) esplodi(); else festeggia(u.punti); }
-    }, u.bomba ? 950 : 480);
+    }, u.bomba ? 950 : 560);                                   // dopo che il riquadro ha finito di entrare
   }
 }
 
 /* ---------- Effetti (solo quando la carta viene girata, mai con "meno animazioni") ---------- */
 function centro() { var r = $("p-figura").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
 function effetto(n, passi, durata) {
-  popup.appendChild(n);
+  SQ.strato(popup).appendChild(n);
   n.animate(passi, { duration: durata, fill: "both", easing: "ease-out" }).onfinish = function () { n.remove(); };
 }
 function schegge(quante, tinte, forza) {

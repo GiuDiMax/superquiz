@@ -432,6 +432,12 @@ function chiudi(dlg) {
   setTimeout(function () { if (dlg.open) dlg.close(); }, 180);
 }
 /* Esc chiude, Tab resta dentro la finestra. */
+/* Il livello degli effetti di un popup, creato al primo uso. */
+function strato(dlg) {
+  var n = dlg.querySelector(".effetti");
+  if (!n) { n = document.createElement("div"); n.className = "effetti"; n.setAttribute("aria-hidden", "true"); dlg.appendChild(n); }
+  return n;
+}
 function preparaFinestra(dlg) {
   dlg.addEventListener("cancel", function (e) { e.preventDefault(); chiudi(dlg); });
   dlg.addEventListener("keydown", function (e) {
@@ -559,7 +565,7 @@ function avvia(opz) {
 return {
   avvia: avvia, gioco: gioco, squadre: function () { return stato.squadre; }, nomeDi: nomeDi, salva: salva,
   assegna: assegna, correggi: correggi, rimetti: rimetti, variazione: variazione,
-  apri: apri, chiudi: chiudi, preparaFinestra: preparaFinestra, avvisa: avvisa,
+  apri: apri, chiudi: chiudi, preparaFinestra: preparaFinestra, strato: strato, avvisa: avvisa,
   nomeBase: nomeBase, el: el, bottone: bottone, immagine: immagine, conSegno: conSegno, leggibile: leggibile,
   COLORI: COLORI, ICONE: ICONE, calmo: calmo,
   nuvola: { meta: leggiMeta, scriviMeta: scriviMeta, chiavi: chiavi, applica: applica, disponibile: function () { return !soloMemoria; } }

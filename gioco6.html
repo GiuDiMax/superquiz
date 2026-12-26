@@ -153,7 +153,7 @@ kbd{font:inherit;font-weight:800;border:2px solid #bfae86;border-bottom-width:4p
 .palco .btn{min-height:52px;font-size:clamp(18px,1.4vw,25px)}
 .piede{flex:none;display:flex;gap:8px;flex-wrap:wrap}
 .piede .btn{flex:1 1 auto;padding:6px 10px;font-size:16px}
-.coriandolo{position:fixed;left:0;top:0;width:13px;height:20px;border-radius:3px;pointer-events:none;z-index:5}
+.coriandolo{position:absolute;left:0;top:0;width:13px;height:20px;border-radius:3px;pointer-events:none;z-index:5}
 
 /* Premiazione */
 #campione{width:min(1180px,calc(100vw - 24px));text-align:center;background:radial-gradient(circle at 50% 30%,#fffdf5,var(--panna) 55%,#f3dfae)}
@@ -830,7 +830,7 @@ function coriandoli(da) {
   if (SQ.calmo.matches || !da.animate) return;
   var r = da.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 3;
   for (var i = 0; i < 60; i++) (function (c) {
-    c.style.background = COLORI[i % 5]; popup.appendChild(c);
+    c.style.background = COLORI[i % 5]; SQ.strato(popup).appendChild(c);
     var ang = -Math.PI / 2 + (Math.random() - .5) * 2.6, f = 200 + Math.random() * 450, dx = Math.cos(ang) * f, dy = Math.sin(ang) * f, g = Math.random() * 900;
     c.animate([
       { transform: "translate(" + x + "px," + y + "px) rotate(0deg)", opacity: 1, easing: "cubic-bezier(.1,.7,.4,1)" },

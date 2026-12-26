@@ -43,6 +43,8 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
 /* Nella testata restano solo le icone; il nome resta per chi usa un lettore di schermo. */
 header .btn{min-width:60px;min-height:56px;padding:9px 16px}
 header .btn svg{width:28px;height:28px}
+/* Strato per coriandoli ed esplosioni nei popup: ritaglia tutto, così il riquadro non si allarga e le copertine non si spostano */
+.effetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
 header .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .btn.giallo{background:var(--giallo)}
 .btn.ok{background:var(--ok);color:#fff}
