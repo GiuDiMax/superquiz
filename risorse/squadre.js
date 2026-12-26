@@ -55,7 +55,7 @@ window.Superquiz = (function () {
 "use strict";
 
 var CHIAVE = "superquiz2.squadre", PREFISSO = "superquiz2.gioco.";
-var NUM_SQUADRE = 4, PASSO = 50, PENALITA = 0.5, MAX_STORIA = 60, LIMITE = 999999;
+var NUM_SQUADRE = 5, PASSO = 50, PENALITA = 0.5, MAX_STORIA = 60, LIMITE = 999999;
 var COLORI = ["#ff7a59", "#5ccbf2", "#ffcb3d", "#6fd98f", "#ffa9b8", "#c9d3d6"];
 function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
 var ICONE = {
@@ -96,7 +96,7 @@ function immagine(figura, genitore, src) {
 /* ---------- Lettura sicura: da qualsiasi contenuto a uno stato valido ---------- */
 /* Nomi di partenza, nello stesso ordine degli avatar (volpe, polpo, leone renna, gufo):
    si cambiano cliccandoci sopra nel pannello squadre. */
-var NOMI = ["Le Volpi Scintillanti", "I Polpi al Torrone", "I Leoni Renna", "I Gufi del Panettone"];
+var NOMI = ["Le Volpi Scintillanti", "I Polpi al Torrone", "I Leoni Renna", "I Gufi del Panettone", "Franco D’Alesio"];
 function nomeBase(t) { return NOMI[t.colore] || "Squadra " + String(t.id).slice(1); }
 function nuoveSquadre() {
   var r = [];
@@ -109,7 +109,7 @@ function pulisciSquadra(t) {
   if (/^Squadra \d+$/.test(r.nome)) r.nome = nomeBase(r);
   return r;
 }
-/* Le squadre sono sempre quattro: di un salvataggio vecchio restano le prime quattro,
+/* Le squadre sono sempre cinque: di un salvataggio vecchio restano le prime cinque,
    quelle che mancano si aggiungono con un colore (e un avatar) non ancora usato. */
 function pulisciSquadre(lista) {
   var visti = {}, r = (Array.isArray(lista) ? lista : []).map(pulisciSquadra).filter(function (t) {

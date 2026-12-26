@@ -287,7 +287,7 @@ tr,.voce,.duello,.riquadro,.allarme{break-inside:avoid}
 <ul class="indice">${NOMI_GIOCHI.map((n, i) => `<li><a href="#g${i + 1}"><span class="pallino">${i + 1}</span>${h(n)}</a></li>`).join("")}</ul>
 <h3>Regole generali</h3>
 ${righe([
-  ["Squadre", `Quattro: ${NOMI.map(h).join(", ")}. I nomi si cambiano cliccandoci sopra.`],
+  ["Squadre", `Cinque: ${NOMI.map(h).join(", ")}. I nomi si cambiano cliccandoci sopra.`],
   ["Punteggio", "I punti dei cinque giochi si sommano e possono andare sotto zero."],
   ["Correzioni", `I tasti − e + tolgono o aggiungono ${PASSO_MANUALE} punti; il punteggio si può anche scrivere a mano. «Annulla ultima» annulla l’ultima azione.`],
   ["Reset", "Azzera un solo gioco oppure tutto il Superquiz."]
