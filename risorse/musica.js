@@ -1,4 +1,4 @@
-/* Superquiz 2, le sfide sulla musica.
+/* Supermegaquiz Fritto, le sfide sulla musica.
    durata in secondi (Deezer API); anno e ascolti (milioni su Spotify) indicati a memoria:
    ascolti e anni da verificare. Anteprime di 30 secondi e copertine: Deezer (api.deezer.com). */
 window.SUPERQUIZ_DATI = window.SUPERQUIZ_DATI || {};

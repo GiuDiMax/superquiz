@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Il Cenone dei Campioni – Superquiz</title>
+<title>Il Cenone dei Campioni – Supermegaquiz Fritto</title>
 <link rel="icon" type="image/png" href="risorse/img/favicon.png">
 <link rel="apple-touch-icon" href="risorse/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b4351">
@@ -937,7 +937,7 @@ function disegnaPremiazione() {
     pioggia.appendChild(c);
   }
   var pari = primi.length > 1;
-  var titolo = el("h2", "", pari ? "Parità! Vincono entrambe" : "Campioni del Superquiz!"); titolo.id = "c-vince"; titolo.tabIndex = -1;
+  var titolo = el("h2", "", pari ? "Parità! Vincono entrambe" : "Campioni del Supermegaquiz Fritto!"); titolo.id = "c-vince"; titolo.tabIndex = -1;
   var podio = el("div", "podio");
   /* Terzo posto: la migliore delle squadre fuori dalla finale (più d'una se sono pari). */
   var fuori = SQ.squadre().filter(function (t) { return g.finaliste.indexOf(t.id) < 0; });

@@ -1,4 +1,4 @@
-/* Superquiz 2: domande nuove, da ricontrollare. */
+/* Supermegaquiz Fritto: domande nuove, da ricontrollare. */
 window.SUPERQUIZ_DATI = window.SUPERQUIZ_DATI || {};
 window.SUPERQUIZ_DATI.tabellone = {
  "categorie": [

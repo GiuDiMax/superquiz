@@ -215,11 +215,11 @@ function gioco6() {
 const oggi = new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
 const capitoli = [gioco1, gioco2, gioco3, gioco4, gioco6].map((f, i) => capitolo("g" + (i + 1), i + 1, NOMI_GIOCHI[i], f())).join("\n");
 const html = `<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>Christmas Superquiz – Soluzioni per il conduttore</title>
+<html lang="it"><head><meta charset="utf-8"><title>Supermegaquiz Fritto – Soluzioni per il conduttore</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <style>
 @page{size:A4;margin:13mm 11mm 15mm;
-  @bottom-left{content:"Christmas Superquiz · riservato al conduttore";font:9pt Figtree,"Segoe UI",sans-serif;color:#6b5a44}
+  @bottom-left{content:"Supermegaquiz Fritto · riservato al conduttore";font:9pt Figtree,"Segoe UI",sans-serif;color:#6b5a44}
   @bottom-right{content:"pagina " counter(page) " di " counter(pages);font:9pt Figtree,"Segoe UI",sans-serif;color:#6b5a44}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font:500 13pt/1.38 Figtree,"Segoe UI",Arial,sans-serif;color:#10272e}
@@ -277,7 +277,7 @@ tr,.voce,.duello,.riquadro,.allarme{break-inside:avoid}
 .film.giusto{background:#dcf3e2;border:2.5px solid #14603a;color:#10272e}
 .fotogramma img{flex:none;width:30%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;border:2px solid #0b4351}
 </style></head><body>
-<div class="testata"><h1>Christmas Superquiz</h1><p>Regolamento e soluzioni · ${h(oggi)}</p></div>
+<div class="testata"><h1>Supermegaquiz Fritto</h1><p>Regolamento e soluzioni · ${h(oggi)}</p></div>
 <div class="figure">${["albero", "pupazzo", "regali", "agrifoglio"].map((n) => immagine("risorse/img/natale-" + n + ".webp", 240, "image/png", "addobbo")).join("")}</div>
 <p class="riservato">Solo per il conduttore: non mostrare né inoltrare alle squadre.</p>
 <ul class="indice">${NOMI_GIOCHI.map((n, i) => `<li><a href="#g${i + 1}"><span class="pallino">${i + 1}</span>${h(n)}</a></li>`).join("")}</ul>

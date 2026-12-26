@@ -463,10 +463,10 @@ function avvisa(testo) {
 /* ---------- Reset ---------- */
 function preparaReset(opz) {
   var dlg = el("dialog"); dlg.id = "conferma"; dlg.setAttribute("aria-labelledby", "c-titolo");
-  dlg.innerHTML = '<h2 id="c-titolo" tabindex="-1">' + (opz.gioco ? "Che cosa vuoi azzerare?" : "Azzerare tutto il Superquiz 2?") + "</h2>" +
+  dlg.innerHTML = '<h2 id="c-titolo" tabindex="-1">' + (opz.gioco ? "Che cosa vuoi azzerare?" : "Azzerare tutto il Supermegaquiz Fritto?") + "</h2>" +
     (opz.gioco
       ? '<label class="opzione"><input type="radio" name="c-cosa" value="gioco" id="c-gioco"><span><b>Solo ' + opz.titolo + "</b>Questo gioco ricomincia da capo e si tolgono i punti fatti qui. I punti degli altri giochi e quelli messi a mano restano.</span></label>" +
-        '<label class="opzione"><input type="radio" name="c-cosa" value="tutto" id="c-tutto"><span><b>Tutto il Superquiz 2</b>Ricominciano tutti i giochi e i punteggi tornano a zero.</span></label>'
+        '<label class="opzione"><input type="radio" name="c-cosa" value="tutto" id="c-tutto"><span><b>Tutto il Supermegaquiz Fritto</b>Ricominciano tutti i giochi e i punteggi tornano a zero.</span></label>'
       : "<p>Ricominciano tutti i giochi e i punteggi tornano a zero.</p>") +
     '<label class="nomi" id="c-riga-nomi"><input type="checkbox" id="c-nomi"><span>Mantieni le squadre e i loro nomi</span></label>' +
     '<div class="scelte"><button class="btn" type="button" id="c-no">Non azzerare</button><button class="btn no" type="button" id="c-si">Azzera</button></div>';
@@ -524,7 +524,7 @@ function seguiNomi() {
    libero della testata. Le figure mancanti si tolgono da sole. Stile in stile.css. */
 function addobba() {
   if (document.querySelector(".natale")) return;
-  document.title = document.title.replace(/(Christmas )?Superquiz$/, "Superquiz 2");
+  document.title = document.title.replace(/(– )Superquiz$/, "$1Supermegaquiz Fritto");
   var fondo = el("div", "natale"), testata = document.querySelector("header"), azioni = testata && testata.querySelector(".azioni");
   fondo.setAttribute("aria-hidden", "true");
   fondo.append(el("i", "neve"), el("i", "neve lenta"), el("i", "luci"));
