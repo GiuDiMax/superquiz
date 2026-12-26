@@ -133,7 +133,7 @@ window.SUPERQUIZ_DATI.sarabanda = {
         { nome: "Voce guida maschile", file: "0 LEAD MALE OK.mp3" },
         { nome: "Melodia", file: "0 LEAD MELODY OK.mp3" }
       ] },
-    { titolo: "Hotel California", artista: "Eagles", anno: 1976,
+    { titolo: "Hotel California", artista: "Eagles", anno: "1976 (album) o 1977 (singolo)",
       cartella: "risorse/audio/hotel-california/",
       remoto: "https://download.m-live.com/samples/multitraccia/preview_samples/6852/",
       tracce: [
