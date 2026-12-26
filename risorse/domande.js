@@ -3,68 +3,68 @@ window.SUPERQUIZ_DATI = window.SUPERQUIZ_DATI || {};
 window.SUPERQUIZ_DATI.tabellone = {
  "categorie": [
   {
-   "id": "film",
-   "nome": "Film",
-   "immagine": "risorse/img/film.webp",
+   "id": "tennis",
+   "nome": "Tennis",
+   "immagine": "risorse/img/cat-tennis.webp",
    "colore": "#ff7a59",
    "domande": [
     {
      "punti": 100,
-     "domanda": "Quale film di Akira Kurosawa del 1954 ispirò il western «I magnifici sette»?",
-     "risposta": "I sette samurai"
+     "domanda": "Quale italiano vinse il Roland Garros nel 1976?",
+     "risposta": "Adriano Panatta"
     },
     {
      "punti": 200,
-     "domanda": "Quale film di Stanley Kubrick del 1975 ha scene girate alla sola luce delle candele, con obiettivi nati per la NASA?",
-     "risposta": "Barry Lyndon"
+     "domanda": "Chi ha vinto più volte il Roland Garros maschile, e quante?",
+     "risposta": "Rafael Nadal, 14 volte"
     },
     {
      "punti": 300,
-     "domanda": "Chi ha vinto più Oscar nella storia come interprete, con quattro statuette?",
-     "risposta": "Katharine Hepburn"
+     "domanda": "Chi è stato l'ultimo uomo a completare il Grande Slam nello stesso anno, nel 1969?",
+     "risposta": "Rod Laver"
     },
     {
      "punti": 400,
-     "domanda": "Qual è stato il primo film a vincere l'Oscar come miglior film, alla cerimonia del 1929?",
-     "risposta": "Ali (Wings)"
+     "domanda": "Chi vinse Wimbledon nel 2001 partendo con una wild card?",
+     "risposta": "Goran Ivanišević"
     },
     {
      "punti": 500,
-     "domanda": "Quale film di Béla Tarr del 1994, tratto da un romanzo di László Krasznahorkai, dura più di sette ore?",
-     "risposta": "Sátántangó"
+     "domanda": "Quali due tennisti giocarono la partita più lunga della storia, a Wimbledon 2010?",
+     "risposta": "John Isner e Nicolas Mahut"
     }
    ]
   },
   {
-   "id": "musica",
-   "nome": "Musica",
-   "immagine": "risorse/img/musica.webp",
+   "id": "meme",
+   "nome": "Meme",
+   "immagine": "risorse/img/cat-meme.webp",
    "colore": "#ffcb3d",
    "domande": [
     {
      "punti": 100,
-     "domanda": "Quale album dei Pink Floyd del 1975 contiene «Shine On You Crazy Diamond»?",
-     "risposta": "Wish You Were Here"
+     "domanda": "Quale canzone parte quando si viene «rickrollati»?",
+     "risposta": "«Never Gonna Give You Up» di Rick Astley"
     },
     {
      "punti": 200,
-     "domanda": "Quale album di Fabrizio De André del 1984 è cantato in genovese?",
-     "risposta": "Crêuza de mä"
+     "domanda": "Chi ha creato il personaggio di Pepe the Frog?",
+     "risposta": "Matt Furie"
     },
     {
      "punti": 300,
-     "domanda": "Chi ha composto l'opera «Wozzeck»?",
-     "risposta": "Alban Berg"
+     "domanda": "Chi ha disegnato il cane che dice «This is fine» in mezzo alle fiamme?",
+     "risposta": "KC Green"
     },
     {
      "punti": 400,
-     "domanda": "Quanti semitoni ci sono in un intervallo di quinta giusta?",
-     "risposta": "Sette"
+     "domanda": "Qual era il vero nome della gatta conosciuta come Grumpy Cat?",
+     "risposta": "Tardar Sauce"
     },
     {
      "punti": 500,
-     "domanda": "In che anno si tenne il primo Festival di Sanremo, e chi lo vinse?",
-     "risposta": "1951, Nilla Pizzi con «Grazie dei fiori»"
+     "domanda": "Come si chiamava la cagnolina giapponese diventata il volto di «Doge»?",
+     "risposta": "Kabosu"
     }
    ]
   },
@@ -76,94 +76,94 @@ window.SUPERQUIZ_DATI.tabellone = {
    "domande": [
     {
      "punti": 100,
-     "domanda": "Chi ha scritto «Il deserto dei Tartari»?",
-     "risposta": "Dino Buzzati"
+     "domanda": "Chi ha scritto «Il fu Mattia Pascal»?",
+     "risposta": "Luigi Pirandello"
     },
     {
      "punti": 200,
-     "domanda": "Come si chiama il villaggio immaginario di «Cent'anni di solitudine»?",
-     "risposta": "Macondo"
+     "domanda": "Chi ha scritto «Il maestro e Margherita»?",
+     "risposta": "Michail Bulgakov"
     },
     {
      "punti": 300,
-     "domanda": "Quale scrittrice italiana ricevette il premio Nobel per il 1926?",
-     "risposta": "Grazia Deledda"
+     "domanda": "In quale città è ambientato «La peste» di Albert Camus?",
+     "risposta": "Orano"
     },
     {
      "punti": 400,
-     "domanda": "Chi è l'autore del romanzo «L'uomo senza qualità»?",
-     "risposta": "Robert Musil"
+     "domanda": "Chi vinse il primo Premio Strega, nel 1947?",
+     "risposta": "Ennio Flaiano, con «Tempo di uccidere»"
     },
     {
      "punti": 500,
-     "domanda": "Chi fu il primo vincitore del Nobel per la letteratura, nel 1901?",
-     "risposta": "Sully Prudhomme"
+     "domanda": "Quale romanzo di Georges Perec è scritto senza mai usare la lettera «e»?",
+     "risposta": "«La scomparsa» (La Disparition)"
     }
    ]
   },
   {
    "id": "sport",
    "nome": "Sport",
-   "immagine": "risorse/img/italia.webp",
+   "immagine": "risorse/img/cat-sport.webp",
    "colore": "#6fd98f",
    "domande": [
     {
      "punti": 100,
-     "domanda": "Quanto è lunga ufficialmente una maratona?",
-     "risposta": "42 chilometri e 195 metri"
+     "domanda": "Quanti giocatori per squadra sono in acqua nella pallanuoto?",
+     "risposta": "Sette, portiere compreso"
     },
     {
      "punti": 200,
-     "domanda": "Quale nazionale vinse il primo Mondiale di calcio, nel 1930?",
-     "risposta": "L'Uruguay"
+     "domanda": "Quale nazionale ha vinto più Coppe del Mondo di rugby maschile?",
+     "risposta": "Il Sudafrica"
     },
     {
      "punti": 300,
-     "domanda": "Quale città italiana ospitò le Olimpiadi invernali del 1956?",
-     "risposta": "Cortina d'Ampezzo"
+     "domanda": "In quale città Usain Bolt stabilì i record del mondo di 100 e 200 metri, nel 2009?",
+     "risposta": "Berlino"
     },
     {
      "punti": 400,
-     "domanda": "A freccette, qual è la chiusura più alta possibile con tre tiri (finendo sul doppio)?",
-     "risposta": "170"
+     "domanda": "Chi vinse il primo Mondiale di Formula 1, nel 1950?",
+     "risposta": "Giuseppe «Nino» Farina"
     },
     {
      "punti": 500,
-     "domanda": "Chi fu il primo ciclista a vincere Giro e Tour nello stesso anno, nel 1949?",
-     "risposta": "Fausto Coppi"
+     "domanda": "Chi fu la prima italiana a vincere un oro olimpico nell'atletica, a Berlino 1936?",
+     "risposta": "Ondina Valla"
     }
    ]
   },
   {
    "id": "scienza",
    "nome": "Scienza",
-   "immagine": "risorse/img/arte.webp",
+   "immagine": "risorse/img/cat-scienza.webp",
    "colore": "#5ccbf2",
    "domande": [
     {
      "punti": 100,
-     "domanda": "Qual è l'elemento più abbondante nella crosta terrestre?",
-     "risposta": "L'ossigeno"
+     "domanda": "Su quale pianeta un giorno (la rotazione) dura più di un anno?",
+     "risposta": "Venere"
     },
     {
      "punti": 200,
-     "domanda": "Come si chiama il passaggio diretto dallo stato solido a quello gassoso?",
-     "risposta": "Sublimazione"
+     "domanda": "Qual è il numero atomico del carbonio?",
+     "risposta": "6"
     },
     {
      "punti": 300,
-     "domanda": "Qual è il simbolo chimico del tungsteno?",
-     "risposta": "W"
+     "domanda": "Quale organulo della cellula produce la maggior parte dell'ATP?",
+     "risposta": "Il mitocondrio"
     },
     {
      "punti": 400,
-     "domanda": "Quale scienziata realizzò con il suo gruppo la «Foto 51», decisiva per scoprire la struttura del DNA?",
-     "risposta": "Rosalind Franklin"
+     "domanda": "Quale particella scoprì J. J. Thomson nel 1897?",
+     "risposta": "L'elettrone"
     },
     {
      "punti": 500,
-     "domanda": "Come si chiama il limite di circa 1,4 masse solari oltre il quale una nana bianca non può reggersi?",
-     "risposta": "Limite di Chandrasekhar"
+     "domanda": "Quale astrofisica scoprì le prime pulsar, nel 1967?",
+     "risposta": "Jocelyn Bell Burnell"
     }
    ]
   }
