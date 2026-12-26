@@ -11,14 +11,14 @@ var VOLUME = .22, CHIAVE = "superquiz.sottofondo";
 /* Note come numeri MIDI; "." = pausa. Ogni battuta della melodia ha 8 crome, ogni accordo dura una battuta.
    ritmo: una lettera per croma (k cassa, s rullante, h piatto, t tic-tac, j sonagli, "." niente). */
 var BRANI = {
-  // Menu: natalizio e allegro, campanelle e sonagli (Do maggiore).
-  "gioco": { bpm: 108, voce: "campana", basso: "salto", ritmo: ["jkj.jsj.", "h.t.h.t."],
-    accordi: ["C", "Am", "F", "G", "C", "Em", "F", "G"],
-    melodia: "76 . 79 76 72 . 74 76|72 . 76 72 69 . . .|69 72 77 . 76 74 72 .|74 . 71 74 79 . . .|76 . 79 76 84 . 83 79|79 . 76 71 76 . . .|77 76 74 72 69 . 72 .|74 . . 79 74 71 67 ." },
-  // La Tombolona: da studio televisivo, attesa e pizzicato (La minore).
-  "gioco1": { bpm: 96, voce: "pizzico", basso: "passo", ritmo: ["k.h.s.h.", "t.t.t.t."],
-    accordi: ["Am", "Am", "Dm", "E", "Am", "F", "Dm", "E"],
-    melodia: "69 . 72 . 76 . 72 .|69 . 72 . 77 76 . .|74 . 77 . 81 . 77 .|76 . 71 . 68 . . .|81 . 76 . 72 . 76 .|77 . 72 . 69 . 72 .|74 72 74 . 77 . 74 .|76 . . 75 76 . . ." },
+  // Menu: sigla da quiz in tv, stacchi di ottoni e batteria dritta (Do maggiore).
+  "gioco": { bpm: 124, voce: "sigla", basso: "ottave", ritmo: ["khshkhsh", "khshkhss"], stacchi: [0, 3, 6],
+    accordi: ["C", "C", "F", "G", "C", "Am", "F", "G"],
+    melodia: "72 . 72 76 . 79 . .|84 . 83 84 . 79 . .|81 . 81 77 . 81 . 84|83 . . 79 74 . 79 .|72 . 72 76 . 79 . 84|88 . 84 . 81 . . .|81 . 84 . 81 . 77 .|79 79 . 79 . 83 86 ." },
+  // La Tombolona: il tempo per rispondere, orologio e basso che pulsa; a metà sale di mezzo tono.
+  "gioco1": { bpm: 100, voce: "marimba", basso: "pulsa", ritmo: ["ktttkttt", "ktttktts"],
+    accordi: ["Cm", "Cm", "Ab", "G", "C#m", "C#m", "A", "Ab"],
+    melodia: "72 . . 79 . . 75 .|72 . . 79 . . 80 79|68 . . 75 . . 72 .|67 . 71 . 74 . . .|73 . . 80 . . 76 .|73 . . 80 . . 81 80|69 . . 76 . . 73 .|68 . 72 . 75 . 80 ." },
   // Jingle Bomb: miccia accesa, basso ostinato e tic-tac (Re minore).
   "gioco2": { bpm: 120, voce: "quadra", basso: "ostinato", ritmo: ["ktttstt.", "ktttsttt"],
     accordi: ["Dm", "Dm", "Bb", "A", "Dm", "Gm", "Bb", "A"],
@@ -31,10 +31,10 @@ var BRANI = {
   "gioco4": { bpm: 118, voce: "ottoni", basso: "ottave", ritmo: ["khkhkhkh", "khshkhsh"],
     accordi: ["G", "Em", "C", "D", "G", "Em", "Am", "D"],
     melodia: "79 . 79 . . 74 79 .|. 76 . 71 76 . . .|76 . 79 . 84 . 79 .|78 . . 74 . 69 . .|83 . 79 . 74 . 79 .|. 83 . 79 76 . 71 .|72 76 81 . 79 76 72 .|74 . 78 . 81 . . ." },
-  // Finale: incalzante (Mi minore).
-  "gioco6": { bpm: 128, voce: "sega", basso: "ostinato", ritmo: ["khkhshkh", "kkshkkss"],
-    accordi: ["Em", "C", "D", "B", "Em", "Am", "C", "B"],
-    melodia: "76 . . 71 76 . 79 .|79 . . 76 72 . . .|78 . . 74 78 . 81 .|78 . 75 . 71 . . .|83 . . 79 76 . 79 .|81 . . 76 72 . 76 .|79 . 76 . 84 . 83 .|83 . . . 78 75 71 ." }
+  // Finale: la domanda che decide tutto, battito del cuore, archi e sinte che sale.
+  "gioco6": { bpm: 112, voce: "sinto", basso: "cuore", ritmo: ["kk..t.t.", "kk..t.tt"], stacchi: [0], archi: .09,
+    accordi: ["Dm", "Dm", "Bb", "Bb", "Gm", "Gm", "A", "A"],
+    melodia: "62 69 74 69 62 69 74 69|62 69 77 69 62 69 77 69|62 70 74 70 62 70 74 70|65 70 77 70 65 70 77 70|67 74 79 74 67 74 79 74|67 74 82 74 67 74 82 74|69 73 76 73 69 73 76 73|69 73 81 73 76 81 85 88" }
 };
 var pagina = (location.pathname.split("/").pop() || "gioco.html").replace(/\.html$/, "");
 var brano = BRANI[pagina] || BRANI.gioco;
@@ -42,7 +42,7 @@ var brano = BRANI[pagina] || BRANI.gioco;
 /* ---------- Composizione (una volta sola, poi si ripete in ciclo) ---------- */
 function hz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
 function accordo(nome) {                                  // "Am" → [fondamentale, terza, quinta]
-  var min = /m$/.test(nome), r = { C: 48, D: 50, E: 52, F: 53, G: 55, A: 57, Bb: 58, B: 59 }[nome.replace(/m$/, "")];
+  var min = /m$/.test(nome), r = { C: 48, "C#": 49, D: 50, E: 52, F: 53, G: 55, Ab: 56, A: 57, Bb: 58, B: 59 }[nome.replace(/m$/, "")];
   return [r, r + (min ? 3 : 4), r + 7];
 }
 function componi(b) {
@@ -69,6 +69,9 @@ function componi(b) {
     s.connect(fl); fl.connect(inviluppo(t, forza, .002, durata)); s.start(t, (t * 7.3) % .5); s.stop(t + durata + .02);
   }
   var VOCI = {
+    sigla: function (f, t) { nota("sawtooth", f, t, .11, .012, passo * 1.4, 3200); nota("sawtooth", f * 1.007, t, .08, .012, passo * 1.4, 3200); nota("square", f / 2, t, .04, .01, passo, 1500); },
+    marimba: function (f, t) { nota("sine", f, t, .28, .003, .5); nota("sine", f * 3.9, t, .05, .001, .08); },
+    sinto: function (f, t) { nota("square", f, t, .07, .004, passo * .8, 1400); nota("sine", f * 2, t, .04, .004, passo * .6); },
     campana: function (f, t) { nota("sine", f, t, .22, .004, .9); nota("sine", f * 2.76, t, .05, .002, .35); },
     pizzico: function (f, t) { nota("triangle", f, t, .3, .003, .32, 2600); nota("sine", f * 2, t, .06, .002, .15); },
     quadra: function (f, t) { nota("square", f, t, .1, .004, .2, 1800); },
@@ -77,6 +80,8 @@ function componi(b) {
     sega: function (f, t) { nota("sawtooth", f, t, .1, .008, passo * 2, 3000); nota("square", f / 2, t, .04, .008, passo * 1.6, 1200); }
   };
   var BASSI = {
+    pulsa: [[0, 0], [2, 0], [4, 0], [6, 0]],
+    cuore: [[0, 0], [1, 0], [4, 7], [5, 0]],
     salto: [[0, 0], [2, 7], [4, 0], [6, 7]],
     passo: [[0, 0], [2, 3], [4, 7], [6, 3]],
     ostinato: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 7]],
@@ -87,6 +92,10 @@ function componi(b) {
     var t0 = m * battuta, a = accordo(b.accordi[m]), ritmo = b.ritmo[m % b.ritmo.length];
     mis.trim().split(/\s+/).forEach(function (n, k) { if (n !== ".") VOCI[b.voce](hz(+n), t0 + k * passo); });
     a.forEach(function (n) { nota("triangle", hz(n + 12), t0, .045, .12, battuta * .98, 1400); });
+    if (b.archi) a.forEach(function (n) { nota("sawtooth", hz(n + 12), t0, b.archi * (.4 + .6 * m / 7), battuta * .7, battuta, 1600); });
+    (b.stacchi || []).forEach(function (k) {             // colpi di ottoni sull'accordo, da sigla
+      a.forEach(function (n) { nota("sawtooth", hz(n + 12), t0 + k * passo, .06, .008, passo * .9, 2600); });
+    });
     BASSI[b.basso].forEach(function (x) {
       var semi = x[1] === 3 ? a[1] - a[0] : x[1];          // la terza segue l'accordo
       nota("triangle", hz(a[0] - 12 + semi), t0 + x[0] * passo, .26, .006, passo * (b.basso === "salto" || b.basso === "passo" ? 1.7 : .9), 700);
