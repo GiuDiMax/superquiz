@@ -129,6 +129,12 @@
 #squadre .squadra:not(:last-child){display:none}
 #squadre .squadra:last-child{flex:0 1 420px}
 </style>
+<style>/* venti brani: quattro file da cinque */
+#tabellone{grid-template-rows:minmax(0,1fr)}
+#tabellone .fila{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(4,minmax(0,1fr))}
+#tabellone .cat{grid-column:1/-1}
+#tabellone .fila button{font-size:min(7vh,56px);line-height:1;padding:0;min-height:0}
+</style>
 </head>
 <body>
 <div class="raggi" aria-hidden="true"></div>

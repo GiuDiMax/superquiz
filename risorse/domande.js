@@ -135,35 +135,35 @@ window.SUPERQUIZ_DATI.tabellone = {
    ]
   },
   {
-   "id": "scienza",
-   "nome": "Scienza",
-   "immagine": "risorse/img/cat-scienza.webp",
+   "id": "triggiano",
+   "nome": "Triggiano",
+   "immagine": "risorse/img/cat-triggiano.webp",
    "colore": "#5ccbf2",
    "domande": [
     {
      "punti": 100,
-     "domanda": "Qual è l'elemento chimico con simbolo W?",
-     "risposta": "Il tungsteno (wolframio)"
+     "domanda": "Chi è la patrona di Triggiano?",
+     "risposta": "La Madonna della Croce (compatrono San Rocco)"
     },
     {
      "punti": 200,
-     "domanda": "Quale pianeta del Sistema solare impiega più tempo a ruotare su se stesso che a girare intorno al Sole?",
-     "risposta": "Venere"
+     "domanda": "Come si chiama la lama che attraversa Triggiano e arriva al mare a Bari?",
+     "risposta": "Lama San Giorgio"
     },
     {
      "punti": 300,
-     "domanda": "Dal laboratorio di quale scienziata uscì la «Foto 51», decisiva per scoprire la struttura del DNA?",
-     "risposta": "Rosalind Franklin"
+     "domanda": "In quale domenica si festeggia la Madonna della Croce?",
+     "risposta": "La terza domenica di settembre"
     },
     {
      "punti": 400,
-     "domanda": "Qual è l'unità di misura SI della quantità di sostanza?",
-     "risposta": "La mole"
+     "domanda": "Quale imperatore romano compare nello stemma di Triggiano?",
+     "risposta": "Traiano"
     },
     {
      "punti": 500,
-     "domanda": "Chi scoprì il neutrone, nel 1932?",
-     "risposta": "James Chadwick"
+     "domanda": "Come si chiama la masseria fortificata del Cinquecento, uno dei monumenti di Triggiano?",
+     "risposta": "Villa del Reddito"
     }
    ]
   }
