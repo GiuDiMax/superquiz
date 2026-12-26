@@ -384,7 +384,7 @@ function aggiorna() {
         retro.append(copertina(id), esito);
         if (t) {
           var faccia = el("img", "chi"); faccia.alt = ""; faccia.onerror = function () { this.remove(); };
-          faccia.src = "risorse/img/avatar-" + (t.colore % 5 + 1) + ".webp"; retro.appendChild(faccia);
+          faccia.src = "risorse/img/avatar-" + (t.colore === 4 ? "franco" : t.colore % 5 + 1) + ".webp"; retro.appendChild(faccia);
         }
       }
     }

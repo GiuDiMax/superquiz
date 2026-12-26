@@ -379,7 +379,7 @@ function cartaSquadra(t) {
   carta.setAttribute("role", "group"); carta.setAttribute("aria-label", nomeDi(t));
   carta.style.setProperty("--sq", COLORI[t.colore]);
 
-  var faccia = el("img", "avatar"); faccia.src = "risorse/img/avatar-" + (t.colore % 5 + 1) + ".webp"; faccia.alt = "";
+  var faccia = el("img", "avatar"); faccia.src = "risorse/img/avatar-" + (t.colore === 4 ? "franco" : t.colore % 5 + 1) + ".webp"; faccia.alt = "";
   faccia.onerror = function () { faccia.remove(); };
   var nome = el("input", "nome"); nome.type = "text"; nome.maxLength = 24; nome.value = nomeDi(t); nome.autocomplete = "off"; nome.spellcheck = false;
   nome.setAttribute("aria-label", "Nome della squadra"); nome.title = "Clicca per cambiare il nome"; nome.dataset.id = id;

@@ -339,7 +339,7 @@ function gioco() { return SQ.gioco(G); }
 function squadra(id) { return SQ.squadre().find(function (t) { return t.id === id; }); }
 function faccia(t) {
   var i = el("img"); i.alt = ""; i.onerror = function () { i.remove(); };
-  i.src = "risorse/img/avatar-" + (t.colore % 5 + 1) + ".webp";
+  i.src = "risorse/img/avatar-" + (t.colore === 4 ? "franco" : t.colore % 5 + 1) + ".webp";
   return i;
 }
 function punti(n) { return SQ.leggibile(n) + " punti"; }
