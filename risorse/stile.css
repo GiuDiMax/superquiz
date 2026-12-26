@@ -41,7 +41,8 @@ h1{font:400 clamp(27px,5.4vh,58px)/1 var(--titoli);color:var(--giallo);text-shad
 .btn:disabled,.btn[aria-disabled=true]{filter:grayscale(.7);opacity:.42;cursor:default;transform:none;box-shadow:none}
 .btn.scuro{background:var(--buio);color:var(--panna)}
 /* Nella testata restano solo le icone; il nome resta per chi usa un lettore di schermo. */
-header .btn{min-width:48px;padding:8px 13px}
+header .btn{min-width:60px;min-height:56px;padding:9px 16px}
+header .btn svg{width:28px;height:28px}
 header .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .btn.giallo{background:var(--giallo)}
 .btn.ok{background:var(--ok);color:#fff}
