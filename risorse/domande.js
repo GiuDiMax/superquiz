@@ -2,170 +2,170 @@
 window.SUPERQUIZ_DATI = window.SUPERQUIZ_DATI || {};
 window.SUPERQUIZ_DATI.tabellone = {
  "categorie": [
-  {
-   "id": "filmmo",
-   "nome": "Film mediorientali",
-   "immagine": "risorse/img/cat-filmmo.webp",
-   "colore": "#ff7a59",
-   "domande": [
-    {
-     "punti": 100,
-     "domanda": "Quale film iraniano di Asghar Farhadi vinse nel 2012 l'Oscar come miglior film straniero?",
-     "risposta": "«Una separazione»"
-    },
-    {
-     "punti": 200,
-     "domanda": "Quale regista libanese ha diretto «Caramel» e «Cafarnao»?",
-     "risposta": "Nadine Labaki"
-    },
-    {
-     "punti": 300,
-     "domanda": "Quale film di Abbas Kiarostami vinse la Palma d'oro a Cannes nel 1997?",
-     "risposta": "«Il sapore della ciliegia»"
-    },
-    {
-     "punti": 400,
-     "domanda": "Quale regista turco vinse la Palma d'oro nel 2014 con «Il regno d'inverno»?",
-     "risposta": "Nuri Bilge Ceylan"
-    },
-    {
-     "punti": 500,
-     "domanda": "Chi diresse nel 1958 il classico egiziano «Stazione centrale» (Cairo Station)?",
-     "risposta": "Youssef Chahine"
-    }
-   ]
-  },
-  {
-   "id": "serietv",
-   "nome": "Serie TV",
-   "immagine": "risorse/img/cat-serietv.webp",
-   "colore": "#ffcb3d",
-   "domande": [
-    {
-     "punti": 100,
-     "domanda": "In «Breaking Bad», quale pseudonimo usa Walter White?",
-     "risposta": "Heisenberg"
-    },
-    {
-     "punti": 200,
-     "domanda": "In quale città è ambientata «The Wire»?",
-     "risposta": "Baltimora"
-    },
-    {
-     "punti": 300,
-     "domanda": "In «Twin Peaks», chi è l'assassino di Laura Palmer?",
-     "risposta": "Suo padre Leland, posseduto da BOB"
-    },
-    {
-     "punti": 400,
-     "domanda": "Quali sono i sei numeri maledetti di «Lost»?",
-     "risposta": "4, 8, 15, 16, 23, 42"
-    },
-    {
-     "punti": 500,
-     "domanda": "Come si chiama la psichiatra di Tony Soprano?",
-     "risposta": "Jennifer Melfi"
-    }
-   ]
-  },
-  {
-   "id": "boris",
-   "nome": "Boris",
-   "immagine": "risorse/img/cat-boris.webp",
-   "colore": "#ffa9b8",
-   "domande": [
-    {
-     "punti": 100,
-     "domanda": "Boris dà il nome alla serie: che cos'è?",
-     "risposta": "Il pesciolino rosso del regista René Ferretti"
-    },
-    {
-     "punti": 200,
-     "domanda": "Come si intitola la fiction che la troupe gira nella prima stagione?",
-     "risposta": "«Gli occhi del cuore 2»"
-    },
-    {
-     "punti": 300,
-     "domanda": "Qual è il «cognome d'arte» di Stanis, l'attore interpretato da Pietro Sermonti?",
-     "risposta": "La Rochelle"
-    },
-    {
-     "punti": 400,
-     "domanda": "Quale attore interpreta Augusto Biascica, il capo elettricista?",
-     "risposta": "Paolo Calabresi"
-    },
-    {
-     "punti": 500,
-     "domanda": "In «Boris - Il film», da quale libro inchiesta René dovrebbe trarre il suo film per il cinema?",
-     "risposta": "«La casta», di Sergio Rizzo e Gian Antonio Stella"
-    }
-   ]
-  },
-  {
-   "id": "disney",
-   "nome": "Cartoni Disney",
-   "immagine": "risorse/img/cat-disney.webp",
-   "colore": "#6fd98f",
-   "domande": [
-    {
-     "punti": 100,
-     "domanda": "Qual è stato il primo lungometraggio d'animazione di Walt Disney, uscito nel 1937?",
-     "risposta": "«Biancaneve e i sette nani»"
-    },
-    {
-     "punti": 200,
-     "domanda": "Come si chiama il camaleonte compagno di Rapunzel?",
-     "risposta": "Pascal"
-    },
-    {
-     "punti": 300,
-     "domanda": "In «Aladdin», come si chiama il pappagallo di Jafar?",
-     "risposta": "Iago"
-    },
-    {
-     "punti": 400,
-     "domanda": "Nella «Carica dei 101», quanti cuccioli mettono al mondo Pongo e Peggy?",
-     "risposta": "15"
-    },
-    {
-     "punti": 500,
-     "domanda": "Quale lungometraggio Disney del 1985 ha per cattivo Re Cornelius?",
-     "risposta": "«Taron e la pentola magica»"
-    }
-   ]
-  },
-  {
-   "id": "triggiano",
-   "nome": "Triggiano",
-   "immagine": "risorse/img/cat-triggiano.webp",
-   "colore": "#5ccbf2",
-   "domande": [
-    {
-     "punti": 100,
-     "domanda": "Chi è la patrona di Triggiano?",
-     "risposta": "La Madonna della Croce (compatrono San Rocco)"
-    },
-    {
-     "punti": 200,
-     "domanda": "Come si chiama la lama che attraversa Triggiano e arriva al mare a Bari?",
-     "risposta": "Lama San Giorgio"
-    },
-    {
-     "punti": 300,
-     "domanda": "In quale domenica si festeggia la Madonna della Croce?",
-     "risposta": "La terza domenica di settembre"
-    },
-    {
-     "punti": 400,
-     "domanda": "Quale imperatore romano compare nello stemma di Triggiano?",
-     "risposta": "Traiano"
-    },
-    {
-     "punti": 500,
-     "domanda": "Come si chiama la masseria fortificata del Cinquecento, uno dei monumenti di Triggiano?",
-     "risposta": "Villa del Reddito"
-    }
-   ]
-  }
- ]
+ {
+  "id": "cinepanettoni",
+  "nome": "Cinepanettoni",
+  "immagine": "risorse/img/cat-cinepanettoni.webp",
+  "colore": "#ff7a59",
+  "domande": [
+   {
+    "punti": 100,
+    "domanda": "Chi ha diretto «Vacanze di Natale» (1983), considerato il capostipite dei cinepanettoni?",
+    "risposta": "Carlo Vanzina"
+   },
+   {
+    "punti": 200,
+    "domanda": "Quale film del 2005 fu l'ultimo cinepanettone di Boldi e De Sica prima della lunga separazione?",
+    "risposta": "Natale a Miami"
+   },
+   {
+    "punti": 300,
+    "domanda": "In «Vacanze di Natale» (1983), come si chiama il pianista interpretato da Jerry Calà?",
+    "risposta": "Billo"
+   },
+   {
+    "punti": 400,
+    "domanda": "In «Vacanze di Natale» (1983), qual è il nome e cognome del personaggio di Christian De Sica?",
+    "risposta": "Roberto Covelli"
+   },
+   {
+    "punti": 500,
+    "domanda": "Quale attore americano, celebre per «I gemelli», recita in «Christmas in Love» (2004)?",
+    "risposta": "Danny DeVito"
+   }
+  ]
+ },
+ {
+  "id": "dittatore",
+  "nome": "Dittatore o no?",
+  "immagine": "risorse/img/cat-dittatore.webp",
+  "colore": "#ffcb3d",
+  "domande": [
+   {
+    "punti": 100,
+    "domanda": "Rafael Trujillo, al potere nella Repubblica Dominicana dal 1930 al 1961: era un dittatore?",
+    "risposta": "Sì. Governò col terrore per circa trent'anni, finché fu assassinato nel 1961."
+   },
+   {
+    "punti": 200,
+    "domanda": "Seretse Khama, alla guida del Botswana dal 1966 al 1980: era un dittatore?",
+    "risposta": "No. Primo presidente del Paese, guidò una democrazia multipartitica con elezioni regolari."
+   },
+   {
+    "punti": 300,
+    "domanda": "Jorge Ubico, al potere in Guatemala dal 1931 al 1944: era un dittatore?",
+    "risposta": "Sì. Represse ogni opposizione e fu costretto a dimettersi da proteste e sciopero generale nel 1944."
+   },
+   {
+    "punti": 400,
+    "domanda": "Per Albin Hansson, a capo del governo svedese per gran parte del periodo 1932-1946: era un dittatore?",
+    "risposta": "No. Leader socialdemocratico eletto, è il padre politico della «casa del popolo», il welfare svedese."
+   },
+   {
+    "punti": 500,
+    "domanda": "Maximiliano Hernández Martínez, al potere in El Salvador dal 1931 al 1944: era un dittatore?",
+    "risposta": "Sì. Generale salito al potere dopo un golpe, ordinò il massacro di migliaia di contadini nel 1932."
+   }
+  ]
+ },
+ {
+  "id": "zalone",
+  "nome": "Checco Zalone",
+  "immagine": "risorse/img/cat-zalone.webp",
+  "colore": "#ffa9b8",
+  "domande": [
+   {
+    "punti": 100,
+    "domanda": "In «Che bella giornata», quale statua di Milano vuole far saltare in aria Farah?",
+    "risposta": "La Madonnina del Duomo"
+   },
+   {
+    "punti": 200,
+    "domanda": "In «Buen Camino» (2025), come si chiama la figlia di Checco, partita per il Cammino di Santiago?",
+    "risposta": "Cristal"
+   },
+   {
+    "punti": 300,
+    "domanda": "In «Quo vado?», come si chiama la dottoressa incaricata di sfoltire il settore pubblico, che trasferisce Checco?",
+    "risposta": "Sironi"
+   },
+   {
+    "punti": 400,
+    "domanda": "In «Buen Camino», come si chiama la pellegrina di cui Checco si innamora, che si rivela essere una suora?",
+    "risposta": "Alma"
+   },
+   {
+    "punti": 500,
+    "domanda": "In «Quo vado?», qual è il cognome di Valeria, la donna di cui Checco si innamora alla base artica?",
+    "risposta": "Nobili"
+   }
+  ]
+ },
+ {
+  "id": "porno",
+  "nome": "Categorie porno",
+  "immagine": "risorse/img/cat-porno.webp",
+  "colore": "#6fd98f",
+  "domande": [
+   {
+    "punti": 100,
+    "domanda": "Il collega ti manda un link con scritto «NSFW». Per cosa sta la sigla che ti salva dal licenziamento?",
+    "risposta": "Not Safe For Work (non sicuro da aprire al lavoro)"
+   },
+   {
+    "punti": 200,
+    "domanda": "L'etichetta «amateur» indica i video fatti in casa. La parola arriva dal francese, ma quale verbo latino c'è alla radice?",
+    "risposta": "Amare (da «amator», colui che ama: il dilettante lo fa per passione)"
+   },
+   {
+    "punti": 300,
+    "domanda": "«Se esiste, ne esiste la versione porno». Con quale nome e numero è nota questa legge di Internet, resa celebre da un fumetto web del 2003?",
+    "risposta": "La Regola 34 (Rule 34)"
+   },
+   {
+    "punti": 400,
+    "domanda": "Nel 2011 è stato approvato un dominio Internet riservato ai siti per adulti, l'equivalente a luci rosse di .com. Quale?",
+    "risposta": ".xxx"
+   },
+   {
+    "punti": 500,
+    "domanda": "Orgoglio nazionale: nel report annuale 2026 di Pornhub, in che posizione mondiale si piazza l'Italia per traffico? (E quale nostra città è prima al mondo?)",
+    "risposta": "Quinta; la città è Milano"
+   }
+  ]
+ },
+ {
+  "id": "dualipa",
+  "nome": "Testi di Dua Lipa",
+  "immagine": "risorse/img/cat-dualipa.webp",
+  "colore": "#5ccbf2",
+  "domande": [
+   {
+    "punti": 100,
+    "domanda": "In quale brano Dua Lipa si dà un regolamento da seguire per non ricascare con un ex?",
+    "risposta": "New Rules"
+   },
+   {
+    "punti": 200,
+    "domanda": "Un ex infedele torna a farsi vivo e la protagonista gli risponde che non le importa più nulla: qual è il titolo (una sigla) del brano?",
+    "risposta": "IDGAF"
+   },
+   {
+    "punti": 300,
+    "domanda": "Quale brano chiude «Future Nostalgia» parlando di come le ragazze imparano presto a difendersi dalle molestie, mentre ai maschi si perdona tutto?",
+    "risposta": "Boys Will Be Boys"
+   },
+   {
+    "punti": 400,
+    "domanda": "«Love Again», sul tornare a innamorarsi dopo una delusione, riprende il celebre motivo di tromba di quale successo del 1997 dei White Town?",
+    "risposta": "Your Woman"
+   },
+   {
+    "punti": 500,
+    "domanda": "Nel primo album, la ballata «Homesick» sulla nostalgia di casa è scritta e cantata insieme al frontman di quale band? Di' nome del cantante e gruppo.",
+    "risposta": "Chris Martin dei Coldplay"
+   }
+  ]
+ }
+]
 };
