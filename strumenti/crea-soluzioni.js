@@ -55,7 +55,7 @@ const righe = (voci) => '<table class="regole">' + voci.map((v) => `<tr><th>${v[
 const capitolo = (id, numero, nome, contenuto) =>
   `<section class="capitolo" id="${id}"><h2><span class="pallino">${numero}</span>${h(nome)}</h2>${contenuto}</section>`;
 
-const NOMI_GIOCHI = ["La Tombolona del Sapere", "Jingle Bomb!", "Pandoro o Panettone?", "La Sarabanda sotto l’Albero", "Il Cenone dei Campioni", "Tennis difficilissimo"];
+const NOMI_GIOCHI = ["La Tombolona del Sapere", "Jingle Bomb!", "Pandoro o Panettone?", "La Sarabanda sotto l’Albero", "Il Cenone dei Campioni", "Quiz per Franco D’Alesio sul tennis"];
 
 /* ---------- Gioco 1 ---------- */
 function gioco1() {
