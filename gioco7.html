@@ -122,6 +122,10 @@
   .turno{flex-wrap:wrap}
   .turno p{flex-basis:140px}
 }
+#cambia,.turno .btn{display:none}
+#squadre{justify-content:center}
+#squadre .squadra:not(.di-turno){display:none}
+#squadre .squadra.di-turno{flex:0 1 420px}
 </style>
 </head>
 <body>
@@ -191,10 +195,12 @@ function gioco() { return SQ.gioco(G); }
    poi tocca alla successiva. Nel gioco: turno (id squadra), ultima (ultima casella valutata,
    per restituire il turno se la si corregge) e rimessa (per «Annulla ultima»). */
 function trova(id) { return SQ.squadre().find(function (t) { return t.id === id; }); }
-function diTurno() { return trova(gioco().turno) || SQ.squadre()[0]; }
+/* Qui gioca una squadra sola: Franco D’Alesio (colore 4, la quinta). */
+function franco() { return SQ.squadre().find(function (t) { return t.colore === 4; }) || SQ.squadre()[0]; }
+function diTurno() { return franco(); }
 function dopo(t) { var s = SQ.squadre(); return s[(s.indexOf(t) + 1) % s.length]; }
 /* Chi risponde nel popup: di norma la squadra di turno; correggendo una domanda vecchia, chi l'aveva avuta. */
-function chiRisponde(id) { return trova(gioco().usate[id].ripasso) || diTurno(); }
+function chiRisponde(id) { return franco(); }
 function riquadro(box, t, testo, punti) {
   box.style.setProperty("--sq", COLORI[t.colore]);
   box.textContent = testo;
