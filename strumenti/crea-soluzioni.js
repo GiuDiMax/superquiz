@@ -192,7 +192,7 @@ function gioco5() {
 
 /* ---------- Gioco 6 ---------- */
 function gioco6() {
-  const max = FIN.valoreMassimo, min = FIN.valoreMinimo, pezzi = FIN.film.colonne * FIN.film.righe, q = FIN.quotaSbagliato;
+  const max = FIN.valoreMassimo, min = FIN.valoreMinimo, pezzi = FIN.film.colonne * FIN.film.righe;
   const indizi = 4;
   const scala = Array.from({ length: indizi + 1 }, (_, p) => Math.max(min, max - p * FIN.musica.perIndizio));
   const passoFilm = (max - min) / pezzi;
@@ -202,13 +202,13 @@ function gioco6() {
     ["Canzoni", `La manche vale ${max}; un indizio ogni ${FIN.musica.secondi} secondi (nazione, anno, album, artista), e ognuno toglie ${FIN.musica.perIndizio} punti, fino a ${min}.`],
     ["Film", `La manche vale ${max}; un pezzo del fotogramma ogni ${FIN.film.secondi} secondi (${pezzi} pezzi). Il valore cala di circa ${num(passoFilm)} punti a pezzo, fino a ${min}.`],
     ["Risposta giusta", "Si vince il valore del momento."],
-    ["Risposta sbagliata", `Si perde il ${q * 100}% del valore del momento e si è fuori per quella manche; l’altra può ancora rispondere («Riprendi»).`],
+    ["Risposta sbagliata", `Si perdono sempre ${FIN.penalita} punti e si è fuori per quella manche; l’altra può ancora rispondere («Riprendi»).`],
     ["Bombe e bonus", "Nessuno."],
     ["Vittoria", "Vince chi tra le due finaliste ha più punti in totale, compresi quelli dei giochi precedenti. In parità vincono entrambe."]
   ]);
   out += `<table class="valori"><tr><th>Canzoni: indizi visti</th>${scala.map((v, i) => `<td>${i}</td>`).join("")}</tr>
     <tr><th>Giusta</th>${scala.map((v) => `<td class="piu">${segno(v)}</td>`).join("")}</tr>
-    <tr><th>Sbagliata</th>${scala.map((v) => `<td class="meno">${segno(-Math.round(v * q))}</td>`).join("")}</tr></table>`;
+    <tr><th>Sbagliata</th>${scala.map((v) => `<td class="meno">${segno(-FIN.penalita)}</td>`).join("")}</tr></table>`;
   out += '<div class="gruppo"><h3>Le canzoni</h3>' + FINALE.canzoni.map((c, i) =>
     `<div class="voce"><div class="punti">${i + 1}</div><div><div class="risposta">${h(c.titolo)}</div><div><b>${h(c.artista)}</b></div>
     <div>${h(c.nazione)} · ${h(c.anno)} · album <i>${h(c.album)}</i></div><div class="tags">${c.daVerificare ? DA_VERIFICARE : ""}</div></div></div>`).join("") + "</div>";

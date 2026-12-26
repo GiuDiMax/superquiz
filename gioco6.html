@@ -312,7 +312,7 @@ kbd{font:inherit;font-weight:800;border:2px solid #bfae86;border-bottom-width:4p
 var regole = {
   valoreMassimo: 500,        // punti a inizio manche
   valoreMinimo: 100,         // sotto non si scende
-  quotaSbagliato: 0.5,       // chi sbaglia perde questa parte del valore del momento
+  penalita: 50,              // punti persi da chi sbaglia, qualunque sia il valore del momento
   musica: { secondi: 15, perIndizio: 100 },        // un indizio ogni tot secondi
   film: { secondi: 3, colonne: 5, righe: 4, multiplo: 10 }   // un pezzo ogni tot secondi
 };
@@ -358,7 +358,7 @@ function valoreOra(id) {
   var m = regole.film.multiplo;
   return Math.max(min, Math.round((max - (max - min) * p / PEZZI) / m) * m);
 }
-function perdita(id) { return -Math.round(valoreOra(id) * regole.quotaSbagliato); }
+function perdita() { return -regole.penalita; }
 function ordineValido(o) {
   return Array.isArray(o) && o.length === PEZZI && o.slice().sort(function (a, b) { return a - b; }).every(function (x, i) { return x === i; });
 }
