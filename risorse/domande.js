@@ -61,7 +61,7 @@ window.SUPERQUIZ_DATI.tabellone = {
           domanda: "Indovina l'artista o il brano\n\nI'm ready to go anywhere\nI'm ready for to fade\nOnto my own parade\nCast your dancing spell my way\nI promise to go under it",
           risposta: "Bob Dylan – «Mr. Tambourine Man»" },
         { punti: 400,
-          domanda: "Indovina la canzone\n\nHo lo stesso titolo di un libro,\nche però parla di tutt’altro.\nSono uscita nel 2006, e chi mi canta\nha un passato da rapper.",
+          domanda: "Indovina la canzone\n\nHo lo stesso titolo di un libro di Huxley,\nche però parla di tutt’altro.\nSono uscita nel 2006, e chi mi canta\nha un passato da rapper.",
           risposta: "«Il mondo nuovo» – Neffa" },
         { punti: 500,
           domanda: "Che album è?",
