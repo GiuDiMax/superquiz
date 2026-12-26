@@ -47,7 +47,7 @@ window.SUPERQUIZ_DATI.sarabanda = {
   },
 
   midi: [
-    { titolo: "Domenica bestiale", artista: "Fabio Concato", anno: 1982, daVerificare: true,
+    { titolo: "Domenica bestiale", artista: "Fabio Concato", anno: 1982,
       audio: "risorse/audio/domenica-bestiale.mp3",
       remoto: "https://download.m-live.com/samples/MID/1944.MP3" },
     { titolo: "Sarà perché ti amo", artista: "Ricchi e Poveri", anno: 1981,
