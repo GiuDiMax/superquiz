@@ -303,7 +303,7 @@ function aggiorna() {
     var primi = squadre.filter(function (t) { return t.punti === max; }).map(SQ.nomeDi);
     testo = "Canzoni finite: " + (primi.length === 1 ? "in testa " + primi[0] : "parità tra " + primi.slice(0, -1).join(", ") + " e " + primi[primi.length - 1]);
   }
-  $("stato").textContent = testo;
+  $("stato").textContent = testo || scarico;
 }
 
 /* ---------- Lettore ----------
@@ -339,14 +339,59 @@ function creaLettore(id) {
   orologio = setInterval(controlla, 200);
 }
 
+/* --- Scorta dei brani ---
+   Appena si apre la pagina si scaricano tutti i file dal sito e si tengono nel browser, così
+   all'apertura di una canzone sono già pronti (anche dopo un F5). Se un file manca si usa
+   l'indirizzo «remoto». Da doppio clic non serve: i file sono sul computer. */
+var IN_RETE = /(^|\.)(giudimax\.top|pages\.dev)$/.test(location.hostname), inVolo = {}, scarico = "";
+function prendi(url) {                                     // Promise del file intero (Blob)
+  if (inVolo[url]) return inVolo[url];
+  var remoto = (IN_RETE || /^https?:/i.test(url)) && !!window.caches;   // in prova sul computer i file si rileggono sempre
+  var p = (remoto ? caches.open("superquiz-audio-1").catch(function () { return null; }) : Promise.resolve(null)).then(function (scorta) {
+    return Promise.resolve(scorta && scorta.match(url)).then(function (salvato) {
+      if (salvato) return salvato.blob();
+      return fetch(url).then(function (r) {
+        if (!r.ok || /text\/html/i.test(r.headers.get("content-type") || "")) throw new Error("file non trovato");
+        return r.blob();
+      }).then(function (b) {
+        if (scorta) scorta.put(url, new Response(b, { headers: { "Content-Type": "audio/mpeg" } })).catch(function () {});
+        return b;
+      });
+    });
+  });
+  inVolo[url] = p;
+  function libera() { delete inVolo[url]; }
+  p.then(libera, libera);
+  return p;
+}
+function fileDi(x) {
+  return prendi(x.src).catch(function (e) { if (!x.riserva) throw e; return prendi(x.riserva); });
+}
+function scaricaTutto() {
+  if (location.protocol === "file:" || !window.caches) return;
+  var coda = [], fatti = 0, totali;
+  ["midi", "multitraccia"].forEach(function (cat) {
+    Object.keys(canzoni).forEach(function (id) { if (canzoni[id].cat.chiave === cat) coda = coda.concat(canzoni[id].tracce); });
+  });
+  totali = coda.length;
+  function avanti() {
+    fatti++;
+    scarico = fatti < totali ? "Scarico i brani: " + Math.round(fatti / totali * 100) + "%" : "";
+    aggiorna(); uno();
+  }
+  function uno() {
+    if (L && L.modo === "carica") { setTimeout(uno, 300); return; }   // prima la canzone aperta
+    var x = coda.shift();
+    if (x) fileDi(x).then(avanti, avanti);
+  }
+  uno(); uno(); uno();
+}
+
 /* --- Caricamento per Web Audio --- */
 /* I byte di un file: da http con fetch; da doppio clic la pagina non può leggere gli mp3,
    quindi usa la copia .mp3.js creata da strumenti/prepara-tracce. */
 function leggiByte(x) {
-  if (location.protocol !== "file:" || /^https?:/i.test(x.src)) return fetch(x.src).then(function (r) {
-    if (!r.ok) throw new Error("file non trovato");
-    return r.arrayBuffer();
-  });
+  if (location.protocol !== "file:" || /^https?:/i.test(x.src)) return prendi(x.src).then(function (b) { return b.arrayBuffer(); });
   return new Promise(function (ok, no) {
     var s = el("script");
     s.onload = function () {
@@ -395,7 +440,7 @@ function caricaWeb(io, elenco) {
       return uno();
     });
   }
-  Promise.all([uno(), uno(), uno()]).then(function () {
+  Promise.all([uno(), uno(), uno(), uno(), uno(), uno()]).then(function () {
     if (L !== io) return;
     if (!sane().length) {                              // niente da fare: si prova con i normali <audio>
       io.tracce.forEach(function (t) { t.stato = ""; });
@@ -419,7 +464,12 @@ function usaAudio(io, elenco) {
       if (L !== io) return;
       if (riserva) { t.a.src = riserva; riserva = ""; } else { t.stato = "errore"; disegna(); }
     });
-    t.a.src = elenco[i].src;
+    if (location.protocol === "file:") { t.a.src = elenco[i].src; return; }
+    fileDi(elenco[i]).then(function (b) {
+      if (L === io) { t.url = URL.createObjectURL(b); t.a.src = t.url; }
+    }, function () {
+      if (L === io) t.a.src = elenco[i].src;
+    });
   });
 }
 
@@ -430,6 +480,7 @@ function fermaTutto() {
   zittisci();
   L.tracce.forEach(function (t) {
     if (t.a) { t.a.removeAttribute("src"); t.a.load(); }
+    if (t.url) URL.revokeObjectURL(t.url);
     if (t.volume) t.volume.disconnect();
     t.buffer = null;
   });
@@ -775,6 +826,7 @@ if (errore) {
 } else {
   disegnaTabellone();
   SQ.avvia({ gioco: G, titolo: TITOLO, cambio: cambio });
+  scaricaTutto();
   if (gioco().aperta) apriCanzone(gioco().aperta.id);
 }
 })();

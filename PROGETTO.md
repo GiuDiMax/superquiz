@@ -63,8 +63,9 @@ Nel browser squadre e punteggi restano in `localStorage` (chiavi `superquiz.*`).
 Servono le variabili `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` (non salvarle nel progetto).
 
 Si pubblica da una **copia** della cartella che contiene: `gioco*.html`, `iscrizioni.html`, `favicon.ico`, `_headers`,
-`functions/`, `admin/`, `risorse/`. Da `risorse/audio` va tenuta **solo** la sottocartella `brani`
-(l'audio di M-Live non va online). Poi, dalla copia:
+`functions/`, `admin/`, `risorse/`. Da `risorse/audio` vanno tenuti `brani`, `tabellone` e le canzoni della Sarabanda (non `finale`, né le copie `.mp3.js`).
+Le canzoni M-Live della Sarabanda sono nel repo privato e sul sito dietro password: **da togliere dopo la festa**
+(anche dalla storia di git). Poi, dalla copia:
 
 ```powershell
 npx wrangler pages deploy . --project-name superquiz --branch main
@@ -95,7 +96,7 @@ node strumenti/prepara-tracce.js
 ## Fonti dei contenuti
 
 - Anteprime e copertine del gioco 2: Deezer. Ascolti: pagine pubbliche di Spotify (23 dicembre 2026).
-- Audio dei giochi 4 e 6: versioni di prova di M-Live / songservice.it, riprodotte dal loro sito.
+- Audio dei giochi 4 e 6: versioni di prova di M-Live / songservice.it (gioco 4: copia sul sito; gioco 6: dal loro sito).
 - Film: TMDB (questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB). Voti: IMDb. Oscar: Wikidata e Wikipedia.
 - Immagini e illustrazioni: generate con un servizio di intelligenza artificiale.
 

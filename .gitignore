@@ -25,15 +25,8 @@ tmp/
 Thumbs.db
 desktop.ini
 
-# Audio di M-Live: resta solo sul PC
-risorse/audio/domenica-bestiale.mp3
-risorse/audio/yes-i-know-my-way/
+# Audio di M-Live: le canzoni della Sarabanda sono nel repo privato (da togliere dopo la festa);
+# il finale e le copie .mp3.js restano solo sul PC
 risorse/audio/finale/
-risorse/audio/sara-perche-ti-amo.mp3
-risorse/audio/50-special.mp3
-risorse/audio/dancing-queen.mp3
-risorse/audio/billie-jean.mp3
-risorse/audio/albachiara/
-risorse/audio/gianna/
-risorse/audio/every-breath-you-take/
-risorse/audio/hotel-california/
+risorse/audio/*/*.mp3.js
+risorse/audio/*.mp3.js
