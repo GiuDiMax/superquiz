@@ -1,7 +1,7 @@
 /* ============================================================
    SUPERQUIZ: Super sfida finale, i film da riconoscere
 
-   Un fotogramma per film, che il gioco scopre un pezzo alla volta.
+   Un'immagine per film, che il gioco scopre un pezzo alla volta.
    Sono in ordine dal meno al più difficile.
 
    id         unico
@@ -9,16 +9,15 @@
    originale  titolo originale
    anno       della prima uscita
    regista
-   immagine   fotogramma 16:9, 1280 x 720
+   immagine   immagine 16:9, 1280 x 720
 
-   Immagini da TMDB.
-   Questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB.
+   Immagini originali composte con emoji (Noto Color Emoji).
    ============================================================ */
 window.FINALE = window.FINALE || {};
 window.FINALE.film = [
-  { id: "f1", titolo: "The Truman Show", originale: "The Truman Show", anno: 1998, regista: "Peter Weir", immagine: "risorse/img/finale/film-1.webp" },
-  { id: "f2", titolo: "Shining", originale: "The Shining", anno: 1980, regista: "Stanley Kubrick", immagine: "risorse/img/finale/film-2.webp" },
-  { id: "f3", titolo: "The Terminal", originale: "The Terminal", anno: 2004, regista: "Steven Spielberg", immagine: "risorse/img/finale/film-3.webp" },
-  { id: "f4", titolo: "Grand Budapest Hotel", originale: "The Grand Budapest Hotel", anno: 2014, regista: "Wes Anderson", immagine: "risorse/img/finale/film-4.webp" },
-  { id: "f5", titolo: "Mediterraneo", originale: "Mediterraneo", anno: 1991, regista: "Gabriele Salvatores", immagine: "risorse/img/finale/film-5.webp" }
+  { id: "f1", titolo: "Titanic", originale: "Titanic", anno: 1997, regista: "James Cameron", immagine: "risorse/img/finale/film-1.webp" },
+  { id: "f2", titolo: "Jurassic Park", originale: "Jurassic Park", anno: 1993, regista: "Steven Spielberg", immagine: "risorse/img/finale/film-2.webp" },
+  { id: "f3", titolo: "Ritorno al futuro", originale: "Back to the Future", anno: 1985, regista: "Robert Zemeckis", immagine: "risorse/img/finale/film-3.webp" },
+  { id: "f4", titolo: "Forrest Gump", originale: "Forrest Gump", anno: 1994, regista: "Robert Zemeckis", immagine: "risorse/img/finale/film-4.webp" },
+  { id: "f5", titolo: "Cast Away", originale: "Cast Away", anno: 2000, regista: "Robert Zemeckis", immagine: "risorse/img/finale/film-5.webp" }
 ];

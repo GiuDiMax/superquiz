@@ -6,7 +6,7 @@
 "use strict";
 var AC = window.AudioContext || window.webkitAudioContext, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
 if (!AC || !OAC) return;
-var VOLUME = .22, CHIAVE = "superquiz.sottofondo";
+var VOLUME = .22, CHIAVE = "superquiz2.sottofondo";
 
 /* Note come numeri MIDI; "." = pausa. Ogni battuta della melodia ha 8 crome, ogni accordo dura una battuta.
    ritmo: una lettera per croma (k cassa, s rullante, h piatto, t tic-tac, j sonagli, "." niente). */

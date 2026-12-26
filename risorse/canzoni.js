@@ -47,21 +47,16 @@ window.SUPERQUIZ_DATI.sarabanda = {
   },
 
   midi: [
-    { titolo: "Domenica bestiale", artista: "Fabio Concato", anno: 1982,
-      audio: "risorse/audio/domenica-bestiale.mp3",
-      remoto: "https://download.m-live.com/samples/MID/1944.MP3" },
-    { titolo: "Sarà perché ti amo", artista: "Ricchi e Poveri", anno: 1981,
-      audio: "risorse/audio/sara-perche-ti-amo.mp3",
-      remoto: "https://download.m-live.com/samples/MID/2331.MP3" },
-    { titolo: "50 Special", artista: "Lùnapop", anno: 1999,
-      audio: "risorse/audio/50-special.mp3",
-      remoto: "https://download.m-live.com/samples/MID/2929.MP3" },
-    { titolo: "Dancing Queen", artista: "ABBA", anno: 1976,
-      audio: "risorse/audio/dancing-queen.mp3",
-      remoto: "https://download.m-live.com/samples/MID/1489.MP3" },
-    { titolo: "Billie Jean", artista: "Michael Jackson", anno: 1983,
-      audio: "risorse/audio/billie-jean.mp3",
-      remoto: "https://download.m-live.com/samples/MID/7971.MP3" }
+    { titolo: "Azzurro", artista: "Adriano Celentano", anno: 1968,
+      audio: "risorse/audio/sara/azzurro.mp3" },
+    { titolo: "Gloria", artista: "Umberto Tozzi", anno: 1979,
+      audio: "risorse/audio/sara/gloria.mp3" },
+    { titolo: "Take On Me", artista: "a-ha", anno: 1985,
+      audio: "risorse/audio/sara/take-on-me.mp3" },
+    { titolo: "Wonderwall", artista: "Oasis", anno: 1995,
+      audio: "risorse/audio/sara/wonderwall.mp3" },
+    { titolo: "Thriller", artista: "Michael Jackson", anno: 1982,
+      audio: "risorse/audio/sara/thriller.mp3" }
   ],
 
   multitraccia: [
