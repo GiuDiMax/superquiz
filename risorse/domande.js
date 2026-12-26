@@ -91,7 +91,9 @@ window.SUPERQUIZ_DATI.tabellone = {
         { punti: 400,
           domanda: "Chi è l’amico che il futuro Conte di Montecristo trova in prigione?",
           risposta: "L’abate Faria" },
-        { punti: 500, domanda: "Domanda di prova – Letteratura da 500", risposta: "Risposta di prova – Letteratura da 500" }
+        { punti: 500,
+          domanda: "Qual è il vero nome dello scrittore che conosciamo come Italo Svevo?",
+          risposta: "Aron Ettore Schmitz" }
       ]
     },
     {
@@ -114,20 +116,37 @@ window.SUPERQUIZ_DATI.tabellone = {
         { punti: 400,
           domanda: "Chi era il Presidente del Consiglio italiano nel 1999?",
           risposta: "Massimo D’Alema" },
-        { punti: 500, domanda: "Domanda di prova – Italia da 500", risposta: "Risposta di prova – Italia da 500" }
+        { punti: 500,
+          domanda: "Qual è il lago più profondo d’Italia?",
+          risposta: "Il lago di Como (circa 425 metri)" }
       ]
     },
     {
       id: "cultura",
-      nome: "Curiosità",
-      immagine: "risorse/img/cultura.webp",
+      nome: "Storia dell’arte",
+      immagine: "risorse/img/arte.webp",
       colore: "#5ccbf2",
       domande: [
-        { punti: 100, domanda: "Domanda di prova – Curiosità da 100", risposta: "Risposta di prova – Curiosità da 100" },
-        { punti: 200, domanda: "Domanda di prova – Curiosità da 200", risposta: "Risposta di prova – Curiosità da 200" },
-        { punti: 300, domanda: "Domanda di prova – Curiosità da 300", risposta: "Risposta di prova – Curiosità da 300" },
-        { punti: 400, domanda: "Domanda di prova – Curiosità da 400", risposta: "Risposta di prova – Curiosità da 400" },
-        { punti: 500, domanda: "Domanda di prova – Curiosità da 500", risposta: "Risposta di prova – Curiosità da 500" }
+        { punti: 100,
+          domanda: "Titolo, autore e museo dove si trova?",
+          immagine: "risorse/img/tabellone/arte-100.webp",
+          risposta: "«La Gioconda» – Leonardo da Vinci\nMuseo del Louvre, Parigi" },
+        { punti: 200,
+          domanda: "Titolo, autore e museo dove si trova?",
+          immagine: "risorse/img/tabellone/arte-200.webp",
+          risposta: "«La nascita di Venere» – Sandro Botticelli\nGalleria degli Uffizi, Firenze" },
+        { punti: 300,
+          domanda: "Titolo, autore e museo dove si trova?",
+          immagine: "risorse/img/tabellone/arte-300.webp",
+          risposta: "«Amore e Psiche» – Antonio Canova\nMuseo del Louvre, Parigi" },
+        { punti: 400,
+          domanda: "Titolo, autore e museo dove si trova?",
+          immagine: "risorse/img/tabellone/arte-400.webp",
+          risposta: "«La ragazza con l’orecchino di perla» – Jan Vermeer\nMauritshuis, L’Aia" },
+        { punti: 500,
+          domanda: "Titolo, autore e museo dove si trova?",
+          immagine: "risorse/img/tabellone/arte-500.webp",
+          risposta: "«Cristo velato» – Giuseppe Sanmartino\nCappella Sansevero, Napoli" }
       ]
     }
   ]
