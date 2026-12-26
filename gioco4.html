@@ -174,6 +174,7 @@
 <script src="risorse/squadre.js"></script>
 <script src="risorse/scorta-lista.js"></script>
 <script src="risorse/scorta.js"></script>
+<script src="risorse/sottofondo.js"></script>
 <script>
 (function () {
 "use strict";
@@ -316,6 +317,7 @@ function aggiorna() {
 var L = null;                 // { id, modo: "carica" | "web" | "audio", semplice, tracce, vuole, corre, pos, inizio, durata, pronti, tutto, dal }
                               // tracce: [{ stato, muta, sola, accesa, buffer, salto, volume, nodo   (web)   a, cerca   (audio) }]
 var orologio = null, ctx = null;
+window.sottofondoTace = function () { return !!L; };   // niente musica di sottofondo mentre si indovina un brano
 function contesto() { return ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)()); }
 function rotta(id, i) { return !!L && L.id === id && L.tracce[i].stato === "errore"; }
 /* Entrata: deve essere pronta per suonare, anche se messa a tacere. */
