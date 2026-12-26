@@ -17,9 +17,9 @@
    ============================================================ */
 window.FINALE = window.FINALE || {};
 window.FINALE.film = [
-  { id: "f1", titolo: "Shining", originale: "The Shining", anno: 1980, regista: "Stanley Kubrick", immagine: "risorse/img/finale/tmdb-1.webp" },
-  { id: "f2", titolo: "Il gladiatore", originale: "Gladiator", anno: 2000, regista: "Ridley Scott", immagine: "risorse/img/finale/tmdb-2.webp" },
-  { id: "f3", titolo: "The Truman Show", originale: "The Truman Show", anno: 1998, regista: "Peter Weir", immagine: "risorse/img/finale/tmdb-3.webp" },
-  { id: "f4", titolo: "Interstellar", originale: "Interstellar", anno: 2014, regista: "Christopher Nolan", immagine: "risorse/img/finale/tmdb-4.webp" },
-  { id: "f5", titolo: "Grand Budapest Hotel", originale: "The Grand Budapest Hotel", anno: 2014, regista: "Wes Anderson", immagine: "risorse/img/finale/tmdb-5.webp" }
+  { id: "f1", titolo: "In the Mood for Love", originale: "花樣年華", anno: 2000, regista: "Wong Kar-wai", immagine: "risorse/img/finale/film-d1.webp" },
+  { id: "f2", titolo: "Brazil", originale: "Brazil", anno: 1985, regista: "Terry Gilliam", immagine: "risorse/img/finale/film-d2.webp" },
+  { id: "f3", titolo: "Paris, Texas", originale: "Paris, Texas", anno: 1984, regista: "Wim Wenders", immagine: "risorse/img/finale/film-d3.webp" },
+  { id: "f4", titolo: "Barry Lyndon", originale: "Barry Lyndon", anno: 1975, regista: "Stanley Kubrick", immagine: "risorse/img/finale/film-d4.webp" },
+  { id: "f5", titolo: "Stalker", originale: "Сталкер", anno: 1979, regista: "Andrej Tarkovskij", immagine: "risorse/img/finale/film-d5.webp" }
 ];

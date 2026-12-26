@@ -16,23 +16,23 @@
 window.FINALE = window.FINALE || {};
 
 window.FINALE.canzoni = [
-  { id: "c1", titolo: "Africa", artista: "Toto", anno: 1982,
-    nazione: "Stati Uniti", album: "Toto IV",
-    audio: "risorse/audio/finale/africa.mp3" },
+  { id: "c1", titolo: "Once in a Lifetime", artista: "Talking Heads", anno: 1980,
+    nazione: "Stati Uniti", album: "Remain in Light",
+    audio: "risorse/audio/finale/once-in-a-lifetime.mp3" },
 
-  { id: "c2", titolo: "Don't You (Forget About Me)", artista: "Simple Minds", anno: 1985,
-    nazione: "Regno Unito", album: "The Breakfast Club",
-    audio: "risorse/audio/finale/dont-you-forget-about-me.mp3" },
+  { id: "c2", titolo: "Such a Shame", artista: "Talk Talk", anno: 1984,
+    nazione: "Regno Unito", album: "It’s My Life",
+    audio: "risorse/audio/finale/such-a-shame.mp3" },
 
-  { id: "c3", titolo: "Centro di gravità permanente", artista: "Franco Battiato", anno: 1981,
-    nazione: "Italia", album: "La voce del padrone",
-    audio: "risorse/audio/finale/centro-di-gravita-permanente.mp3" },
+  { id: "c3", titolo: "Rock ’n’ roll robot", artista: "Alberto Camerini", anno: 1981,
+    nazione: "Italia", album: "Rudy e Rita",
+    audio: "risorse/audio/finale/rock-n-roll-robot.mp3" },
 
-  { id: "c4", titolo: "Splendido splendente", artista: "Rettore", anno: 1979,
-    nazione: "Italia", album: "Brivido divino",
-    audio: "risorse/audio/finale/splendido-splendente.mp3" },
+  { id: "c4", titolo: "Prospettiva Nevski", artista: "Franco Battiato", anno: 1980,
+    nazione: "Italia", album: "Patriots",
+    audio: "risorse/audio/finale/prospettiva-nevski.mp3" },
 
-  { id: "c5", titolo: "Nuntereggae più", artista: "Rino Gaetano", anno: 1978,
-    nazione: "Italia", album: "Nuntereggae più",
-    audio: "risorse/audio/finale/nuntereggae-piu.mp3" }
+  { id: "c5", titolo: "Peg", artista: "Steely Dan", anno: 1977,
+    nazione: "Stati Uniti", album: "Aja",
+    audio: "risorse/audio/finale/peg.mp3" }
 ];
