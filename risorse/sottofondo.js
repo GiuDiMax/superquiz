@@ -162,8 +162,10 @@ function prepara() {
     sorgente = ctx.createBufferSource(); sorgente.buffer = buf; sorgente.loop = true; sorgente.connect(volume); sorgente.start();
   });
 }
-document.addEventListener("pointerdown", prepara, true);
-document.addEventListener("keydown", prepara, true);
+var bloccata = false;                        // al tocco in corso il browser teneva ancora l'audio fermo?
+function tocco() { bloccata = !ctx || ctx.state !== "running"; prepara(); }
+document.addEventListener("pointerdown", tocco, true);
+document.addEventListener("keydown", tocco, true);
 document.addEventListener("visibilitychange", function () { if (ctx) controlla(); });
 setInterval(function () { if (ctx) controlla(); }, 200);
 
@@ -180,6 +182,7 @@ function pulsante() {
     b.title = testo; b.setAttribute("aria-label", testo); b.setAttribute("aria-pressed", String(acceso));
   }
   b.addEventListener("click", function () {
+    if (acceso && bloccata) { bloccata = false; return; }   // primo clic: fa partire la musica, non la spegne
     acceso = !acceso;
     try { localStorage.setItem(CHIAVE, acceso ? "si" : "no"); } catch (e) { /* pazienza */ }
     if (acceso) { ultimoAltro = 0; prepara(); } else { suonando = false; sfuma(0, .05); }
