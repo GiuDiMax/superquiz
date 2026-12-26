@@ -40,7 +40,10 @@ window.SUPERQUIZ_DATI.tabellone = {
           domanda: "Con questo cast, che film è?",
           immagine: "risorse/img/tabellone/film-300.webp",
           risposta: "«La grande scommessa» (2015)\nSteve Carell, Christian Bale, Ryan Gosling, Brad Pitt" },
-        { punti: 500, domanda: "Domanda di prova – Film da 500", risposta: "Risposta di prova – Film da 500" }
+        { punti: 500,
+          domanda: "Da questo poster senza titolo: che film è?",
+          immagine: "risorse/img/tabellone/film-500.webp",
+          risposta: "«Radiofreccia» (1998)\nregia di Luciano Ligabue" }
       ]
     },
     {
