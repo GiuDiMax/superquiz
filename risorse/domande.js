@@ -33,13 +33,13 @@ window.SUPERQUIZ_DATI.tabellone = {
           domanda: "Indovina il film\n\nSulla carta i miei nemici erano vampiri,\nal cinema sono diventati quasi degli zombie.\nCon me c’è solo un fedele compagno.\nChe film sono?",
           risposta: "«Io sono leggenda» (2007)" },
         { punti: 300,
-          domanda: "Con questo cast, che film è?",
-          immagine: "risorse/img/tabellone/film-300.webp",
-          risposta: "«La grande scommessa» (2015)\nSteve Carell, Christian Bale, Ryan Gosling, Brad Pitt" },
-        { punti: 400,
           domanda: "Da che film è tratta questa scena?",
           immagine: "risorse/img/tabellone/film-400.webp",
           risposta: "«Seven» (1995)" },
+        { punti: 400,
+          domanda: "Con questo cast, che film è?",
+          immagine: "risorse/img/tabellone/film-300.webp",
+          risposta: "«La grande scommessa» (2015)\nSteve Carell, Christian Bale, Ryan Gosling, Brad Pitt" },
         { punti: 500, domanda: "Domanda di prova – Film da 500", risposta: "Risposta di prova – Film da 500" }
       ]
     },
