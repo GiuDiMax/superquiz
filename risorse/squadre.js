@@ -54,8 +54,11 @@
 window.Superquiz = (function () {
 "use strict";
 
-var CHIAVE = "superquiz2.squadre", PREFISSO = "superquiz2.gioco.";
-var NUM_SQUADRE = 5, PASSO = 50, PENALITA = 0.5, MAX_STORIA = 60, LIMITE = 999999;
+/* Round a giocatore singolo: la pagina definisce window.SOLO = { id, nome, colore }
+   prima di questo file. Ha salvataggio e punti suoi, fuori dalla gara a squadre. */
+var SOLO = window.SOLO || null, BASE = SOLO ? "superquiz2.solo-" + SOLO.id : "superquiz2";
+var CHIAVE = BASE + ".squadre", PREFISSO = BASE + ".gioco.";
+var NUM_SQUADRE = SOLO ? 1 : 4, PASSO = 50, PENALITA = 0.5, MAX_STORIA = 60, LIMITE = 999999;
 var COLORI = ["#ff7a59", "#5ccbf2", "#ffcb3d", "#6fd98f", "#ffa9b8", "#c9d3d6"];
 function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
 var ICONE = {
@@ -96,11 +99,12 @@ function immagine(figura, genitore, src) {
 /* ---------- Lettura sicura: da qualsiasi contenuto a uno stato valido ---------- */
 /* Nomi di partenza, nello stesso ordine degli avatar (volpe, polpo, leone renna, gufo):
    si cambiano cliccandoci sopra nel pannello squadre. */
-var NOMI = ["Le Volpi Scintillanti", "I Polpi al Torrone", "I Leoni Renna", "I Gufi del Panettone", "Franco D’Alesio"];
+var NOMI = ["Le Volpi Scintillanti", "I Polpi al Torrone", "I Leoni Renna", "I Gufi del Panettone"];
+if (SOLO) NOMI[SOLO.colore] = SOLO.nome;
 function nomeBase(t) { return NOMI[t.colore] || "Squadra " + String(t.id).slice(1); }
 function nuoveSquadre() {
   var r = [];
-  for (var i = 0; i < NUM_SQUADRE; i++) r.push({ id: "s" + (i + 1), nome: NOMI[i], punti: 0, colore: i });
+  for (var i = 0; i < NUM_SQUADRE; i++) { var c = SOLO ? SOLO.colore : i; r.push({ id: "s" + (i + 1), nome: NOMI[c], punti: 0, colore: c }); }
   return r;
 }
 function pulisciSquadra(t) {
@@ -379,7 +383,7 @@ function cartaSquadra(t) {
   carta.setAttribute("role", "group"); carta.setAttribute("aria-label", nomeDi(t));
   carta.style.setProperty("--sq", COLORI[t.colore]);
 
-  var faccia = el("img", "avatar"); faccia.src = "risorse/img/avatar-" + (t.colore === 4 ? "franco" : t.colore % 5 + 1) + ".webp"; faccia.alt = "";
+  var faccia = el("img", "avatar"); faccia.src = "risorse/img/avatar-" + (t.colore === 5 ? "marco" : t.colore % 5 + 1) + ".webp"; faccia.alt = "";
   faccia.onerror = function () { faccia.remove(); };
   var nome = el("input", "nome"); nome.type = "text"; nome.maxLength = 24; nome.value = nomeDi(t); nome.autocomplete = "off"; nome.spellcheck = false;
   nome.setAttribute("aria-label", "Nome della squadra"); nome.title = "Clicca per cambiare il nome"; nome.dataset.id = id;

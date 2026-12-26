@@ -3,134 +3,134 @@ window.SUPERQUIZ_DATI = window.SUPERQUIZ_DATI || {};
 window.SUPERQUIZ_DATI.tabellone = {
  "categorie": [
   {
-   "id": "tennis",
-   "nome": "Tennis",
-   "immagine": "risorse/img/cat-tennis.webp",
+   "id": "filmmo",
+   "nome": "Film mediorientali",
+   "immagine": "risorse/img/cat-filmmo.webp",
    "colore": "#ff7a59",
    "domande": [
     {
      "punti": 100,
-     "domanda": "Quale italiano vinse il Roland Garros nel 1976?",
-     "risposta": "Adriano Panatta"
+     "domanda": "Quale film iraniano di Asghar Farhadi vinse nel 2012 l'Oscar come miglior film straniero?",
+     "risposta": "«Una separazione»"
     },
     {
      "punti": 200,
-     "domanda": "Chi ha vinto più volte il Roland Garros maschile, e quante?",
-     "risposta": "Rafael Nadal, 14 volte"
+     "domanda": "Quale regista libanese ha diretto «Caramel» e «Cafarnao»?",
+     "risposta": "Nadine Labaki"
     },
     {
      "punti": 300,
-     "domanda": "Chi è stato l'ultimo uomo a completare il Grande Slam nello stesso anno, nel 1969?",
-     "risposta": "Rod Laver"
+     "domanda": "Quale film di Abbas Kiarostami vinse la Palma d'oro a Cannes nel 1997?",
+     "risposta": "«Il sapore della ciliegia»"
     },
     {
      "punti": 400,
-     "domanda": "Chi vinse Wimbledon nel 2001 partendo con una wild card?",
-     "risposta": "Goran Ivanišević"
+     "domanda": "Quale regista turco vinse la Palma d'oro nel 2014 con «Il regno d'inverno»?",
+     "risposta": "Nuri Bilge Ceylan"
     },
     {
      "punti": 500,
-     "domanda": "Quali due tennisti giocarono la partita più lunga della storia, a Wimbledon 2010?",
-     "risposta": "John Isner e Nicolas Mahut"
+     "domanda": "Chi diresse nel 1958 il classico egiziano «Stazione centrale» (Cairo Station)?",
+     "risposta": "Youssef Chahine"
     }
    ]
   },
   {
-   "id": "meme",
-   "nome": "Meme",
-   "immagine": "risorse/img/cat-meme.webp",
+   "id": "serietv",
+   "nome": "Serie TV",
+   "immagine": "risorse/img/cat-serietv.webp",
    "colore": "#ffcb3d",
    "domande": [
     {
      "punti": 100,
-     "domanda": "Quale canzone parte quando si viene «rickrollati»?",
-     "risposta": "«Never Gonna Give You Up» di Rick Astley"
+     "domanda": "In «Breaking Bad», quale pseudonimo usa Walter White?",
+     "risposta": "Heisenberg"
     },
     {
      "punti": 200,
-     "domanda": "Chi ha creato il personaggio di Pepe the Frog?",
-     "risposta": "Matt Furie"
+     "domanda": "In quale città è ambientata «The Wire»?",
+     "risposta": "Baltimora"
     },
     {
      "punti": 300,
-     "domanda": "Chi ha disegnato il cane che dice «This is fine» in mezzo alle fiamme?",
-     "risposta": "KC Green"
+     "domanda": "In «Twin Peaks», chi è l'assassino di Laura Palmer?",
+     "risposta": "Suo padre Leland, posseduto da BOB"
     },
     {
      "punti": 400,
-     "domanda": "Qual era il vero nome della gatta conosciuta come Grumpy Cat?",
-     "risposta": "Tardar Sauce"
+     "domanda": "Quali sono i sei numeri maledetti di «Lost»?",
+     "risposta": "4, 8, 15, 16, 23, 42"
     },
     {
      "punti": 500,
-     "domanda": "Come si chiamava la cagnolina giapponese diventata il volto di «Doge»?",
-     "risposta": "Kabosu"
+     "domanda": "Come si chiama la psichiatra di Tony Soprano?",
+     "risposta": "Jennifer Melfi"
     }
    ]
   },
   {
-   "id": "letteratura",
-   "nome": "Letteratura",
-   "immagine": "risorse/img/letteratura.webp",
+   "id": "boris",
+   "nome": "Boris",
+   "immagine": "risorse/img/cat-boris.webp",
    "colore": "#ffa9b8",
    "domande": [
     {
      "punti": 100,
-     "domanda": "Chi ha scritto «Il fu Mattia Pascal»?",
-     "risposta": "Luigi Pirandello"
+     "domanda": "Boris dà il nome alla serie: che cos'è?",
+     "risposta": "Il pesciolino rosso del regista René Ferretti"
     },
     {
      "punti": 200,
-     "domanda": "Chi ha scritto «Il maestro e Margherita»?",
-     "risposta": "Michail Bulgakov"
+     "domanda": "Come si intitola la fiction che la troupe gira nella prima stagione?",
+     "risposta": "«Gli occhi del cuore 2»"
     },
     {
      "punti": 300,
-     "domanda": "In quale città è ambientato «La peste» di Albert Camus?",
-     "risposta": "Orano"
+     "domanda": "Qual è il «cognome d'arte» di Stanis, l'attore interpretato da Pietro Sermonti?",
+     "risposta": "La Rochelle"
     },
     {
      "punti": 400,
-     "domanda": "Chi vinse il primo Premio Strega, nel 1947?",
-     "risposta": "Ennio Flaiano, con «Tempo di uccidere»"
+     "domanda": "Quale attore interpreta Augusto Biascica, il capo elettricista?",
+     "risposta": "Paolo Calabresi"
     },
     {
      "punti": 500,
-     "domanda": "Quale romanzo di Georges Perec è scritto senza mai usare la lettera «e»?",
-     "risposta": "«La scomparsa» (La Disparition)"
+     "domanda": "In «Boris - Il film», da quale libro inchiesta René dovrebbe trarre il suo film per il cinema?",
+     "risposta": "«La casta», di Sergio Rizzo e Gian Antonio Stella"
     }
    ]
   },
   {
-   "id": "sport",
-   "nome": "Sport",
-   "immagine": "risorse/img/cat-sport.webp",
+   "id": "disney",
+   "nome": "Cartoni Disney",
+   "immagine": "risorse/img/cat-disney.webp",
    "colore": "#6fd98f",
    "domande": [
     {
      "punti": 100,
-     "domanda": "Quanti giocatori per squadra sono in acqua nella pallanuoto?",
-     "risposta": "Sette, portiere compreso"
+     "domanda": "Qual è stato il primo lungometraggio d'animazione di Walt Disney, uscito nel 1937?",
+     "risposta": "«Biancaneve e i sette nani»"
     },
     {
      "punti": 200,
-     "domanda": "Quale nazionale ha vinto più Coppe del Mondo di rugby maschile?",
-     "risposta": "Il Sudafrica"
+     "domanda": "Come si chiama il camaleonte compagno di Rapunzel?",
+     "risposta": "Pascal"
     },
     {
      "punti": 300,
-     "domanda": "In quale città Usain Bolt stabilì i record del mondo di 100 e 200 metri, nel 2009?",
-     "risposta": "Berlino"
+     "domanda": "In «Aladdin», come si chiama il pappagallo di Jafar?",
+     "risposta": "Iago"
     },
     {
      "punti": 400,
-     "domanda": "Chi vinse il primo Mondiale di Formula 1, nel 1950?",
-     "risposta": "Giuseppe «Nino» Farina"
+     "domanda": "Nella «Carica dei 101», quanti cuccioli mettono al mondo Pongo e Peggy?",
+     "risposta": "15"
     },
     {
      "punti": 500,
-     "domanda": "Chi fu la prima italiana a vincere un oro olimpico nell'atletica, a Berlino 1936?",
-     "risposta": "Ondina Valla"
+     "domanda": "Quale lungometraggio Disney del 1985 ha per cattivo Re Cornelius?",
+     "risposta": "«Taron e la pentola magica»"
     }
    ]
   },
@@ -142,28 +142,28 @@ window.SUPERQUIZ_DATI.tabellone = {
    "domande": [
     {
      "punti": 100,
-     "domanda": "Su quale pianeta un giorno (la rotazione) dura più di un anno?",
-     "risposta": "Venere"
+     "domanda": "Qual è l'elemento chimico con simbolo W?",
+     "risposta": "Il tungsteno (wolframio)"
     },
     {
      "punti": 200,
-     "domanda": "Qual è il numero atomico del carbonio?",
-     "risposta": "6"
+     "domanda": "Quale pianeta del Sistema solare impiega più tempo a ruotare su se stesso che a girare intorno al Sole?",
+     "risposta": "Venere"
     },
     {
      "punti": 300,
-     "domanda": "Quale organulo della cellula produce la maggior parte dell'ATP?",
-     "risposta": "Il mitocondrio"
+     "domanda": "Dal laboratorio di quale scienziata uscì la «Foto 51», decisiva per scoprire la struttura del DNA?",
+     "risposta": "Rosalind Franklin"
     },
     {
      "punti": 400,
-     "domanda": "Quale particella scoprì J. J. Thomson nel 1897?",
-     "risposta": "L'elettrone"
+     "domanda": "Qual è l'unità di misura SI della quantità di sostanza?",
+     "risposta": "La mole"
     },
     {
      "punti": 500,
-     "domanda": "Quale astrofisica scoprì le prime pulsar, nel 1967?",
-     "risposta": "Jocelyn Bell Burnell"
+     "domanda": "Chi scoprì il neutrone, nel 1932?",
+     "risposta": "James Chadwick"
     }
    ]
   }

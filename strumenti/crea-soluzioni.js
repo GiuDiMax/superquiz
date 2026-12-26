@@ -55,7 +55,7 @@ const righe = (voci) => '<table class="regole">' + voci.map((v) => `<tr><th>${v[
 const capitolo = (id, numero, nome, contenuto) =>
   `<section class="capitolo" id="${id}"><h2><span class="pallino">${numero}</span>${h(nome)}</h2>${contenuto}</section>`;
 
-const NOMI_GIOCHI = ["La Tombolona del Sapere", "Jingle Bomb!", "Pandoro o Panettone?", "La Sarabanda sotto l’Albero", "Il Cenone dei Campioni", "Quiz per Franco D’Alesio sul tennis"];
+const NOMI_GIOCHI = ["La Tombolona del Sapere", "Jingle Bomb!", "Pandoro o Panettone?", "La Sarabanda sotto l’Albero", "Il Cenone dei Campioni", "Quiz per Marco Menchise sul tennis", "Quiz musicale per Marco Menchise"];
 
 /* ---------- Gioco 1 ---------- */
 function gioco1() {
@@ -212,12 +212,16 @@ function gioco6() {
 }
 
 /* ---------- Pagina ---------- */
+function gioco8() {
+  const m = { window: {} }; vm.createContext(m); vm.runInContext(leggi("risorse/canzoni-marco.js"), m);
+  return m.window.SUPERQUIZ_DATI.sarabanda.multitraccia.map((c, i) => `<div class="voce"><div class="punti">${i + 1}</div><div><div class="risposta">${h(c.titolo)}</div><div>${h(c.artista)} · ${c.anno}</div></div></div>`).join("");
+}
 function gioco7() {
   return DATI.tennis.categorie.map((k) => `<div class="gruppo"><h4 style="border-color:${h(k.colore)}">${h(k.nome)}</h4>` + k.domande.map((d) =>
     `<div class="voce"><div class="punti">${d.punti}</div><div><div style="white-space:pre-line">${h(d.domanda + (d.emoji ? "  " + d.emoji : ""))}</div><div class="risposta">${h(d.risposta)}</div></div></div>`).join("") + "</div>").join("");
 }
 const oggi = new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
-const capitoli = [gioco1, gioco2, gioco3, gioco4, gioco6, gioco7].map((f, i) => capitolo("g" + (i + 1), i + 1, NOMI_GIOCHI[i], f())).join("\n");
+const capitoli = [gioco1, gioco2, gioco3, gioco4, gioco6, gioco7, gioco8].map((f, i) => capitolo("g" + (i + 1), i + 1, NOMI_GIOCHI[i], f())).join("\n");
 const html = `<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Supermegaquiz Fritto – Soluzioni per il conduttore</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -287,7 +291,7 @@ tr,.voce,.duello,.riquadro,.allarme{break-inside:avoid}
 <ul class="indice">${NOMI_GIOCHI.map((n, i) => `<li><a href="#g${i + 1}"><span class="pallino">${i + 1}</span>${h(n)}</a></li>`).join("")}</ul>
 <h3>Regole generali</h3>
 ${righe([
-  ["Squadre", `Cinque: ${NOMI.map(h).join(", ")}. I nomi si cambiano cliccandoci sopra.`],
+  ["Squadre", `Quattro: ${NOMI.map(h).join(", ")}. I nomi si cambiano cliccandoci sopra. Marco Menchise gioca da solo i round 6 e 7, con punti a parte.`],
   ["Punteggio", "I punti dei cinque giochi si sommano e possono andare sotto zero."],
   ["Correzioni", `I tasti − e + tolgono o aggiungono ${PASSO_MANUALE} punti; il punteggio si può anche scrivere a mano. «Annulla ultima» annulla l’ultima azione.`],
   ["Reset", "Azzera un solo gioco oppure tutto il Superquiz."]

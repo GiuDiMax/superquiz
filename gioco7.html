@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiz per Franco D’Alesio sul tennis – Supermegaquiz Fritto</title>
+<title>Quiz per Marco Menchise sul tennis – Supermegaquiz Fritto</title>
 <link rel="icon" type="image/png" href="risorse/img/favicon.png">
 <link rel="apple-touch-icon" href="risorse/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b4351">
@@ -134,7 +134,7 @@
 <header>
   <a class="btn scuro" href="gioco.html" aria-label="Torna alla home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg><span>Home</span></a>
   <div id="trofeo" aria-hidden="true"></div>
-  <h1>Quiz per Franco D’Alesio sul tennis</h1>
+  <h1>Quiz per Marco Menchise sul tennis</h1>
   <p id="stato"></p>
   <div class="azioni">
     <button class="btn scuro" id="annulla" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Annulla ultima</span></button>
@@ -175,6 +175,7 @@
 </dialog>
 
 <script src="risorse/tennis.js"></script>
+<script>window.SOLO = { id: "marco", nome: "Marco Menchise", colore: 5 };</script>
 <script src="risorse/squadre.js"></script>
 <script src="risorse/scorta-lista.js"></script>
 <script src="risorse/scorta.js"></script>
@@ -195,12 +196,12 @@ function gioco() { return SQ.gioco(G); }
    poi tocca alla successiva. Nel gioco: turno (id squadra), ultima (ultima casella valutata,
    per restituire il turno se la si corregge) e rimessa (per «Annulla ultima»). */
 function trova(id) { return SQ.squadre().find(function (t) { return t.id === id; }); }
-/* Qui gioca una squadra sola: Franco D’Alesio (colore 4, la quinta). */
-function franco() { return SQ.squadre().find(function (t) { return t.colore === 4; }) || SQ.squadre()[0]; }
-function diTurno() { return franco(); }
+/* Qui gioca una squadra sola: Marco Menchise (colore 5). */
+function marco() { return SQ.squadre().find(function (t) { return t.colore === 5; }) || SQ.squadre()[0]; }
+function diTurno() { return marco(); }
 function dopo(t) { var s = SQ.squadre(); return s[(s.indexOf(t) + 1) % s.length]; }
 /* Chi risponde nel popup: di norma la squadra di turno; correggendo una domanda vecchia, chi l'aveva avuta. */
-function chiRisponde(id) { return franco(); }
+function chiRisponde(id) { return marco(); }
 function riquadro(box, t, testo, punti) {
   box.style.setProperty("--sq", COLORI[t.colore]);
   box.textContent = testo;

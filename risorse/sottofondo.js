@@ -37,6 +37,7 @@ var BRANI = {
     melodia: "62 69 74 69 62 69 74 69|62 69 77 69 62 69 77 69|62 70 74 70 62 70 74 70|65 70 77 70 65 70 77 70|67 74 79 74 67 74 79 74|67 74 82 74 67 74 82 74|69 73 76 73 69 73 76 73|69 73 81 73 76 81 85 88" }
 };
 var pagina = (location.pathname.split("/").pop() || "gioco.html").replace(/\.html$/, "");
+BRANI.gioco7 = BRANI.gioco1; BRANI.gioco8 = BRANI.gioco4;
 var brano = BRANI[pagina] || BRANI.gioco;
 
 /* ---------- Composizione (una volta sola, poi si ripete in ciclo) ---------- */

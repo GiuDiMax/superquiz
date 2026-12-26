@@ -11,7 +11,7 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <link rel="stylesheet" href="risorse/stile.css">
 <style>
-#giochi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.3vw,24px);min-height:0}
+#giochi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.3vw,24px);min-height:0}
 /* Schede uguali (il finale occupa due colonne): testi a sinistra, figura a destra, numero appeso nell'angolo.
    Sotto resta sempre più spazio: la scheda ha un'ombra interna di 12px. */
 .gioco{border-radius:28px;min-width:0;min-height:0}
@@ -91,7 +91,7 @@ a.gioco.finale{color:var(--panna)}
     <div class="testi">
       <img class="numero" src="risorse/img/numero-4.webp" alt="" style="--r:-4s">
       <h2 id="g4-titolo">La Sarabanda sotto l’Albero</h2>
-      <p>Dalla MIDI e dalla multitraccia, a chi si prenota.</p>
+      <p>MIDI e multitraccia, a prenotazione.</p>
     </div>
   </a>
   <a class="gioco finale" href="gioco6.html" style="--sfondo:linear-gradient(100deg,#8e1f18,#c23526 55%,#9c241b)" aria-labelledby="g6-titolo">
@@ -106,8 +106,16 @@ a.gioco.finale{color:var(--panna)}
     <div class="figura" data-img="risorse/img/gioco7.webp" aria-hidden="true"></div>
     <div class="testi">
       <img class="numero" src="risorse/img/numero-6.webp" alt="" style="--r:-6s">
-      <h2 id="g7-titolo">Quiz per Franco D’Alesio sul tennis</h2>
-      <p>Identikit, rebus, anagrammi e record. Solo per veri duri.</p>
+      <h2 id="g7-titolo">Quiz per Marco Menchise sul tennis</h2>
+      <p>Identikit, rebus e record.</p>
+    </div>
+  </a>
+  <a class="gioco" href="gioco8.html" style="--sfondo:#c9a7ff" aria-labelledby="g8-titolo">
+    <div class="figura" data-img="risorse/img/gioco4.webp" aria-hidden="true"></div>
+    <div class="testi">
+      <img class="numero" src="risorse/img/numero-7.webp" alt="" style="--r:-7s">
+      <h2 id="g8-titolo">Quiz musicale per Marco Menchise</h2>
+      <p>Uno strumento alla volta, brani da indovinare.</p>
     </div>
   </a>
 </main>

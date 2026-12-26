@@ -35,7 +35,7 @@ h1{white-space:nowrap;font-size:clamp(24px,min(3.4vw,5.4vh),56px)}
 @keyframes batti{50%{transform:scale(1.09) rotate(6deg)}}
 .tasti{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .tasti .btn.giallo{font-size:clamp(19px,1.6vw,28px);padding:8px 28px}
-.scelta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);width:min(1100px,100%)}
+.scelta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);width:min(1100px,100%)}
 .scelta button{grid-template-columns:minmax(0,1fr);position:relative;min-width:0;border-radius:22px;background:var(--panna);color:var(--inchiostro);padding:clamp(10px,2.4vh,24px) 8px;display:grid;justify-items:center;gap:4px;
   border:6px solid transparent;border-top-color:var(--sq);box-shadow:0 8px 0 rgba(4,28,35,.4);transition:transform .2s var(--molla),background .2s}
 .scelta button:hover{transform:translateY(-3px)}
@@ -339,7 +339,7 @@ function gioco() { return SQ.gioco(G); }
 function squadra(id) { return SQ.squadre().find(function (t) { return t.id === id; }); }
 function faccia(t) {
   var i = el("img"); i.alt = ""; i.onerror = function () { i.remove(); };
-  i.src = "risorse/img/avatar-" + (t.colore === 4 ? "franco" : t.colore % 5 + 1) + ".webp";
+  i.src = "risorse/img/avatar-" + (t.colore % 5 + 1) + ".webp";
   return i;
 }
 function punti(n) { return SQ.leggibile(n) + " punti"; }
