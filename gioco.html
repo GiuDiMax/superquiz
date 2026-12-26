@@ -33,7 +33,6 @@ a.gioco:active{transform:scale(.985)}
 @media (prefers-reduced-motion:reduce){.numero{animation:none}}
 /* La finale si riconosce solo dal colore */
 a.gioco.finale{color:var(--panna)}
-@media (min-width:761px){a.gioco.finale{grid-column:span 2}}
 .finale h2{color:var(--giallo);text-shadow:0 3px 0 rgba(16,39,46,.5)}
 @media (min-width:1000px){body{height:100vh;height:100dvh;min-height:520px}}
 /* Finestre strette: due colonne, e sul telefono una; la pagina può scorrere */
@@ -103,10 +102,19 @@ a.gioco.finale{color:var(--panna)}
       <p>Le due squadre migliori, canzoni e film a prenotazione.</p>
     </div>
   </a>
+  <a class="gioco" href="gioco7.html" style="--sfondo:#c6e84a" aria-labelledby="g7-titolo">
+    <div class="figura" data-img="risorse/img/gioco7.webp" aria-hidden="true"></div>
+    <div class="testi">
+      <img class="numero" src="risorse/img/numero-6.webp" alt="" style="--r:-6s">
+      <h2 id="g7-titolo">Tennis difficilissimo</h2>
+      <p>Identikit, rebus, anagrammi e record. Solo per veri duri.</p>
+    </div>
+  </a>
 </main>
 <section id="squadre" aria-label="Squadre e punteggi"></section>
 
 <script src="risorse/domande.js"></script>
+<script src="risorse/tennis.js"></script>
 <script src="risorse/squadre.js"></script>
 <script src="risorse/scorta-lista.js"></script>
 <script src="risorse/scorta.js"></script>

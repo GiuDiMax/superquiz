@@ -18,7 +18,7 @@ const leggi = (f) => fs.readFileSync(path.join(RADICE, f), "utf8");
 /* ---------- Dati e regole, presi dai file del gioco ---------- */
 const mondo = { window: {} };
 vm.createContext(mondo);
-["domande", "brani", "film", "musica", "canzoni", "finale-canzoni", "finale-film"].forEach((n) =>
+["domande", "brani", "film", "musica", "canzoni", "finale-canzoni", "finale-film", "tennis"].forEach((n) =>
   vm.runInContext(leggi("risorse/" + n + ".js"), mondo, { filename: n + ".js" }));
 const DATI = mondo.window.SUPERQUIZ_DATI;
 const FINALE = mondo.window.FINALE;
@@ -55,7 +55,7 @@ const righe = (voci) => '<table class="regole">' + voci.map((v) => `<tr><th>${v[
 const capitolo = (id, numero, nome, contenuto) =>
   `<section class="capitolo" id="${id}"><h2><span class="pallino">${numero}</span>${h(nome)}</h2>${contenuto}</section>`;
 
-const NOMI_GIOCHI = ["La Tombolona del Sapere", "Jingle Bomb!", "Pandoro o Panettone?", "La Sarabanda sotto l’Albero", "Il Cenone dei Campioni"];
+const NOMI_GIOCHI = ["La Tombolona del Sapere", "Jingle Bomb!", "Pandoro o Panettone?", "La Sarabanda sotto l’Albero", "Il Cenone dei Campioni", "Tennis difficilissimo"];
 
 /* ---------- Gioco 1 ---------- */
 function gioco1() {
@@ -212,8 +212,12 @@ function gioco6() {
 }
 
 /* ---------- Pagina ---------- */
+function gioco7() {
+  return DATI.tennis.categorie.map((k) => `<div class="gruppo"><h4 style="border-color:${h(k.colore)}">${h(k.nome)}</h4>` + k.domande.map((d) =>
+    `<div class="voce"><div class="punti">${d.punti}</div><div><div style="white-space:pre-line">${h(d.domanda + (d.emoji ? "  " + d.emoji : ""))}</div><div class="risposta">${h(d.risposta)}</div></div></div>`).join("") + "</div>").join("");
+}
 const oggi = new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
-const capitoli = [gioco1, gioco2, gioco3, gioco4, gioco6].map((f, i) => capitolo("g" + (i + 1), i + 1, NOMI_GIOCHI[i], f())).join("\n");
+const capitoli = [gioco1, gioco2, gioco3, gioco4, gioco6, gioco7].map((f, i) => capitolo("g" + (i + 1), i + 1, NOMI_GIOCHI[i], f())).join("\n");
 const html = `<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Supermegaquiz Fritto – Soluzioni per il conduttore</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
