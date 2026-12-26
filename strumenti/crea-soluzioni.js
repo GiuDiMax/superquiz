@@ -134,9 +134,9 @@ function gioco3() {
   }).filter(Boolean);
   const sfide = leggiSfide(DATI.film, "film", "", scelte).concat(leggiSfide(DATI.musica, "brani", "m-"));
   let out = righe([
-    ["Come si gioca", `<b>A turni.</b> ${sfide.length} sfide, metà tra due film e metà tra due brani (con anteprima). La squadra di turno sceglie; poi tocca alla successiva.`],
+    ["Come si gioca", `<b>A turni.</b> ${sfide.length} sfide, metà tra due film e metà tra due brani (si sente l’anteprima di quello scelto). La squadra di turno sceglie; poi tocca alla successiva.`],
     ["Risposta giusta", `${segno(PUNTI_FILM)} punti.`],
-    ["Risposta sbagliata", `${segno(-Math.round(PUNTI_FILM * PENALITA))} punti.`],
+    ["Risposta sbagliata", "Nessun punto perso."],
     ["Parità", "Se i due valori sono uguali, sono giuste entrambe le risposte."],
     ["Bombe e bonus", "Nessuno."],
     ["Ordine", "Le sfide sono mescolate a ogni partita, alternando gli argomenti: cerca per domanda e titolo."]

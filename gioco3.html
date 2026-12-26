@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="risorse/stile.css">
 <style>
 #gioco{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px;min-height:0}
-#sfida{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:var(--gap);min-height:0}
+#sfida{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);min-height:0}
 
 /* Domanda e squadra di turno */
 .testa{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-width:0}
@@ -62,12 +62,10 @@
 @keyframes vittoria{40%{transform:scale(1.035) rotate(-.8deg)}70%{transform:scale(1.01) rotate(.5deg)}}
 @keyframes scossa{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
 
-/* Brani: copertina quadrata e anteprima da ascoltare, un pulsante sotto ogni carta */
+/* Brani: copertina quadrata; si sente l'anteprima di quello cliccato */
 .poster.quadrata{aspect-ratio:1;width:min(46cqw,100cqh)}
-.ascolti{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.6vw,30px)}
-.ascolti[hidden]{display:none}
-.ascolti .btn{min-height:56px;justify-content:center;text-align:center;font-size:clamp(18px,1.4vw,26px)}
-.ascolti .btn[aria-pressed=true]{background:var(--giallo);color:var(--inchiostro)}
+.film.suona .poster::after{content:"♪";position:absolute;right:6px;bottom:6px;width:1.5em;height:1.5em;display:grid;place-items:center;border-radius:50%;background:var(--giallo);color:var(--inchiostro);font:400 clamp(22px,2vw,36px)/1 var(--titoli);animation:vittoria .9s infinite}
+.film[aria-disabled=true].suona,.film.brano[aria-disabled=true]{cursor:pointer}
 
 /* Esito e comandi */
 .piede{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;min-height:56px}
@@ -92,7 +90,7 @@
 @media (max-width:760px){
   #trofeo{display:none}
   h1{font-size:clamp(20px,6vw,34px)}
-  #sfida{grid-template-rows:auto auto auto auto;align-content:start}
+  #sfida{grid-template-rows:auto auto auto;align-content:start}
   .poster.quadrata{width:min(100cqw,14vh)}
   .testa{flex-direction:column;align-items:stretch}
   .turno{max-width:none;justify-content:space-between}
@@ -132,10 +130,6 @@
       <button class="film" id="film-0" type="button"></button>
       <span class="oppure" aria-hidden="true">o</span>
       <button class="film" id="film-1" type="button"></button>
-    </div>
-    <div class="ascolti" id="ascolti" hidden>
-      <button class="btn" id="ascolta-0" type="button" aria-pressed="false"></button>
-      <button class="btn" id="ascolta-1" type="button" aria-pressed="false"></button>
     </div>
     <div class="piede">
       <p id="esito" role="status"></p>
@@ -214,16 +208,25 @@ function aGiri(ids) {
     giro.forEach(function (t) { r.push(mazzi[t].pop()); });
   }
 }
-/* Un giro di squadre (4 sfide) di cinema e uno di musica: a ognuna ne toccano metà e metà. */
+/* Cinema e brani mescolati, ma a ognuna delle 4 squadre ne toccano 3 e 3: i turni girano,
+   quindi la squadra k ha le sfide k, k+4, k+8… e per ognuna si sorteggia il suo giro di 6. */
 function nuovoOrdine() {
-  var c = aGiri(Object.keys(sfide).filter(function (id) { return !sfide[id].brani; }));
-  var m = aGiri(Object.keys(sfide).filter(function (id) { return sfide[id].brani; })), r = [];
-  while (c.length || m.length) r = r.concat(c.splice(0, 4), m.splice(0, 4));
+  var mazzi = [false, true].map(function (brani) {
+    return aGiri(Object.keys(sfide).filter(function (id) { return !!sfide[id].brani === brani; }));
+  });
+  var squadre = 4, ids = Object.keys(sfide).length, r = new Array(ids);
+  for (var k = 0; k < squadre; k++) {
+    var suoi = [];
+    for (var j = k; j < ids; j += squadre) suoi.push(suoi.length % 2);
+    var posto = k;
+    mescola(suoi).forEach(function (m) { r[posto] = mazzi[m].pop() || mazzi[1 - m].pop(); posto += squadre; });
+  }
   return r;
 }
 /* L'ordine salvato, adattato se nel frattempo sono cambiate le sfide. */
 function ordine() {
   var g = gioco(), o = g.ordine;
+  if (g.miscela !== 2 && !Object.keys(g.usate).length) { g.miscela = 2; return (g.ordine = nuovoOrdine()); }
   o = (Array.isArray(o) ? o : []).filter(function (id, i) { return sfide[id] && o.indexOf(id) === i; });
   if (o.length < Object.keys(sfide).length && !Object.keys(g.usate).length) return (g.ordine = nuovoOrdine());
   return o.concat(Object.keys(sfide).filter(function (id) { return o.indexOf(id) < 0; }));
@@ -285,29 +288,22 @@ function disegnaCarte(id) {
     c.classList.remove("entra"); void c.offsetWidth; c.classList.add("entra");
   });
   ferma();
-  $("ascolti").hidden = !sfide[id].brani;
+  [0, 1].forEach(function (i) { $("film-" + i).classList.toggle("brano", !!sfide[id].brani); });
 }
 
 /* ---------- Anteprime ---------- */
 var suono = null, inAscolto = -1;
-function etichette() {
-  var id = disegnata || attuale();
-  [0, 1].forEach(function (i) {
-    var b = $("ascolta-" + i), si = inAscolto === i;
-    b.textContent = (si ? "■ Ferma " : "▶ Ascolta ") + (i ? "a destra" : "a sinistra");
-    b.setAttribute("aria-pressed", si);
-  });
-}
 function ferma() {
   if (suono) { suono.pause(); suono = null; }
-  inAscolto = -1; etichette();
+  inAscolto = -1;
+  [0, 1].forEach(function (i) { $("film-" + i).classList.remove("suona"); });
 }
 function ascolta(i) {
   var id = attuale(), stesso = inAscolto === i;
   ferma();
   if (stesso || !id || !sfide[id].brani) return;
   var a = suono = new Audio(Scorta.src(sfide[id].film[i].audio));
-  inAscolto = i; etichette();
+  inAscolto = i; $("film-" + i).classList.add("suona");
   a.onended = function () { if (suono === a) ferma(); };
   a.play().catch(function () { if (suono === a) { ferma(); SQ.avvisa("Anteprima non disponibile"); } });
 }
@@ -360,8 +356,8 @@ function disegna() {
   if (si) {
     var e = u.esiti[chi], giusta = e ? e.giusta : sfide[id].giusti[u.scelta], segno = document.querySelector(".scelta span");
     if (segno) segno.textContent = "Scelto da " + nome;
-    scriviSeDiverso($("esito"), "<b>" + (giusta ? "Giusto!" : "Sbagliato!") + "</b> " + (e ? sicuro(nome + ": " + SQ.conSegno(e.delta) + " punti") : ""));
-  } else scriviSeDiverso($("esito"), (sfide[id].brani ? "Scegliete un brano: " : "Scegliete un film: ") + SQ.conSegno(PUNTI) + " se è giusto, " + SQ.conSegno(SQ.variazione(PUNTI, false)) + " se è sbagliato");
+    scriviSeDiverso($("esito"), "<b>" + (giusta ? "Giusto!" : "Sbagliato!") + "</b> " + (e ? sicuro(nome + ": " + (e.delta ? SQ.conSegno(e.delta) + " punti" : "nessun punto perso")) : ""));
+  } else scriviSeDiverso($("esito"), (sfide[id].brani ? "Scegliete un brano: " : "Scegliete un film: ") + SQ.conSegno(PUNTI) + " se è giusto, se è sbagliato non si perde nulla");
 }
 function disegnaFinale() {
   var lista = SQ.squadre().slice().sort(function (a, b) { return b.punti - a.punti; }), box = $("classifica");
@@ -384,7 +380,8 @@ function blocca() { sblocco = performance.now() + 450; }
 
 function scegli(i) {
   var id = attuale(), g = gioco();
-  if (bloccato() || !id || svelata()) return;
+  if (bloccato() || !id) return;
+  if (svelata()) { ascolta(i); return; }          // a risposta data, il clic fa sentire o ferma
   var t = diTurno(), giusta = sfide[id].giusti[i];
   /* Annullando si torna esattamente a prima della risposta. */
   var prima = { turno: t.id, aperta: null, usate: JSON.parse(JSON.stringify(g.usate)) };
@@ -392,8 +389,9 @@ function scegli(i) {
   g.usate[id] = { esiti: {}, scelta: i };
   g.aperta = { id: id, mostra: true };
   blocca();
-  SQ.assegna(G, id, t.id, giusta, SQ.variazione(PUNTI, giusta), prima);   // ridisegna da sé
+  SQ.assegna(G, id, t.id, giusta, giusta ? PUNTI : 0, prima);   // ridisegna da sé
   if (giusta) coriandoli($("film-" + i)); else $("film-" + i).classList.add("scossa");
+  if (sfide[id].brani) ascolta(i);
   $("prossima").focus({ preventScroll: true });
   mostraComandi();
 }
@@ -412,7 +410,7 @@ function prossima() {
 function correggi() {
   var id = svelata();
   if (bloccato() || !id) return;
-  gioco().aperta = null;
+  ferma(); gioco().aperta = null;
   Object.keys(gioco().usate[id].esiti).forEach(function (sq) { SQ.correggi(G, id, sq); });
   delete gioco().usate[id];
   blocca(); disegna(); SQ.salva();
@@ -434,7 +432,6 @@ function coriandoli(da) {
 }
 
 [0, 1].forEach(function (i) { $("film-" + i).addEventListener("click", function () { scegli(i); }); });
-[0, 1].forEach(function (i) { $("ascolta-" + i).addEventListener("click", function () { ascolta(i); }); });
 $("prossima").addEventListener("click", prossima);
 $("correggi").addEventListener("click", correggi);
 $("cambia").addEventListener("click", function () {
@@ -452,7 +449,7 @@ document.addEventListener("keydown", function (e) {
 if (!Object.keys(sfide).length) $("gioco").appendChild(el("p", "errore", "Non riesco a leggere le sfide. Controlla che il file risorse/film.js ci sia e che non manchi una virgola o una virgoletta."));
 SQ.avvia({
   gioco: G, titolo: "le sfide di cinema e musica",
-  iniziale: function () { return { ordine: nuovoOrdine(), turno: null, posto: 0 }; },
+  iniziale: function () { return { ordine: nuovoOrdine(), miscela: 2, turno: null, posto: 0 }; },
   cambio: disegna
 });
 })();
