@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b4351">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <link rel="stylesheet" href="risorse/stile.css">
-<!-- Presentazione delle regole, a scorrimento automatico. I punteggi sono scritti qui: se cambiano nei giochi, vanno aggiornati anche qui. -->
+<!-- Presentazione delle regole, a scorrimento automatico e a ciclo continuo. I punteggi sono scritti qui: se cambiano nei giochi, vanno aggiornati anche qui. -->
 <style>
 body{display:block;padding:0;height:100vh;height:100dvh;overflow:hidden}
 main{position:absolute;inset:36px 0 76px}
@@ -188,22 +188,21 @@ function corri(){
   b.style.transition="none";b.style.width="0";
   $("pausa").classList.toggle("ferma",!via);
   $("pausa").setAttribute("aria-label",via?"Pausa":"Riprendi");
-  if(!via||n===s.length-1){b.style.width=via?"100%":n/s.length*100+"%";return;}
+  if(!via){b.style.width=(n+1)/s.length*100+"%";return;}
   void b.offsetWidth;b.style.transition="width "+ms+"ms linear";b.style.width="100%";
   /* Schermi piccoli: a metà tempo la schermata scende da sola. */
   giu=setTimeout(function(){d.scrollTo({top:d.scrollHeight,behavior:"smooth"});},ms*.55);
-  timer=setTimeout(function(){vai(n+1);},ms);
+  timer=setTimeout(function(){vai(n+1);},ms);   /* dopo l'ultima si ricomincia */
 }
 function pausa(){
-  if(n===s.length-1){via=true;vai(0);return;}
   via=!via;corri();
 }
 function vai(k){
-  n=Math.max(0,Math.min(s.length-1,k));
+  n=k<0?0:k%s.length;
   s.forEach(function(d,i){d.classList.toggle("qui",i===n);d.classList.toggle("prima",i<n);d.inert=i!==n;});
   s[n].scrollTop=0;
   $("conta").textContent=(n+1)+" / "+s.length;
-  $("indietro").disabled=n===0;$("avanti").disabled=n===s.length-1;
+  $("indietro").disabled=n===0;
   history.replaceState(null,"","#"+(n+1));
   corri();
 }
