@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="risorse/stile.css">
 <style>
 #giochi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.3vw,24px);min-height:0}
-/* Sei schede uguali: testi a sinistra, figura a destra, numero appeso nell'angolo.
+/* Schede uguali (il finale occupa due colonne): testi a sinistra, figura a destra, numero appeso nell'angolo.
    Sotto resta sempre più spazio: la scheda ha un'ombra interna di 12px. */
 .gioco{border-radius:28px;min-width:0;min-height:0}
 .gioco h2{font:400 clamp(20px,min(2.2vw,4.6vh),46px)/1.05 var(--titoli);text-wrap:balance}
@@ -33,6 +33,7 @@ a.gioco:active{transform:scale(.985)}
 @media (prefers-reduced-motion:reduce){.numero{animation:none}}
 /* La finale si riconosce solo dal colore */
 a.gioco.finale{color:var(--panna)}
+@media (min-width:761px){a.gioco.finale{grid-column:span 2}}
 .finale h2{color:var(--giallo);text-shadow:0 3px 0 rgba(16,39,46,.5)}
 @media (min-width:1000px){body{height:100vh;height:100dvh;min-height:520px}}
 /* Finestre strette: due colonne, e sul telefono una; la pagina può scorrere */
@@ -93,18 +94,10 @@ a.gioco.finale{color:var(--panna)}
       <p>Dalla MIDI e dalla multitraccia, a chi si prenota.</p>
     </div>
   </a>
-  <a class="gioco" href="gioco5.html" style="--sfondo:#c7abf5" aria-labelledby="g5-titolo">
-    <div class="figura" data-img="risorse/img/gioco5.webp" aria-hidden="true"></div>
-    <div class="testi">
-      <img class="numero" src="risorse/img/numero-5.webp" alt="" style="--r:-5s">
-      <h2 id="g5-titolo">Risate sotto il Vischio</h2>
-      <p>La gara di barzellette: vince chi fa ridere di più.</p>
-    </div>
-  </a>
   <a class="gioco finale" href="gioco6.html" style="--sfondo:linear-gradient(100deg,#8e1f18,#c23526 55%,#9c241b)" aria-labelledby="g6-titolo">
     <div class="figura" data-img="risorse/img/gioco6.webp" aria-hidden="true"></div>
     <div class="testi">
-      <img class="numero" src="risorse/img/numero-6.webp" alt="" style="--r:-6s">
+      <img class="numero" src="risorse/img/numero-5.webp" alt="" style="--r:-5s">
       <h2 id="g6-titolo">Il Cenone dei Campioni</h2>
       <p>Le due squadre migliori, canzoni e film a prenotazione.</p>
     </div>

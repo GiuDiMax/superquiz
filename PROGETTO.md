@@ -18,12 +18,12 @@ Le password **non sono scritte in nessun file**: stanno solo nei segreti del pro
 ## Il modulo di iscrizione
 
 Chiede nome, telefono, cena (mangia, cosa porta, intolleranze) e gli ospiti (fino a +4, con nome e preferenza di squadra).
-Annuncia i giochi a squadre e la gara di barzellette (il quinto gioco: i punti li assegna il conduttore).
+Annuncia i giochi a squadre.
 
 ## I giochi
 
 Quattro squadre fisse, con nomi modificabili: Le Volpi Scintillanti, I Polpi al Torrone, I Leoni Renna, I Gufi del Panettone.
-I punti dei sei giochi si sommano.
+I punti dei cinque giochi si sommano.
 
 | # | Nome | Pagina | Come funziona | Dati |
 |---|---|---|---|---|
@@ -31,11 +31,10 @@ I punti dei sei giochi si sommano.
 | 2 | Jingle Bomb! | `gioco2.html` | 25 brani italiani (50–150 milioni di ascolti), 5 bombe da −200; gli altri 50 + bonus 10–50 | `risorse/brani.js` |
 | 3 | Pandoro o Panettone? | `gioco3.html` | 20 sfide tra due film, 5 per squadra | `risorse/film.js` |
 | 4 | La Sarabanda sotto l’Albero | `gioco4.html` | 5 canzoni MIDI e 5 multitraccia | `risorse/canzoni.js` |
-| 5 | Risate sotto il Vischio | `gioco5.html` | Gara di barzellette: il conduttore aggiunge +50, +100 o +200 (si può annullare l’ultima aggiunta) | nessuno |
-| 6 | Il Cenone dei Campioni | `gioco6.html` | Solo le prime due squadre, a chi risponde prima: 5 canzoni con indizi e 5 fotogrammi a puzzle | `risorse/finale-canzoni.js`, `risorse/finale-film.js` |
+| 5 | Il Cenone dei Campioni | `gioco6.html` | Solo le prime due squadre, a chi risponde prima: 5 canzoni con indizi e 5 fotogrammi a puzzle | `risorse/finale-canzoni.js`, `risorse/finale-film.js` |
 
 Le regole complete dei punti e tutte le soluzioni sono in `admin/soluzioni.pdf`.
-Le regole del gioco 6 si cambiano in cima a `gioco6.html`, quelle del gioco 2 in cima a `risorse/brani.js`.
+Le regole del gioco 5 si cambiano in cima a `gioco6.html`, quelle del gioco 2 in cima a `risorse/brani.js`.
 
 ## Com'è fatto
 

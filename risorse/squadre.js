@@ -11,7 +11,7 @@
         aperta  null oppure { id, mostra, ...campi tuoi }: il popup aperto
         ...più i campi propri del gioco (vedi "iniziale")
      Nomi usati: "tabellone" (gioco1), "brani" (gioco2), "film" (gioco3),
-     "sarabanda" (gioco4), "barzellette" (gioco5), "finale" (gioco6).
+     "sarabanda" (gioco4), "finale" (gioco6).
 
    HTML NECESSARIO nella pagina: <header> con #trofeo, #annulla, #reset;
      <section id="squadre">; poi <script src="risorse/squadre.js">.
