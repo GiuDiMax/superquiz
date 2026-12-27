@@ -87,7 +87,7 @@ function gioco2() {
   const { regole, brani } = DATI.brani;
   if (brani.length !== QUANTI_BRANI) throw new Error("Servono " + QUANTI_BRANI + " brani: ora sono " + brani.length);
   const salvi = QUANTI_BRANI - regole.bombe;
-  const classifica = brani.map((b, i) => ({ ...b, i })).sort((a, b) => b.voto - a.voto || a.i - b.i);
+  const classifica = brani.map((b, i) => ({ ...b, i })).sort((a, b) => b.ascolti - a.ascolti || a.i - b.i);
   classifica.forEach((b, r) => {
     b.posto = r + 1; b.bomba = r >= salvi;
     b.bonus = b.bomba ? 0 : regole.bonus[Math.floor(r * regole.bonus.length / salvi)];
@@ -96,19 +96,19 @@ function gioco2() {
   const bombe = classifica.filter((b) => b.bomba);
   const fasce = regole.bonus.map((v) => {
     const posti = classifica.filter((b) => b.bonus === v).map((b) => b.posto);
-    return `dal ${posti[0]}° al ${posti[posti.length - 1]}° per voto <b>${segno(regole.base + v)}</b>`;
+    return `dal ${posti[0]}° al ${posti[posti.length - 1]}° per ascolti <b>${segno(regole.base + v)}</b>`;
   });
-  const riga = (b) => `<tr class="${b.bomba ? "bomba" : ""}"><td><b>${h(b.titolo)}</b><small>${h(b.artista || "")}</small></td><td class="n">${b.voto.toFixed(1)}<small>${b.posto}° per voto</small></td><td class="p ${b.punti < 0 ? "meno" : "piu"}">${segno(b.punti)}${b.bomba ? "<small>BOMBA</small>" : `<small>${regole.base} + ${b.bonus}</small>`}</td></tr>`;
+  const riga = (b) => `<tr class="${b.bomba ? "bomba" : ""}"><td><b>${h(b.titolo)}</b><small>${h(b.artista || "")}</small></td><td class="n">${num(b.ascolti)}<small>${b.posto}° per ascolti</small></td><td class="p ${b.punti < 0 ? "meno" : "piu"}">${segno(b.punti)}${b.bomba ? "<small>BOMBA</small>" : `<small>${regole.base} + ${b.bonus}</small>`}</td></tr>`;
   let out = righe([
-    ["Come si gioca", `<b>A turni.</b> ${QUANTI_BRANI} carte mescolate con locandina e titolo. La squadra di turno ne sceglie una e prende subito i punti: non c’è da rispondere. Poi tocca alla successiva.`],
-    ["Punti", `${regole.base} di base più un bonus difficoltà (${regole.bonus.join(", ")}): voto più basso, più punti. Cioè: ${fasce.join("; ")}.`],
-    ["Bombe", `I ${regole.bombe} brani col voto più basso: <b>${segno(regole.puntiBomba)}</b> a chi li scopre. Il punteggio può andare sotto zero.`],
+    ["Come si gioca", `<b>A turni.</b> ${QUANTI_BRANI} carte mescolate con copertina, titolo e artista. La squadra di turno ne sceglie una e prende subito i punti: non c’è da rispondere. Poi tocca alla successiva.`],
+    ["Punti", `${regole.base} di base più un bonus difficoltà (${regole.bonus.join(", ")}): meno ascolti, più punti. Cioè: ${fasce.join("; ")}.`],
+    ["Bombe", `I ${regole.bombe} brani meno ascoltati: <b>${segno(regole.puntiBomba)}</b> a chi li scopre. Il punteggio può andare sotto zero.`],
     ["Fine", "Quando restano solo bombe si possono scoprire con «Scopri le bombe», senza togliere punti a nessuno."],
     ["Il conduttore", "Può cambiare la squadra di turno, spostare i punti a un’altra squadra o rimettere la carta in gioco."]
   ]);
   out += `<div class="riquadro rosso"><h3>Le ${bombe.length} bombe</h3><ul>${bombe.map((b) => `<li><b>${h(b.titolo)}</b> – ${h(b.artista || "")}</li>`).join("")}</ul></div>`;
-  out += `<h3>Tutti i film, in ordine di titolo</h3><p class="nota">Sul tabellone le carte sono mescolate a ogni partita: cerca per titolo.</p>
-    <table class="elenco"><thead><tr><th>Film</th><th class="n">Voto IMDb</th><th class="p">Punti</th></tr></thead>
+  out += `<h3>Tutti i brani, in ordine di titolo</h3><p class="nota">Sul tabellone le carte sono mescolate a ogni partita: cerca per titolo.</p>
+    <table class="elenco"><thead><tr><th>Brano</th><th class="n">Ascolti</th><th class="p">Punti</th></tr></thead>
     <tbody>${classifica.slice().sort((a, b) => a.titolo.localeCompare(b.titolo, "it")).map(riga).join("")}</tbody></table>`;
   return out;
 }
@@ -215,11 +215,11 @@ function gioco6() {
 const oggi = new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
 const capitoli = [gioco1, gioco2, gioco3, gioco4, gioco6].map((f, i) => capitolo("g" + (i + 1), i + 1, NOMI_GIOCHI[i], f())).join("\n");
 const html = `<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>Supermegaquiz Fritto – Soluzioni per il conduttore</title>
+<html lang="it"><head><meta charset="utf-8"><title>Christmas Superquiz – Soluzioni per il conduttore</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
 <style>
 @page{size:A4;margin:13mm 11mm 15mm;
-  @bottom-left{content:"Supermegaquiz Fritto · riservato al conduttore";font:9pt Figtree,"Segoe UI",sans-serif;color:#6b5a44}
+  @bottom-left{content:"Christmas Superquiz · riservato al conduttore";font:9pt Figtree,"Segoe UI",sans-serif;color:#6b5a44}
   @bottom-right{content:"pagina " counter(page) " di " counter(pages);font:9pt Figtree,"Segoe UI",sans-serif;color:#6b5a44}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font:500 13pt/1.38 Figtree,"Segoe UI",Arial,sans-serif;color:#10272e}
@@ -277,7 +277,7 @@ tr,.voce,.duello,.riquadro,.allarme{break-inside:avoid}
 .film.giusto{background:#dcf3e2;border:2.5px solid #14603a;color:#10272e}
 .fotogramma img{flex:none;width:30%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;border:2px solid #0b4351}
 </style></head><body>
-<div class="testata"><h1>Supermegaquiz Fritto</h1><p>Regolamento e soluzioni · ${h(oggi)}</p></div>
+<div class="testata"><h1>Christmas Superquiz</h1><p>Regolamento e soluzioni · ${h(oggi)}</p></div>
 <div class="figure">${["albero", "pupazzo", "regali", "agrifoglio"].map((n) => immagine("risorse/img/natale-" + n + ".webp", 240, "image/png", "addobbo")).join("")}</div>
 <p class="riservato">Solo per il conduttore: non mostrare né inoltrare alle squadre.</p>
 <ul class="indice">${NOMI_GIOCHI.map((n, i) => `<li><a href="#g${i + 1}"><span class="pallino">${i + 1}</span>${h(n)}</a></li>`).join("")}</ul>

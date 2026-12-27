@@ -136,7 +136,7 @@ function scappa(s) {
 // Anteprima del link (WhatsApp e social): la stessa immagine di /iscrizioni.
 const SITO = "https://superquiz.giudimax.top";
 const ANTEPRIMA = [
-  ["og:type", "website"], ["og:locale", "it_IT"], ["og:url", SITO + "/"], ["og:title", "Supermegaquiz Fritto"],
+  ["og:type", "website"], ["og:locale", "it_IT"], ["og:url", SITO + "/"], ["og:title", "Christmas Superquiz"],
   ["og:description", "Sabato 26 dicembre · ore 20:30 · Capurso"], ["og:image", SITO + "/risorse/img/anteprima-iscrizioni.jpg?v=2"],
   ["og:image:width", "1200"], ["og:image:height", "630"], ["twitter:card", "summary_large_image"],
 ].map(([nome, valore]) => `<meta property="${nome}" content="${valore}">`).join("\n");
@@ -149,7 +149,7 @@ function paginaAccesso(vai, errore, { titolo = "Accesso", invito = "Inserisci la
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b4351">
-<title>Supermegaquiz Fritto · ${titolo}</title>
+<title>Christmas Superquiz · ${titolo}</title>
 ${azione === ACCESSO ? ANTEPRIMA : ""}
 <link rel="icon" type="image/png" href="/risorse/img/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -191,7 +191,7 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(4,28,35,.55)}
     <g fill="#1d7a45" stroke="#10272e" stroke-width="3" stroke-linejoin="round"><path id="foglia" d="M54 40Q46 42 44 52 36 45 27 52 24 42 14 43 15 34 4 28 15 25 16 15 25 20 32 11 37 20 47 18 46 29 54 40Z"/><use href="#foglia" transform="matrix(-1 0 0 1 110 0)"/></g>
     <g fill="#d8372a" stroke="#10272e" stroke-width="3"><circle cx="46" cy="44" r="8"/><circle cx="64" cy="44" r="8"/><circle cx="55" cy="32" r="8"/></g>
   </svg>
-  <h1>Supermegaquiz Fritto</h1>
+  <h1>Christmas Superquiz</h1>
   ${errore ? '<p class="errore" id="messaggio" role="alert">Password sbagliata, riprova.</p>' : '<p id="messaggio">' + invito + "</p>"}
   <form method="post" action="${azione}">
     <input type="hidden" name="vai" value="${scappa(vai)}">

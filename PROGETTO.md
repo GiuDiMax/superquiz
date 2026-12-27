@@ -1,7 +1,5 @@
 # Christmas Superquiz: tutte le informazioni del progetto
 
-> **Dal 26 dicembre sera il sito è il Superquiz 2.** Il primo quiz è nel ramo `backup-superquiz-1`. Il salvataggio online è disattivato.
-
 Quiz a squadre per la serata del **26 dicembre a Capurso, ore 20.30** (location comunicata in seguito).
 Aggiornato al 23 dicembre 2026.
 
